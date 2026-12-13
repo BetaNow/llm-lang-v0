@@ -2,3 +2,5 @@
 {"tag": "base", "lang": "veri", "split": "test", "seconds": 86.8} greedy pass@1=0.458 sampled pass@1=0.146
 {"tag": "base", "lang": "py", "split": "test", "seconds": 61.0} greedy pass@1=0.917 sampled pass@1=0.786
 Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 52/338 [00:00<00:00, 496.90it/s]Loading weights:  53%|█████▎    | 179/338 [00:00<00:00, 941.84it/s]Loading weights:  89%|████████▉ | 302/338 [00:00<00:00, 1043.39it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1001.51it/s]
+{"tag": "base", "lang": "veri", "split": "train", "seconds": 111.2} greedy pass@1=0.396 sampled pass@1=0.185
+{"tag": "base", "lang": "py", "split": "train", "seconds": 113.0} greedy pass@1=0.917 sampled pass@1=0.888

@@ -20,7 +20,12 @@ import torch
 from datasets import Dataset
 from peft import LoraConfig
 from transformers import TrainerCallback
+import trl.kernels.chunked_logprob as _chunked_logprob
 from trl import GRPOConfig, GRPOTrainer
+
+# Same reason: TRL's chunked log-prob kernel is JIT-compiled by Triton, which needs a C compiler.
+# Use its pure-PyTorch fallback (same math, slower).
+_chunked_logprob._TRITON_AVAILABLE = False
 
 import harness
 

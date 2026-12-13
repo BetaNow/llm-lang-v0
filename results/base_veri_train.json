@@ -1,0 +1,56 @@
+{
+ "greedy": {
+  "pass@1": 0.3958333333333333,
+  "tasks_solved_any": 19,
+  "n_samples": 48,
+  "parse_rate": 0.75,
+  "mean_test_frac": 0.5484532828282828,
+  "outcomes": {
+   "ok": 292,
+   "ensures_violation": 25,
+   "wrong_answer": 8,
+   "requires_violation": 11,
+   "index_error": 8
+  },
+  "check_rate": 0.6458333333333334,
+  "first_error_kinds": {
+   "name_error": 5,
+   "parse_error": 12,
+   "ensures_violation": 3,
+   "requires_violation": 6,
+   "index_error": 1
+  },
+  "mean_reward": 0.5880839646464646
+ },
+ "sampled": {
+  "pass@1": 0.18489583333333334,
+  "tasks_solved_any": 30,
+  "n_samples": 384,
+  "parse_rate": 0.3255208333333333,
+  "mean_test_frac": 0.228811553030303,
+  "outcomes": {
+   "ok": 974,
+   "requires_violation": 42,
+   "ensures_violation": 103,
+   "timeout": 3,
+   "wrong_answer": 17,
+   "index_error": 4
+  },
+  "check_rate": 0.2682291666666667,
+  "first_error_kinds": {
+   "parse_error": 259,
+   "requires_violation": 12,
+   "ensures_violation": 16,
+   "name_error": 18,
+   "timeout": 1,
+   "missing_return": 4
+  },
+  "mean_reward": 0.2463660037878788
+ },
+ "n_tasks": 48,
+ "lang": "veri",
+ "split": "train",
+ "tag": "base",
+ "adapter": null,
+ "seconds": 111.2
+}

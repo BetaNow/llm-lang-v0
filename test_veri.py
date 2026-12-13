@@ -1,4 +1,4 @@
-"""Tests unitaires du langage Veri (pytest)."""
+"""Unit tests for the Veri language (pytest)."""
 import pytest
 
 from veri import VeriError, analyze, call
@@ -22,7 +22,7 @@ def run_err(src, fn, *args):
     return ei.value.to_dict()
 
 
-# --- execution correcte -----------------------------------------------------
+# --- correct execution ------------------------------------------------------
 
 def test_loop_and_contracts():
     p = ok("""
@@ -105,13 +105,13 @@ def f(n: int) -> int:
     assert call(p, "f", [1]) == 2
 
 
-# --- erreurs de parse -------------------------------------------------------
+# --- parse errors -----------------------------------------------------------
 
 @pytest.mark.parametrize("src,needle", [
     ("def f(x: int) -> int:\n    return x / 2\n", "'//'"),
     ("def f(x) -> int:\n    return x\n", "type annotation"),
     ("def f(x: int):\n    return x\n", "return type"),
-    ("def f(x: int) -> int:\n    y = 1\n    return x\n", None),  # passe le parse, echoue au check
+    ("def f(x: int) -> int:\n    y = 1\n    return x\n", None),  # parses, fails the check
     ("def f(x: int) -> int:\n    y: int = 1\n    return x\n", "let"),
     ("def f(x: int) -> int:\n    return x\n    requires x > 0\n", "start of the function"),
     ("def f(x: str) -> int:\n    return 1\n", "unknown type"),
@@ -127,17 +127,17 @@ def test_parse_errors(src, needle):
     assert e["kind"] == "parse_error" and needle in e["message"] and isinstance(e["line"], int)
 
 
-# --- erreurs statiques ------------------------------------------------------
+# --- static errors ----------------------------------------------------------
 
 @pytest.mark.parametrize("body,kind", [
-    ("    return True\n", "type_error"),                         # mauvais type de retour
-    ("    if x:\n        return 1\n    return 0\n", "type_error"),  # pas de truthiness
+    ("    return True\n", "type_error"),                         # wrong return type
+    ("    if x:\n        return 1\n    return 0\n", "type_error"),  # no truthiness
     ("    return x + True\n", "type_error"),
     ("    return y\n", "name_error"),
-    ("    y = 3\n    return x\n", "name_error"),               # pas declaree
+    ("    y = 3\n    return x\n", "name_error"),               # not declared
     ("    let x: int = 1\n    return x\n", "name_error"),       # redeclaration
     ("    if x > 0:\n        return 1\n", "missing_return"),
-    ("    if x > 0:\n        let y: int = 1\n    return y\n", "name_error"),  # portee de bloc
+    ("    if x > 0:\n        let y: int = 1\n    return y\n", "name_error"),  # block scope
     ("    return foo(x)\n", "name_error"),
     ("    return len(x)\n", "type_error"),
     ("    let xs: list[int] = [1, True]\n    return 0\n", "type_error"),
@@ -152,7 +152,7 @@ def test_error_line_numbers():
     assert r["errors"][0]["line"] == 3
 
 
-# --- erreurs a l'execution --------------------------------------------------
+# --- run-time errors --------------------------------------------------------
 
 def test_requires_and_ensures_violations():
     src = """

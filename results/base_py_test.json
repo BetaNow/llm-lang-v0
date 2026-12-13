@@ -1,0 +1,35 @@
+{
+ "greedy": {
+  "pass@1": 0.9166666666666666,
+  "tasks_solved_any": 22,
+  "n_samples": 24,
+  "parse_rate": 1.0,
+  "mean_test_frac": 0.9886363636363636,
+  "outcomes": {
+   "ok": 266,
+   "exception:ZeroDivisionError": 2,
+   "wrong_answer": 1
+  }
+ },
+ "sampled": {
+  "pass@1": 0.7864583333333334,
+  "tasks_solved_any": 23,
+  "n_samples": 192,
+  "parse_rate": 0.984375,
+  "mean_test_frac": 0.8763561091686092,
+  "outcomes": {
+   "ok": 1886,
+   "wrong_answer": 128,
+   "exception:NameError": 31,
+   "exception:IndexError": 3,
+   "exception:TypeError": 20,
+   "exception:ZeroDivisionError": 6
+  }
+ },
+ "n_tasks": 24,
+ "lang": "py",
+ "split": "test",
+ "tag": "base",
+ "adapter": null,
+ "seconds": 61.0
+}

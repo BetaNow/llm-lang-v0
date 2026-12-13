@@ -1,17 +1,17 @@
-"""Veri : un petit langage pense pour que le code ecrit par un LLM soit verifiable.
+"""Veri: a small language designed so that code written by an LLM is verifiable.
 
-Syntaxe proche de Python, mais :
-  * types explicites partout (int, bool, list[int]) et verification statique des types ;
-  * declaration obligatoire des variables avec `let` (portee de bloc, pas de masquage) ;
-  * contrats `requires` / `ensures` verifies a l'execution ;
-  * pas de "truthiness", pas d'index negatif, pas de division `/` ;
-  * toutes les erreurs sont des objets JSON {kind, line, message}.
+Python-like syntax, but:
+  * explicit types everywhere (int, bool, list[int]) and static type checking;
+  * variables must be declared with `let` (block scope, no shadowing);
+  * `requires` / `ensures` contracts checked at run time;
+  * no truthiness, no negative indexes, no `/` division;
+  * every error is a JSON object {kind, line, message}.
 
-API :
-    parse(src) -> Program                  (leve VeriError)
-    check(program) -> list[VeriError]      (verification statique)
-    call(program, name, args) -> valeur    (leve VeriError)
-    analyze(src) -> dict                   (parse + check, resultat JSON)
+API:
+    parse(src) -> Program                  (raises VeriError)
+    check(program) -> list[VeriError]      (static checking)
+    call(program, name, args) -> value     (raises VeriError)
+    analyze(src) -> dict                   (parse + check, JSON result)
 """
 from __future__ import annotations
 
@@ -21,21 +21,21 @@ from dataclasses import dataclass, field
 from typing import Any
 
 # ---------------------------------------------------------------------------
-# Erreurs structurees
+# Structured errors
 # ---------------------------------------------------------------------------
 
 ERROR_KINDS = {
-    "parse_error",        # syntaxe invalide
-    "type_error",         # types incompatibles (statique)
-    "name_error",         # variable / fonction inconnue ou redeclaree (statique)
-    "missing_return",     # un chemin de la fonction ne renvoie rien (statique)
-    "signature_mismatch", # la fonction ne correspond pas a la signature demandee
-    "requires_violation", # precondition fausse a l'appel
-    "ensures_violation",  # postcondition fausse au retour
-    "assert_violation",   # assert faux
-    "index_error",        # index hors limites (y compris negatif)
+    "parse_error",        # invalid syntax
+    "type_error",         # incompatible types (static)
+    "name_error",         # unknown or redeclared variable / function (static)
+    "missing_return",     # some path of the function returns nothing (static)
+    "signature_mismatch", # the function does not match the requested signature
+    "requires_violation", # precondition false at call time
+    "ensures_violation",  # postcondition false at return
+    "assert_violation",   # failed assert
+    "index_error",        # index out of range (including negative)
     "zero_division",
-    "timeout",            # budget d'execution epuise
+    "timeout",            # execution budget exhausted
     "recursion_limit",
     "runtime_error",
 }
@@ -57,7 +57,7 @@ class VeriError(Exception):
 
 
 # ---------------------------------------------------------------------------
-# Lexer (avec INDENT / DEDENT comme Python)
+# Lexer (with INDENT / DEDENT, like Python)
 # ---------------------------------------------------------------------------
 
 KEYWORDS = {
@@ -81,7 +81,7 @@ class Tok:
 def tokenize(src: str) -> list[Tok]:
     toks: list[Tok] = []
     indents = [0]
-    depth = 0  # profondeur de parentheses : les retours a la ligne y sont ignores
+    depth = 0  # bracket depth: newlines inside brackets are ignored
     lines = src.replace("\t", "    ").split("\n")
     for lineno, raw in enumerate(lines, start=1):
         stripped = raw.strip()
@@ -159,7 +159,7 @@ def ListT(elem):
     return ("list", elem)
 
 
-ANYLIST = ("list", None)  # type de []
+ANYLIST = ("list", None)  # type of []
 
 
 def tstr(t) -> str:
@@ -266,7 +266,7 @@ class Let(Node):
 @dataclass
 class Assign(Node):
     name: str
-    index: Any  # None ou expression d'index
+    index: Any  # None or an index expression
     value: Any
 
 
@@ -353,7 +353,7 @@ class Parser:
         self.i = 0
         self.loop_depth = 0
 
-    # utilitaires
+    # helpers
     @property
     def tok(self) -> Tok:
         return self.toks[self.i]
@@ -381,7 +381,7 @@ class Parser:
             raise VeriError("parse_error", t.line, f"expected {what or repr(exp)}, got {got!r}")
         return self.next()
 
-    # programme
+    # program
     def program(self) -> Program:
         prog = Program()
         while not self.at("EOF"):
@@ -446,7 +446,7 @@ class Parser:
 
     def block(self) -> list:
         self.expect("OP", ":")
-        if not self.at("NEWLINE"):  # bloc sur une seule ligne : `if c: return x`
+        if not self.at("NEWLINE"):  # single-line block: `if c: return x`
             return [self.simple_stmt()]
         self.next()
         self.expect("INDENT", what="an indented block")
@@ -526,7 +526,7 @@ class Parser:
             if self.loop_depth == 0:
                 raise VeriError("parse_error", t.line, f"'{t.value}' outside of a loop")
             return Break(t.line) if t.value == "break" else Continue(t.line)
-        # affectation, x[i] = e, x += e, xs.append(e)
+        # assignment, x[i] = e, x += e, xs.append(e)
         if self.at("NAME"):
             name = self.next().value
             if self.at_op("."):
@@ -556,7 +556,7 @@ class Parser:
                 raise VeriError("parse_error", t.line, "tuple assignment is not supported in Veri (assign one variable per line)")
         raise VeriError("parse_error", t.line, "expected a statement (let, assignment, if, while, for, return, assert, xs.append(v))")
 
-    # expressions (precedence Python)
+    # expressions (Python precedence)
     def expr(self):
         e = self.or_expr()
         if self.at_kw("if"):
@@ -710,11 +710,11 @@ def parse(src: str) -> Program:
 
 
 # ---------------------------------------------------------------------------
-# Verificateur statique (types, noms, chemins de retour)
+# Static checker (types, names, return paths)
 # ---------------------------------------------------------------------------
 
 BUILTINS = {"len", "abs", "min", "max", "sum", "sorted", "reversed", "range", "all", "any"}
-RESERVED = BUILTINS | {"int", "bool", "list"}  # `result` reste utilisable dans le corps
+RESERVED = BUILTINS | {"int", "bool", "list"}  # `result` stays usable in the body
 
 
 def compatible(expected, got) -> bool:
@@ -848,7 +848,7 @@ class Checker:
             self.err("type_error", e.line, f"'{what}' condition must be bool, got {tstr(t)} (no implicit truthiness in Veri)")
 
     def expr(self, e, scopes):
-        """Renvoie le type, ou None si une erreur a deja ete signalee."""
+        """Return the type, or None if an error was already reported."""
         m = getattr(self, "e_" + type(e).__name__)
         return m(e, scopes)
 
@@ -1043,7 +1043,7 @@ def check(prog: Program) -> list[VeriError]:
 
 
 # ---------------------------------------------------------------------------
-# Interpreteur
+# Interpreter
 # ---------------------------------------------------------------------------
 
 
@@ -1100,7 +1100,7 @@ class Interp:
                 self.block(f.body, env)
             except _Return as r:
                 result, rline = r.value, r.line
-            else:  # ne devrait pas arriver si check() est passe
+            else:  # cannot happen once check() has passed
                 raise VeriError("missing_return", f.line, f"'{name}' finished without returning")
             for c in f.contracts:
                 if c.kind == "ensures" and not self.eval(c.cond, [entry, {"result": result}]):
@@ -1296,12 +1296,12 @@ def call(prog: Program, name: str, args: list, fuel: int = 200_000):
 
 
 # ---------------------------------------------------------------------------
-# Points d'entree pratiques
+# Convenience entry points
 # ---------------------------------------------------------------------------
 
 
 def analyze(src: str) -> dict:
-    """Parse + verification statique. {ok, stage, errors:[...], program}"""
+    """Parse + static check. {ok, stage, errors:[...], program}"""
     try:
         prog = parse(src)
     except VeriError as e:
@@ -1315,7 +1315,7 @@ def analyze(src: str) -> dict:
 
 
 def main(argv):
-    """python veri.py fichier.veri [fonction arg1 arg2 ...]  (args en JSON)"""
+    """python veri.py file.veri [function arg1 arg2 ...]  (args as JSON)"""
     src = open(argv[1]).read()
     res = analyze(src)
     if not res["ok"]:

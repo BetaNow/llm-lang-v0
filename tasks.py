@@ -1,7 +1,7 @@
-"""Banque de taches : chacune a une signature Veri avec contrats, une solution de
-reference en Python ET en Veri, et des tests (exemples ecrits a la main + entrees
-aleatoires filtrees par les preconditions). `python tasks.py` verifie tout et ecrit
-data/tasks.json (split entrainement / test)."""
+"""Task bank: each task has a Veri signature with contracts, a reference solution
+in Python AND in Veri, and tests (hand-written examples + random inputs filtered by
+the preconditions). `python tasks.py` checks everything and writes data/tasks.json
+(train / test split)."""
 from __future__ import annotations
 
 import json
@@ -18,7 +18,7 @@ def T(name, cat, desc, header, py, body, examples, gen=None):
                       veri=header.strip("\n") + "\n" + body.strip("\n"), examples=examples, gen=gen or {}))
 
 
-# ============================ arithmetique ==================================
+# ============================ arithmetic ====================================
 T("abs_diff", "arith", "Return the absolute difference between a and b.", """
 def abs_diff(a: int, b: int) -> int:
     ensures result >= 0
@@ -537,7 +537,7 @@ def ticket_price(age: int, student: bool) -> int:
     return 10
 """, [(2, False), (8, True), (20, True), (20, False), (70, False)], {"age": ("int", 0, 120)})
 
-# ============================ listes ========================================
+# ============================ lists =========================================
 L = lambda lo=0, hi=8, a=-20, b=20, s=False: ("list", lo, hi, a, b, s)
 
 T("sum_list", "list", "Return the sum of the elements of xs (0 for an empty list).", """
@@ -1272,7 +1272,7 @@ def build(n_random: int = 8, seed: int = 0) -> list[dict]:
         tests = []
         for args in inputs:
             exp_py = run_py(t["py"], t["name"], args)
-            exp_veri = veri.call(prog, t["name"], args)  # leve si un contrat est faux
+            exp_veri = veri.call(prog, t["name"], args)  # raises if a contract is false
             assert exp_py == exp_veri and type(exp_py) is type(exp_veri), (t["name"], args, exp_py, exp_veri)
             tests.append({"args": args, "expected": exp_py})
         out.append(dict(name=t["name"], cat=t["cat"], desc=t["desc"], header=t["header"],
@@ -1282,7 +1282,7 @@ def build(n_random: int = 8, seed: int = 0) -> list[dict]:
 
 
 def split(tasks: list[dict], seed: int = 1, test_frac: float = 1 / 3):
-    """Split stratifie par categorie."""
+    """Split stratified by category."""
     rng = random.Random(seed)
     train, test = [], []
     for cat in sorted({t["cat"] for t in tasks}):
@@ -1302,7 +1302,7 @@ if __name__ == "__main__":
     with open("data/tasks.json", "w") as fh:
         json.dump({"train": train, "test": test}, fh, indent=1)
     from collections import Counter
-    print(f"{len(tasks)} taches verifiees ({Counter(t['cat'] for t in tasks)}), "
-          f"{sum(len(t['tests']) for t in tasks)} tests au total")
+    print(f"{len(tasks)} tasks verified ({Counter(t['cat'] for t in tasks)}), "
+          f"{sum(len(t['tests']) for t in tasks)} tests in total")
     print(f"train={len(train)} test={len(test)}")
     print("test:", [t["name"] for t in test])

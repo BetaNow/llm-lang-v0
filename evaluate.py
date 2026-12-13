@@ -1,4 +1,4 @@
-"""Mesure du pass@1 (glouton + echantillonne) en Veri et/ou en Python.
+"""Measure pass@1 (greedy + sampled) in Veri and/or Python.
 
 python evaluate.py --langs veri,py --split test --tag base
 python evaluate.py --langs veri --split test --adapter runs/grpo/final --tag rl
@@ -11,6 +11,9 @@ import os
 import time
 from collections import Counter
 
+# no C compiler on the machine: disable the Triton kernels downloaded from the Hub
+os.environ.setdefault("USE_HUB_KERNELS", "NO")
+
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -20,7 +23,7 @@ MODEL = "Qwen/Qwen2.5-Coder-1.5B-Instruct"
 
 
 def generate(model, tok, prompts, n, temperature, max_new_tokens, batch_seqs=32):
-    """Renvoie une liste (par prompt) de n textes."""
+    """Return a list (one per prompt) of n texts."""
     texts = [tok.apply_chat_template(p, tokenize=False, add_generation_prompt=True) for p in prompts]
     per_batch = max(1, batch_seqs // n)
     out = []

@@ -1,6 +1,6 @@
-"""Prompts (Veri et Python), extraction du code, correction et recompense.
+"""Prompts (Veri and Python), code extraction, grading and reward.
 
-Utilise par evaluate.py (mesure pass@1) et train_grpo.py (recompense GRPO)."""
+Used by evaluate.py (pass@1 measurement) and train_grpo.py (GRPO reward)."""
 from __future__ import annotations
 
 import json
@@ -92,7 +92,7 @@ def prompt_py(task) -> list[dict]:
 
 
 # ---------------------------------------------------------------------------
-# Extraction du code
+# Code extraction
 # ---------------------------------------------------------------------------
 
 FENCE = re.compile(r"```[ \t]*([A-Za-z0-9_+-]*)[ \t]*\n(.*?)(?:```|$)", re.S)
@@ -109,7 +109,7 @@ def extract_code(text: str, name: str) -> str | None:
 
 
 # ---------------------------------------------------------------------------
-# Correction Veri
+# Veri grading
 # ---------------------------------------------------------------------------
 
 _header_cache: dict = {}
@@ -131,7 +131,7 @@ def same_value(a, b) -> bool:
 
 
 def grade_veri(text: str, task) -> dict:
-    """Renvoie {parse, check, n_pass, n_tests, frac, passed, errors, outcomes, reward}."""
+    """Return {parse, check, n_pass, n_tests, frac, passed, errors, outcomes, reward}."""
     n = len(task["tests"])
     res = {"parse": False, "check": False, "n_pass": 0, "n_tests": n, "frac": 0.0, "passed": False,
            "errors": [], "outcomes": [], "reward": 0.0}
@@ -158,7 +158,7 @@ def grade_veri(text: str, task) -> dict:
         res["errors"] = [{"kind": "signature_mismatch", "line": f.line,
                           "message": "signature differs from the requested one: " + task["header"].split("\n")[0]}]
         return res
-    # les contrats de la specification sont toujours appliques, meme si le modele les a omis
+    # the specification's contracts are always enforced, even if the model dropped them
     have = {c.text for c in f.contracts}
     f.contracts = f.contracts + [c for c in spec.contracts if c.text not in have]
     errs = veri.check(prog)
@@ -185,7 +185,7 @@ def grade_veri(text: str, task) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Correction Python (sous-processus isole, avec delai)
+# Python grading (isolated subprocess, with timeouts)
 # ---------------------------------------------------------------------------
 
 PY_RUNNER = r'''
@@ -238,7 +238,7 @@ def grade_py(text: str, task) -> dict:
             p = subprocess.run([sys.executable, "-I", "-c", PY_RUNNER], input=payload, capture_output=True,
                                text=True, timeout=60, cwd=d)
             out = json.loads(p.stdout.strip().split("\n")[-1])
-        except Exception as e:  # timeout global, sortie illisible...
+        except Exception as e:  # global timeout, unreadable output...
             res["error"] = f"runner failure: {type(e).__name__}"
             return res
     if out["compile"]:
@@ -260,19 +260,19 @@ def load_tasks(path=None):
 
 
 if __name__ == "__main__":
-    # auto-test : les solutions de reference doivent obtenir la recompense maximale
+    # self-test: the reference solutions must get the maximum reward
     d = load_tasks()
     for t in d["train"] + d["test"]:
         g = grade_veri("```veri\n" + t["ref_veri"] + "\n```", t)
         assert g["passed"] and abs(g["reward"] - 1.0) < 1e-9, (t["name"], g["errors"])
         body_only = "```veri\n" + "\n".join(l for l in t["ref_veri"].split("\n") if not l.strip().startswith(("requires", "ensures"))) + "\n```"
-        assert grade_veri(body_only, t)["passed"], t["name"]  # contrats re-injectes
+        assert grade_veri(body_only, t)["passed"], t["name"]  # contracts re-injected
         gp = grade_py("```python\n" + t["ref_py"] + "\n```", t)
         assert gp["passed"], (t["name"], gp)
-    print("harness OK:", len(d["train"]) + len(d["test"]), "taches, references a 100 % en Veri et en Python")
-    print("--- exemple de prompt Veri ---")
+    print("harness OK:", len(d["train"]) + len(d["test"]), "tasks, references score 100 % in Veri and in Python")
+    print("--- example Veri prompt ---")
     for m in prompt_veri(d["test"][0]):
         print(f"[{m['role']}]\n{m['content']}\n")
-    print("--- exemple de prompt Python ---")
+    print("--- example Python prompt ---")
     for m in prompt_py(d["test"][0]):
         print(f"[{m['role']}]\n{m['content']}\n")

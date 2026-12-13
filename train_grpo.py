@@ -1,0 +1,144 @@
+"""Short GRPO + LoRA training on the Veri training tasks.
+
+Graded reward (harness.grade_veri):
+  0.1 if the code parses, +0.2 if it passes the static checker, +0.7 * fraction of tests passed.
+
+python train_grpo.py --max_steps 200 --time_limit_min 100
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import random
+import time
+
+# no C compiler on the machine: disable the Triton kernels downloaded from the Hub
+os.environ.setdefault("USE_HUB_KERNELS", "NO")
+
+import torch
+from datasets import Dataset
+from peft import LoraConfig
+from transformers import TrainerCallback
+from trl import GRPOConfig, GRPOTrainer
+
+import harness
+
+MODEL = "Qwen/Qwen2.5-Coder-1.5B-Instruct"
+
+
+class StatsCallback(TrainerCallback):
+    """Time per step, peak VRAM (torch) and stop after a time budget."""
+
+    def __init__(self, path, time_limit_s):
+        self.path, self.time_limit_s = path, time_limit_s
+        self.t_start = self.t_last = None
+
+    def on_train_begin(self, args, state, control, **kw):
+        self.t_start = self.t_last = time.time()
+        torch.cuda.reset_peak_memory_stats()
+
+    def on_step_end(self, args, state, control, **kw):
+        now = time.time()
+        rec = {"step": state.global_step, "step_s": round(now - self.t_last, 2), "elapsed_s": round(now - self.t_start, 1),
+               "max_alloc_gb": round(torch.cuda.max_memory_allocated() / 2**30, 2),
+               "max_reserved_gb": round(torch.cuda.max_memory_reserved() / 2**30, 2)}
+        self.t_last = now
+        with open(self.path, "a") as fh:
+            fh.write(json.dumps(rec) + "\n")
+        if now - self.t_start > self.time_limit_s:
+            print(f"time budget reached at step {state.global_step}, stopping", flush=True)
+            control.should_training_stop = True
+            control.should_save = True
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--max_steps", type=int, default=200)
+    ap.add_argument("--time_limit_min", type=float, default=100)
+    ap.add_argument("--lr", type=float, default=2e-5)
+    ap.add_argument("--num_generations", type=int, default=8)
+    ap.add_argument("--prompts_per_step", type=int, default=4)
+    ap.add_argument("--micro_batch", type=int, default=8)
+    ap.add_argument("--max_completion_length", type=int, default=400)
+    ap.add_argument("--out", default="runs/grpo")
+    args = ap.parse_args()
+
+    os.makedirs(args.out, exist_ok=True)
+    tasks = harness.load_tasks()["train"]
+    by_name = {t["name"]: t for t in tasks}
+    rows = [{"prompt": harness.prompt_veri(t), "task_name": t["name"]} for t in tasks]
+    random.Random(0).shuffle(rows)
+    ds = Dataset.from_list(rows)
+
+    cache: dict = {}
+    reward_log = open(os.path.join(args.out, "rewards.jsonl"), "a")
+
+    def graded(completions, task_name):
+        out = []
+        for c, name in zip(completions, task_name):
+            text = c[0]["content"] if isinstance(c, list) else c
+            key = (name, text)
+            if key not in cache:
+                cache[key] = harness.grade_veri(text, by_name[name])
+            out.append(cache[key])
+        return out
+
+    # three functions whose sum is the graded reward; TRL logs each one separately
+    def r_parse(prompts, completions, task_name, trainer_state=None, log_metric=None, **kw):
+        gs = graded(completions, task_name)
+        if log_metric is not None:
+            log_metric("frac_full_pass", sum(g["passed"] for g in gs) / len(gs))
+        if trainer_state is not None:
+            reward_log.write(json.dumps({"step": trainer_state.global_step, "rewards": [round(g["reward"], 3) for g in gs],
+                                         "parse": [g["parse"] for g in gs], "check": [g["check"] for g in gs],
+                                         "passed": [g["passed"] for g in gs], "tasks": list(task_name)}) + "\n")
+            reward_log.flush()
+        return [0.1 * g["parse"] for g in gs]
+
+    def r_check(prompts, completions, task_name, **kw):
+        return [0.2 * g["check"] for g in graded(completions, task_name)]
+
+    def r_tests(prompts, completions, task_name, **kw):
+        out = [0.7 * g["frac"] for g in graded(completions, task_name)]
+        if len(cache) > 20000:
+            cache.clear()
+        return out
+
+    total = args.num_generations * args.prompts_per_step
+    accum = total // args.micro_batch
+    cfg = GRPOConfig(
+        output_dir=args.out,
+        learning_rate=args.lr,
+        lr_scheduler_type="constant_with_warmup",
+        warmup_steps=5,
+        max_steps=args.max_steps,
+        per_device_train_batch_size=args.micro_batch,
+        gradient_accumulation_steps=accum,
+        num_generations=args.num_generations,
+        max_completion_length=args.max_completion_length,
+        temperature=0.9,
+        beta=0.0,
+        bf16=True,
+        gradient_checkpointing=True,
+        logging_steps=1,
+        save_steps=50,
+        save_total_limit=3,
+        report_to="none",
+        seed=0,
+        model_init_kwargs={"dtype": torch.bfloat16},
+    )
+    lora = LoraConfig(r=32, lora_alpha=64, lora_dropout=0.05, task_type="CAUSAL_LM",
+                      target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
+    trainer = GRPOTrainer(model=MODEL, reward_funcs=[r_parse, r_check, r_tests], args=cfg, train_dataset=ds,
+                          peft_config=lora, callbacks=[StatsCallback(os.path.join(args.out, "steps.jsonl"), args.time_limit_min * 60)])
+    t0 = time.time()
+    trainer.train()
+    trainer.save_model(os.path.join(args.out, "final"))
+    with open(os.path.join(args.out, "log_history.json"), "w") as fh:
+        json.dump(trainer.state.log_history, fh, indent=1)
+    print(f"finished in {(time.time() - t0) / 60:.1f} min, {trainer.state.global_step} steps", flush=True)
+
+
+if __name__ == "__main__":
+    main()

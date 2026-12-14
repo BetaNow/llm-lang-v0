@@ -1,11 +1,17 @@
-# Veri v0 — feasibility report (INTERIM)
+# Veri v0: feasibility report
 
-**Status, 2026-12-14:** the language, the task bank and the baseline measurements are done.
-**The GRPO training is not done:** the first run crashed Windows on the training PC after 13 steps
-(see "Problems"), and the user chose not to relaunch that night. So this report has **no "after RL"
-number yet**. Everything below is measured, nothing is projected.
+**Date:** 2026-12-14. Code: `~/llm-lang-v0` on alphanow (local git repo, no remote). All numbers below
+are measured; nothing is projected.
 
-Code: `~/llm-lang-v0` on alphanow (local git repo, no remote).
+**Results in brief:**
+
+1. **Learnable language: yes.** A 1.5B model taught Veri by reinforcement learning alone, with no
+   Veri training data, goes from **45.8% to 75.0% pass@1** (greedy) on 24 unseen test tasks, and from
+   **14.6% to 74.5%** with sampling. The same model in Python scores 91.7% / 78.6%.
+2. **Verifiability: no gain yet, and this RL setup made it worse.** The model learned to drop every
+   contract it used to write, and the reward did nothing to stop it. After RL only 13% of its wrong runs
+   are flagged by an error (52% before RL, 32% for Python). The project needs a reward that values good
+   contracts.
 
 ## 1. Idea in one paragraph
 
@@ -25,7 +31,7 @@ Python-like syntax (so the model can transfer what it knows), but stricter:
 | Variables | must be declared: `let total: int = 0`; block scope; no shadowing; params reassignable |
 | Contracts | `requires <bool>` / `ensures <bool>` at the start of the body, checked at every call / return; `result` = returned value; `ensures` sees the parameters' entry values |
 | Control flow | `if/elif/else`, `while`, `for x in <list>`, `break`, `continue`, `return`, `assert`, recursion, helper functions |
-| Expressions | `+ - * // %` (no `/`), comparisons incl. chains, `and or not`, `in`, ternary, indexing, slices, list literals, comprehensions, `xs + ys` |
+| Expressions | `+ - * // %` (no `/`, no `**`), comparisons incl. chains, `and or not`, `in`, ternary, indexing, slices, list literals, comprehensions, `xs + ys` |
 | Builtins | `len abs min max sum sorted reversed range all any`; method: `xs.append(v)` only |
 | Deliberately absent | truthiness (`if xs:` is a type error), negative indexes (`xs[-1]` is a run-time error), strings, tuples, dicts, `None`, imports |
 | Semantics | lists are values (copied on assignment / call): no aliasing |
@@ -54,8 +60,8 @@ tree-walking interpreter with an execution budget), about 1,300 lines of Python 
 - Split, stratified by category: **48 training tasks / 24 test tasks**. Test tasks are never used in training.
 - Prompts: the model sees the description, the signature (+ contracts for Veri, or the same constraints
   as text for Python) and 2 examples. The Veri prompt also contains a one-page language spec with
-  2 example functions (not from the task bank). The task's contracts are always re-enforced by the
-  grader, even if the model drops them.
+  2 example functions (not from the task bank). The grader always re-enforces the task's contracts,
+  even if the model drops them.
 
 ## 4. Setup
 
@@ -65,111 +71,124 @@ tree-walking interpreter with an execution budget), about 1,300 lines of Python 
   TRL 1.20, peft 0.22.
 - pass@1 is measured two ways: **greedy** (1 sample) and **sampled** (T = 0.8, 8 samples per task,
   pass@1 = mean success rate). Max 512 new tokens.
-- Planned GRPO: LoRA r=32 on all projections, 4 tasks × 8 completions per step, lr 2e-5, β = 0,
-  T = 0.9, graded reward = 0.1 (parses) + 0.2 (passes the checker) + 0.7 × (fraction of tests passed).
+- GRPO (TRL): LoRA r=32 / alpha=64 on all attention and MLP projections; 4 tasks × 8 completions =
+  32 completions per step; lr 2e-5 (constant after 5 warm-up steps); β = 0 (no reference model);
+  T = 0.9; max 320 completion tokens; 400 steps. Graded reward = 0.1 (parses) + 0.2 (passes the static
+  checker) + 0.7 × (fraction of tests passed).
 
 ## 5. Results
 
-### pass@1 on the 24 test tasks
+### pass@1 on the 24 test tasks (never seen in training)
 
 | | greedy pass@1 | sampled pass@1 (T=0.8, n=8) |
 |---|---|---|
-| Veri, before RL | **45.8%** (11/24) | **14.6%** |
-| Veri, after RL | *not measured (training crashed)* | *not measured* |
-| Python, same model | **91.7%** (22/24) | **78.6%** |
+| Veri, before RL | 45.8% (11/24) | 14.6% |
+| **Veri, after RL** | **75.0% (18/24)** | **74.5%** |
+| Python, same base model | 91.7% (22/24) | 78.6% |
 
 ![pass@1](figures/pass_at_1.png)
 
-On the 48 training tasks: Veri 39.6% greedy / 18.5% sampled; Python 91.7% / 88.8%.
-
-**Where Veri fails, before RL (test tasks):**
-
-| | greedy | sampled |
+| Veri, test tasks | before RL (greedy / sampled) | after RL (greedy / sampled) |
 |---|---|---|
-| program parses | 79% | 29% |
-| passes the static checker | 71% | 21% |
-| mean fraction of tests passed | 61% | 17% |
+| program parses | 79% / 29% | 92% / 92% |
+| passes the static checker | 71% / 21% | 92% / 91% |
+| mean fraction of tests passed | 61% / 17% | 81% / 81% |
 
-With sampling, the model mostly drifts to other syntaxes: braces and `;` (Dafny/C-like
-`function f(n: int) returns(int) { ... }`), example code at top level, `y: int = ...` without `let`,
-`result` used without declaration. Once a Veri program parses and passes the checker, it is usually close
-to correct. **The gap to Python is mostly a syntax and "language prior" gap.** That is exactly what
-RL with an automatic checker reward is supposed to close, so the training step is the key experiment
-still missing.
+On the 48 **training** tasks, Veri goes from 39.6% to 95.8% greedy (18.5% → 95.6% sampled), against
+91.7% for Python. The training tasks were seen about 33 times each, so this mostly measures
+memorisation. The test-set numbers are the ones that count.
 
-### Bugs flagged vs. silent (before RL, test tasks, all 216 programs per language)
+Before RL, the model mostly failed on syntax. With sampling it drifted to other languages: braces and
+`;` (Dafny/C-like `function f(n: int) returns(int) { ... }`), example code at top level, `x: int = ...`
+without `let`. RL fixed most of this. The remaining test failures are concentrated in 6 tasks:
+`is_prime` (uses `n**0.5`; `**` does not exist in Veri), `reverse_list`, `rotate_left`,
+`second_largest`, `nth_smallest` and `sort_desc` (wrong algorithms that the weak specification
+contracts do not catch, see below).
 
-For every failing test run, we look at whether the failure produced an error or a silently wrong answer:
+### GRPO training
 
-| | failing test runs | silent wrong answer | flagged by an error |
-|---|---|---|---|
-| Python | 191 | 129 (**68%**) | 62 (32%): NameError 31, TypeError 20, ZeroDivisionError 8, IndexError 3 |
-| Veri | 110 | 40 (**36%**) | 70 (64%): ensures 29, index 27, requires 14 |
-
-Not every Veri "flag" is a caught bug, so `analysis.py` separates them: every failing Veri run is
-re-executed with **all contracts removed**. If the answer is then correct, the flag was a **false alarm**
-from a contract *written by the model* that was too strict. (The specification's own contracts hold on
-every expected output by construction, so a false alarm always comes from the model's own contract.)
-Otherwise the run is a **genuine bug**, and it counts as *flagged* if it produced a structured error.
-
-| | genuine bug runs | flagged by an error | silent wrong answer | false alarms |
-|---|---|---|---|---|
-| Python, test | 191 | 62 (**32%**) | 129 (68%) | (no contracts) |
-| Veri, test | 84 | 44 (**52%**): index 27, ensures 15, requires 2 | 40 (48%) | 26 |
-| Python, train | 281 | 91 (**32%**) | 190 (68%) | (no contracts) |
-| Veri, train | 77 | 52 (**68%**): ensures 28, requires 17, index 4, timeout 3 | 25 (32%) | **144** |
-
-- **Encouraging:** when a Veri program is wrong, it reports it with a typed error and a line number
-  about 52–68% of the time, against about 32% for Python. The specification contracts catch real wrong
-  answers, and forbidding negative indexes turns silent mistakes into errors.
-- **Problem:** the model writes many over-strict contracts of its own. On the training tasks, false
-  alarms (144) outnumber genuine flagged bugs (52). A language with contracts is only useful if the
-  contracts the model writes are right, so this needs its own reward or metric.
-- **Limits:** one small model, 24 test tasks; the Veri and Python programs are different programs (the
-  Python ones are more often correct), so this compares failure *modes*, not the same bugs.
-
-### GRPO: 13 steps before the crash (not a result)
+![reward curve](figures/reward_curve.png)
 
 | | value |
 |---|---|
-| steps completed | 13 of about 160 planned (100-minute budget) |
-| time per step | first step 36.7 s; mean 27 s over 13 steps (range 13.6–46.4 s) |
-| peak VRAM | PyTorch reserved **16.7 GB** at step 12 (allocated 8.3 GB); `nvidia-smi` 15.9 / 16.3 GB used |
-| mean reward per step | 0.47, 0.41, 0.38, 0.35, 0.37, 0.46, 0.61, 0.41, 0.62, 0.26, 0.55, 0.79, 0.73 |
+| duration | **85.8 min**, 400 steps (12,800 completions) |
+| time per step | mean 12.9 s (median 12.3 s); about 27 s for the first steps, then shorter as completions shrink |
+| peak VRAM (PyTorch) | **8.0 GB reserved** (7.75 GB allocated), under a 12 GB cap set on purpose |
+| whole card (`nvidia-smi`) | about 10 GB, up to 15.9 GB while Windows apps were also using the GPU |
+| mean reward | 0.58 over the first 20 steps → 0.98 over the last 20 |
+| programs passing all tests | 47% → 95% |
+| completion length | down to about 61 tokens at the end (short, contract-free functions) |
 
-The rewards vary a lot within each group of 8, so GRPO has a learning signal. 13 noisy steps on
-training prompts do not show that learning happened, so this is not reported as evidence.
+![VRAM and time](figures/vram_time.png)
+
+The reward saturates around step 100. After that, most groups of 8 completions get identical rewards
+(at step 400, every group did), so GRPO has no signal left. About 100 steps (about 25 minutes) would
+have given nearly the same model.
+
+### Verifiability: are bugs flagged or silent?
+
+Every failing test run is classified. For Veri, the program is re-run with **all contracts removed**:
+- if the answer is then correct, the failure was a **false alarm** from a contract *written by the
+  model* that was too strict (the specification's own contracts hold on every expected output, by
+  construction);
+- otherwise it is a **genuine bug**, counted as *flagged* if it produced a structured error.
+
+| test tasks | genuine bug runs | flagged by an error | silent wrong answer | false alarms |
+|---|---|---|---|---|
+| Python (same base model) | 191 | 62 (**32%**) | 129 | (no contracts) |
+| Veri, before RL | 84 | 44 (**52%**): index 27, ensures 15, requires 2 | 40 | 26 |
+| Veri, after RL | 225 | 29 (**13%**): division by zero 14, ensures 13, index 2 | 196 | 0 |
+
+Contracts per Veri program (average over all generated programs):
+
+| | contracts the model wrote itself | specification contracts it kept |
+|---|---|---|
+| before RL (test / train) | 0.77 / 0.89 | 1.39 / 1.13 |
+| after RL (test / train) | **0.00 / 0.00** | **0.00 / 0.00** |
+
+What this means:
+
+- **Before RL**, Veri looked promising: about half of the genuine bugs were flagged, against a third in
+  Python. But the model also wrote many over-strict contracts: 26 false alarms on the test tasks, and on
+  the training tasks 144 false alarms against 52 flagged bugs.
+- **RL removed every contract.** The reward gave nothing for writing contracts, and an over-strict
+  contract cost reward, so the cheapest policy was to write none. The specification contracts are still
+  enforced, because the grader re-injects them. But they are often weak: for example, `reverse_list`
+  only ensures `len(result) == len(xs)`, so a program that copies the list without reversing it fails
+  silently. After RL, Veri flags fewer bugs than Python (13% vs 32%). Most failing programs now run
+  cleanly, and Python's flagged errors were partly `NameError`s from sloppy code.
+- **Caveats:** one small model, one run, 24 test tasks (one task = 4.2 points). The Veri and Python
+  programs are different programs, so these numbers compare failure *modes*, not the same bugs.
 
 ## 6. Problems encountered
 
 1. **No C compiler on alphanow:** Triton cannot JIT-compile, and two libraries use Triton by default:
    transformers 5 downloads Hub kernels (fixed with `USE_HUB_KERNELS=NO`) and TRL 1.20 uses a Triton
    log-prob kernel (fixed by forcing its pure-PyTorch fallback). No sudo, so installing gcc was not an option.
-2. **Windows crash during GRPO:** after about 6 minutes (step 13) Windows hit a bugcheck
-   **0x133 DPC_WATCHDOG_VIOLATION** and rebooted (minidump `C:\WINDOWS\Minidump\121326-10843-01.dmp`).
-   Just before, the GPU was at 100% with memory pinned at 15.9 / 16.3 GB, and PyTorch had reserved more
-   than the card holds. Most likely cause (not confirmed without analysing the dump): memory
-   over-subscription spilling into WDDM shared memory under WSL2, which the NVIDIA driver handles badly.
-   The run had no checkpoint yet. Mitigations, already in `train_grpo.py` but **not tested yet**: hard cap
-   `torch.cuda.set_per_process_memory_fraction(0.75)` (an OOM then raises in Python instead of spilling),
-   `expandable_segments`, micro-batch 8 → 4, max completion 400 → 320 tokens, checkpoint every 20 steps.
-3. After the reboot the machine was unreachable over SSH for the night (probably asleep or WSL
-   stopped); the bug analysis ran the next morning, on CPU only.
-4. Minor: my first launch did not start because of a shell `cd` in a background subshell.
+2. **The first GRPO run crashed Windows** at step 13: bugcheck **0x133 DPC_WATCHDOG_VIOLATION**, then an
+   automatic reboot (minidump `C:\WINDOWS\Minidump\121326-10843-01.dmp`). PyTorch had reserved 16.7 GB
+   on the 16 GB card; under WSL2 the overflow spills into shared system memory. Most likely cause (not
+   confirmed without analysing the dump): the NVIDIA driver choking on that over-subscription. The
+   second run used guard rails: `torch.cuda.set_per_process_memory_fraction(0.75)`, `expandable_segments`,
+   micro-batches of 4, max 320 completion tokens and a checkpoint every 20 steps. It stayed at 8 GB and
+   finished without incident. Windows apps (Steam, Chrome, Parsec…) share the same card, so the whole
+   GPU still reached 15.9 GB at times. Avoid gaming on the PC during runs.
+3. The machine was unreachable for the night after the crash, so the run moved to the next morning.
+4. Minor: a shell `cd` lost in a background subshell, and a waiting loop whose `pgrep` matched itself.
 
 ## 7. Honest next steps
 
-1. **Run the GRPO training** with the memory guard rails (about 100 min) and measure Veri after RL on
-   the test tasks. This is the core missing number; without it, the project is only "a language plus
-   a baseline".
-2. Re-run `analysis.py` after RL: does training reduce the false alarms, or make them worse (the
-   reward does not penalise over-strict contracts that also fail on correct code paths)?
-3. If RL closes most of the syntax gap, the interesting question becomes: does the model write
-   *useful* contracts, or contracts that are too strict? Add a penalty for false alarms, or score
-   contracts against the reference solution.
-4. Make the comparison fairer: Python with the same contracts written as `assert`s, more test tasks (24
-   is coarse: one task = 4.2 points), several seeds.
-5. Analyse the Windows minidump to confirm the crash cause before longer runs.
+1. **Reward the contracts.** A contract should earn reward when it holds on the reference behaviour and
+   rejects *mutants* (deliberately broken versions of the solution, which is mutation testing). Without
+   this, RL optimises contracts away, as shown above. This is the most important change for the thesis.
+2. **Write stronger specification contracts** (e.g. `reverse_list` should check every element), and
+   measure how much of the bug detection comes from the task author versus the model.
+3. **Stop earlier, or use more tasks.** The reward saturates around step 100 and the training tasks get
+   memorised (96% on train vs 75% on test). With hundreds of generated tasks, the test number would be
+   less noisy and more convincing.
+4. **Fairer comparison:** Python with the same contracts as `assert`s, several seeds, and a larger
+   model (3B or 7B fits with LoRA and the same memory cap).
+5. Add `**` (or a clearer error message) to Veri: it explains one of the six remaining failures.
 
 ## 8. Reproduce
 
@@ -179,7 +198,7 @@ python -m pytest -q test_veri.py           # 31 language tests
 python tasks.py                            # build + verify the 72 tasks -> data/tasks.json
 python harness.py                          # references score 100% in Veri and Python
 python evaluate.py --langs veri,py --split test --tag base
-python train_grpo.py --max_steps 400 --time_limit_min 100
+python train_grpo.py --max_steps 400 --time_limit_min 100     # ~86 min on the RTX 5080
 python evaluate.py --langs veri --split test --adapter runs/grpo/final --tag rl
 python analysis.py base_veri_test rl_veri_test base_py_test && python plots.py
 ```

@@ -36,6 +36,40 @@
   },
   "negative_index_errors": 2
  },
+ "rl_veri_test": {
+  "n_programs": 216,
+  "failing_runs": {
+   "failing_test_runs": 225,
+   "silent": 196,
+   "flagged": 29,
+   "silent_share": 0.871,
+   "detail": {
+    "silent_wrong_answer": 196,
+    "flagged:zero_division": 14,
+    "flagged:ensures_violation": 13,
+    "flagged:index_error": 2
+   }
+  },
+  "counterfactual_without_ensures": {
+   "would_be_silent_wrong_answer": 13
+  },
+  "genuine_bug_detection": {
+   "genuine_bug_runs": 225,
+   "flagged": 29,
+   "flagged_share": 0.129,
+   "false_alarms": 0,
+   "detail": {
+    "genuine_bug_silent": 196,
+    "genuine_bug_flagged:zero_division": 14,
+    "genuine_bug_flagged:ensures_violation": 13,
+    "genuine_bug_flagged:index_error": 2
+   }
+  },
+  "static_rejections_first_error": {
+   "name_error": 2
+  },
+  "negative_index_errors": 0
+ },
  "base_py_test": {
   "n_programs": 216,
   "failing_runs": {
@@ -90,6 +124,34 @@
    "missing_return": 4
   },
   "negative_index_errors": 2
+ },
+ "rl_veri_train": {
+  "n_programs": 432,
+  "failing_runs": {
+   "failing_test_runs": 117,
+   "silent": 108,
+   "flagged": 9,
+   "silent_share": 0.923,
+   "detail": {
+    "silent_wrong_answer": 108,
+    "flagged:ensures_violation": 9
+   }
+  },
+  "counterfactual_without_ensures": {
+   "would_be_silent_wrong_answer": 9
+  },
+  "genuine_bug_detection": {
+   "genuine_bug_runs": 117,
+   "flagged": 9,
+   "flagged_share": 0.077,
+   "false_alarms": 0,
+   "detail": {
+    "genuine_bug_silent": 108,
+    "genuine_bug_flagged:ensures_violation": 9
+   }
+  },
+  "static_rejections_first_error": {},
+  "negative_index_errors": 0
  },
  "base_py_train": {
   "n_programs": 432,

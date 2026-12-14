@@ -44,7 +44,7 @@ def reward_curve():
     ax.set_title("GRPO training on the Veri training tasks (rolling mean over 10 steps)", fontsize=10, color=INK, loc="left")
     ax.legend(frameon=False, loc="lower right")
     fig.tight_layout()
-    fig.savefig("figures/courbe_recompense.png")
+    fig.savefig("figures/reward_curve.png")
 
 
 def pass_at_1():
@@ -86,7 +86,7 @@ def vram_time():
     ax2.set_ylim(0, 16.5)
     ax.set_title("Training cost on the RTX 5080 (16 GB)", fontsize=10, color=INK, loc="left")
     fig.tight_layout()
-    fig.savefig("figures/vram_temps.png")
+    fig.savefig("figures/vram_time.png")
 
 
 if __name__ == "__main__":

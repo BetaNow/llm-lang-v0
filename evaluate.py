@@ -79,6 +79,8 @@ def main():
     ap.add_argument("--max_new_tokens", type=int, default=512)
     args = ap.parse_args()
 
+    # same guard rail as train_grpo.py: never let PyTorch over-subscribe the 16 GB card (WSL2 crash risk)
+    torch.cuda.set_per_process_memory_fraction(0.75)
     tok = AutoTokenizer.from_pretrained(MODEL, padding_side="left")
     model = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.bfloat16, device_map="cuda")
     if args.adapter:

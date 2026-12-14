@@ -1,0 +1,49 @@
+{
+ "greedy": {
+  "pass@1": 0.75,
+  "tasks_solved_any": 18,
+  "n_samples": 24,
+  "parse_rate": 0.9166666666666666,
+  "mean_test_frac": 0.8106060606060606,
+  "outcomes": {
+   "ok": 218,
+   "wrong_answer": 26,
+   "zero_division": 2
+  },
+  "check_rate": 0.9166666666666666,
+  "first_error_kinds": {
+   "parse_error": 2,
+   "zero_division": 1
+  },
+  "mean_reward": 0.8424242424242424
+ },
+ "sampled": {
+  "pass@1": 0.7447916666666666,
+  "tasks_solved_any": 20,
+  "n_samples": 192,
+  "parse_rate": 0.9166666666666666,
+  "mean_test_frac": 0.8131191724941725,
+  "outcomes": {
+   "ok": 1749,
+   "ensures_violation": 13,
+   "wrong_answer": 170,
+   "zero_division": 12,
+   "index_error": 2
+  },
+  "check_rate": 0.90625,
+  "first_error_kinds": {
+   "parse_error": 16,
+   "ensures_violation": 2,
+   "name_error": 2,
+   "zero_division": 6,
+   "index_error": 1
+  },
+  "mean_reward": 0.8421000874125874
+ },
+ "n_tasks": 24,
+ "lang": "veri",
+ "split": "test",
+ "tag": "rl",
+ "adapter": "runs/grpo/final",
+ "seconds": 22.5
+}

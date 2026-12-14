@@ -15,6 +15,8 @@ import time
 
 # no C compiler on the machine: disable the Triton kernels downloaded from the Hub
 os.environ.setdefault("USE_HUB_KERNELS", "NO")
+# fewer fragmented blocks -> lower reserved memory
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
 import torch
 from datasets import Dataset
@@ -64,10 +66,17 @@ def main():
     ap.add_argument("--lr", type=float, default=2e-5)
     ap.add_argument("--num_generations", type=int, default=8)
     ap.add_argument("--prompts_per_step", type=int, default=4)
-    ap.add_argument("--micro_batch", type=int, default=8)
-    ap.add_argument("--max_completion_length", type=int, default=400)
+    ap.add_argument("--micro_batch", type=int, default=4)
+    ap.add_argument("--max_completion_length", type=int, default=320)
+    ap.add_argument("--vram_fraction", type=float, default=0.75,
+                    help="hard cap on PyTorch GPU memory (fraction of the card)")
     ap.add_argument("--out", default="runs/grpo")
     args = ap.parse_args()
+
+    # Safety: on 2026-12-13 a run that let PyTorch reserve 16.7 GB on this 16 GB card (WSL2 then spills into
+    # shared system memory) ended in a Windows crash (bugcheck 0x133). With a hard cap, running out of memory
+    # raises a CUDA OOM error in this process instead.
+    torch.cuda.set_per_process_memory_fraction(args.vram_fraction)
 
     os.makedirs(args.out, exist_ok=True)
     tasks = harness.load_tasks()["train"]
@@ -127,7 +136,7 @@ def main():
         bf16=True,
         gradient_checkpointing=True,
         logging_steps=1,
-        save_steps=50,
+        save_steps=20,
         save_total_limit=3,
         report_to="none",
         seed=0,

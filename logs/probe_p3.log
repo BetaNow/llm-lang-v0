@@ -1,0 +1,5 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 64/338 [00:00<00:00, 628.24it/s]Loading weights:  54%|█████▍    | 184/338 [00:00<00:00, 942.31it/s]Loading weights:  93%|█████████▎| 316/338 [00:00<00:00, 1090.17it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1051.27it/s]
+{"tag": "base_p3", "lang": "veri", "split": "test", "seconds": 78.7} greedy pass@1=0.292 sampled pass@1=0.115
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 75/338 [00:00<00:00, 745.28it/s]Loading weights:  58%|█████▊    | 195/338 [00:00<00:00, 1011.86it/s]Loading weights:  97%|█████████▋| 327/338 [00:00<00:00, 1150.28it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1108.04it/s]
+{"tag": "rl_p3", "lang": "veri", "split": "test", "seconds": 29.4} greedy pass@1=0.708 sampled pass@1=0.651
+PROBE_P3_DONE

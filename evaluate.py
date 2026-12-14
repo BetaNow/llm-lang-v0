@@ -72,6 +72,8 @@ def summarize(records, lang):
                 "share_with_own_contracts": len(own) / max(1, len(cs)),
                 "sound_share_of_those": sum(bool(c["sound"]) for c in own) / max(1, len(own)),
                 "mutant_kill_rate": sum(c["kills"] for c in withm) / max(1, sum(c["n_mutants"] for c in withm)),
+                "share_with_result_clause": sum(c.get("n_result", 0) > 0 for c in cs) / max(1, len(cs)),
+                "wrong_output_rejection": sum(c.get("score_v3", 0) for c in cs) / max(1, len(cs)),
             }
     s["n_tasks"] = len(tasks)
     return s
@@ -83,7 +85,8 @@ def main():
     ap.add_argument("--split", default="test")
     ap.add_argument("--adapter", default=None)
     ap.add_argument("--tag", required=True)
-    ap.add_argument("--ask_contracts", action="store_true", help="Veri prompt v2: ask for own ensures clauses")
+    ap.add_argument("--ask_contracts", nargs="?", const="v2", default=None, choices=["v2", "v3"],
+                    help="ask for own ensures clauses: v2 = request only, v3 = request + examples (bare flag = v2)")
     ap.add_argument("--n_samples", type=int, default=8)
     ap.add_argument("--temperature", type=float, default=0.8)
     ap.add_argument("--max_new_tokens", type=int, default=512)

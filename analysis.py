@@ -113,6 +113,8 @@ def contract_quality(records, tasks):
             "share_with_own_contracts": round(len(own) / max(1, len(cs)), 3),
             "sound_share_of_those": round(sum(bool(c["sound"]) for c in own) / max(1, len(own)), 3),
             "mutant_kill_rate": round(sum(c["kills"] for c in withm) / max(1, sum(c["n_mutants"] for c in withm)), 3),
+            "share_with_result_clause": round(sum(c["n_result"] > 0 for c in cs) / max(1, len(cs)), 3),
+            "wrong_output_rejection": round(sum(c["score_v3"] for c in cs) / max(1, len(cs)), 3),
         }
     return out
 

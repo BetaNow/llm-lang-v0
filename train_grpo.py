@@ -71,10 +71,15 @@ def main():
     ap.add_argument("--vram_fraction", type=float, default=0.75,
                     help="hard cap on PyTorch GPU memory (fraction of the card)")
     ap.add_argument("--out", default="runs/grpo")
-    ap.add_argument("--reward", choices=["v1", "v2"], default="v1",
+    ap.add_argument("--reward", choices=["v1", "v2", "v3"], default="v1",
                     help="v1: 0.1 parse + 0.2 check + 0.7 tests. "
-                         "v2: 0.1 parse + 0.1 check + 0.6 tests + 0.2 contract quality (mutation testing)")
-    ap.add_argument("--ask_contracts", action="store_true", help="Veri prompt v2: ask for own ensures clauses")
+                         "v2: 0.1 parse + 0.1 check + 0.6 tests + 0.2 contract quality (mutation testing). "
+                         "v3: same weights, contract quality = share of silent wrong outputs rejected by own "
+                         "result clauses (harness.grade_contracts score_v3)")
+    ap.add_argument("--init_adapter", default=None,
+                    help="start from an existing LoRA adapter (e.g. runs/grpo/final) instead of a fresh one")
+    ap.add_argument("--ask_contracts", nargs="?", const="v2", default=None, choices=["v2", "v3"],
+                    help="ask for own ensures clauses: v2 = request only, v3 = request + examples (bare flag = v2)")
     args = ap.parse_args()
 
     # Safety: on 2026-12-13 a run that let PyTorch reserve 16.7 GB on this 16 GB card (WSL2 then spills into
@@ -87,7 +92,9 @@ def main():
     by_name = {t["name"]: t for t in tasks}
     rows = [{"prompt": harness.prompt_veri(t, args.ask_contracts), "task_name": t["name"]} for t in tasks]
     W = {"v1": dict(parse=0.1, check=0.2, tests=0.7, contracts=0.0),
-         "v2": dict(parse=0.1, check=0.1, tests=0.6, contracts=0.2)}[args.reward]
+         "v2": dict(parse=0.1, check=0.1, tests=0.6, contracts=0.2),
+         "v3": dict(parse=0.1, check=0.1, tests=0.6, contracts=0.2)}[args.reward]
+    SCORE = "score_v3" if args.reward == "v3" else "score"
     random.Random(0).shuffle(rows)
     ds = Dataset.from_list(rows)
 
@@ -116,14 +123,16 @@ def main():
                 if cs:
                     log_metric("own_contracts_per_program", sum(c["n_own"] for c in cs) / len(cs))
                     log_metric("contract_unsound_share", sum(c["sound"] is False for c in cs) / len(cs))
+                    log_metric("result_clause_share", sum(c["n_result"] > 0 for c in cs) / len(cs))
+                    log_metric("wrong_output_rejection", sum(c["score_v3"] for c in cs) / len(cs))
                     with_m = [c for c in cs if c["n_mutants"]]
                     if with_m:
                         log_metric("mutant_kill_rate", sum(c["kills"] for c in with_m) / sum(c["n_mutants"] for c in with_m))
         if trainer_state is not None:
             reward_log.write(json.dumps({"step": trainer_state.global_step,
                                          "rewards": [round(W["parse"] * g["parse"] + W["check"] * g["check"] + W["tests"] * g["frac"]
-                                                           + (W["contracts"] * g["contracts"]["score"] * g["check"] if W["contracts"] else 0), 3) for g in gs],
-                                         "contract_scores": [g["contracts"]["score"] if g["contracts"] else None for g in gs],
+                                                           + (W["contracts"] * g["contracts"][SCORE] * g["check"] if W["contracts"] else 0), 3) for g in gs],
+                                         "contract_scores": [g["contracts"][SCORE] if g["contracts"] else None for g in gs],
                                          "parse": [g["parse"] for g in gs], "check": [g["check"] for g in gs],
                                          "passed": [g["passed"] for g in gs], "tasks": list(task_name)}) + "\n")
             reward_log.flush()
@@ -140,7 +149,7 @@ def main():
 
     def r_contracts(prompts, completions, task_name, **kw):
         # only programs that pass the static checker can earn it
-        return [W["contracts"] * g["contracts"]["score"] * g["check"] for g in graded(completions, task_name)]
+        return [W["contracts"] * g["contracts"][SCORE] * g["check"] for g in graded(completions, task_name)]
 
     total = args.num_generations * args.prompts_per_step
     accum = total // args.micro_batch
@@ -167,8 +176,14 @@ def main():
     )
     lora = LoraConfig(r=32, lora_alpha=64, lora_dropout=0.05, task_type="CAUSAL_LM",
                       target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
-    trainer = GRPOTrainer(model=MODEL, reward_funcs=[r_parse, r_check, r_tests] + ([r_contracts] if W["contracts"] else []), args=cfg, train_dataset=ds,
-                          peft_config=lora, callbacks=[StatsCallback(os.path.join(args.out, "steps.jsonl"), args.time_limit_min * 60)])
+    model, peft_cfg = MODEL, lora
+    if args.init_adapter:  # continue training an existing adapter (curriculum: language first, then contracts)
+        from peft import PeftModel
+        from transformers import AutoModelForCausalLM
+        base = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.bfloat16)
+        model, peft_cfg = PeftModel.from_pretrained(base, args.init_adapter, is_trainable=True), None
+    trainer = GRPOTrainer(model=model, reward_funcs=[r_parse, r_check, r_tests] + ([r_contracts] if W["contracts"] else []), args=cfg, train_dataset=ds,
+                          peft_config=peft_cfg, callbacks=[StatsCallback(os.path.join(args.out, "steps.jsonl"), args.time_limit_min * 60)])
     t0 = time.time()
     trainer.train()
     trainer.save_model(os.path.join(args.out, "final"))

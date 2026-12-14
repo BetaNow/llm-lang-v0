@@ -73,11 +73,39 @@ CONTRACT_ASK = ("Also add your own `ensures` clauses, right after the given cont
                 "but a contract that is false for a correct answer is itself a bug.\n\n")
 
 
-def prompt_veri(task, ask_contracts: bool = False) -> list[dict]:
+# Prompt v3: the same request, plus examples of postconditions that pin the result down (bodies omitted;
+# none of these functions is in the task bank) and a warning against clauses that only restate the inputs.
+CONTRACT_EXAMPLES = (
+    "Examples of precise postconditions (function bodies omitted):\n"
+    "```veri\n"
+    "def count_zeros(xs: list[int]) -> int:\n"
+    "    ensures result == len([x for x in xs if x == 0])\n"
+    "\n"
+    "def doubled(xs: list[int]) -> list[int]:\n"
+    "    ensures len(result) == len(xs)\n"
+    "    ensures all(result[i] == 2 * xs[i] for i in range(len(xs)))\n"
+    "\n"
+    "def first_negative_index(xs: list[int]) -> int:\n"
+    "    ensures -1 <= result < len(xs)\n"
+    "    ensures result == -1 or xs[result] < 0\n"
+    "    ensures all(xs[j] >= 0 for j in range(result if result >= 0 else len(xs)))\n"
+    "```\n"
+    "Each of your `ensures` clauses must mention `result`. A clause about the inputs only "
+    "(like `ensures n >= 0`) checks nothing.\n\n")
+
+
+def contract_prompt_text(ask_contracts) -> str:
+    """ask_contracts: False/None (prompt v1), True or "v2" (prompt v2), "v3" (prompt v3)."""
+    if not ask_contracts:
+        return ""
+    return CONTRACT_ASK + (CONTRACT_EXAMPLES if ask_contracts == "v3" else "")
+
+
+def prompt_veri(task, ask_contracts=False) -> list[dict]:
     user = (f"Write the following function in Veri.\n\n{task['desc']}\n\n"
             f"Start from this signature and contracts (keep them):\n```veri\n{task['header']}\n```\n\n"
             f"Examples:\n{examples_text(task)}\n\n"
-            + (CONTRACT_ASK if ask_contracts else "")
+            + contract_prompt_text(ask_contracts)
             + "Answer with the complete function in a single ```veri code block.")
     return [{"role": "system", "content": SYSTEM_VERI}, {"role": "user", "content": user}]
 
@@ -281,6 +309,44 @@ def load_mutants() -> dict:
     return _mutants
 
 
+_wrong: dict | None = None
+RESULT_RE = re.compile(r"\bresult\b")
+
+
+def load_wrong_outputs() -> dict:
+    global _wrong
+    if _wrong is None:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "wrong_outputs.json")
+        _wrong = json.load(open(path)) if os.path.exists(path) else {}
+    return _wrong
+
+
+def make_stub(task, contract_lines, extra_contracts=(), helpers=None):
+    """A copy of the task's function whose body only returns an extra argument `zz_out`.
+
+    Calling it with (args..., v) checks the given contracts as if the function had returned v, without running
+    any implementation. contract_lines are source lines (e.g. the specification's), extra_contracts are parsed
+    Contract nodes (e.g. the model's own clauses)."""
+    sig = task["header"].split("\n")[0]
+    head, ret = sig.rsplit(")", 1)
+    ret_t = ret.split("->")[1].strip().rstrip(":").strip()
+    lines = [f"{head}, zz_out: {ret_t}){ret}"] + ["    " + c for c in contract_lines] + ["    return zz_out"]
+    p = veri.parse("\n".join(lines))
+    f = p.funcs[task["name"]]
+    f.contracts = f.contracts + list(extra_contracts)
+    for n, h in (helpers or {}).items():
+        p.funcs.setdefault(n, h)
+    return p
+
+
+def stub_accepts(stub, task, args, value) -> bool:
+    try:
+        veri.call(stub, task["name"], veri.copyv(args) + [veri.copyv(value)], fuel=20_000)
+        return True
+    except (veri.VeriError, RecursionError):
+        return False
+
+
 def grade_contracts(text: str, task) -> dict:
     """Score the contracts the model wrote ITSELF (the ones that are not copies of the specification).
 
@@ -288,9 +354,17 @@ def grade_contracts(text: str, task) -> dict:
     kills : how many mutants that silently survive the specification's contracts are now caught;
     score : 0 if unsound; else kills / n_mutants; if the task has no surviving mutant, 1.0 (nothing to catch).
     Programs without contracts of their own are sound and kill nothing.
+
+    Reward v3 (score_v3), denser and harder to game:
+    n_result : own clauses that mention `result` (only these count; a clause about the inputs checks nothing);
+    rejected : how many of the task's "silent wrong outputs" (data/wrong_outputs.json: mutant outputs and
+               perturbed expected outputs, on concrete tests, that the specification accepts) these clauses reject;
+    score_v3 : 0 if unsound or no result clause; else rejected / n_pairs (0 when the bank is empty).
     """
     muts = load_mutants().get(task["name"], [])
-    res = {"valid": False, "n_own": 0, "sound": None, "kills": 0, "n_mutants": len(muts), "score": 0.0}
+    bank = load_wrong_outputs().get(task["name"], [])
+    res = {"valid": False, "n_own": 0, "sound": None, "kills": 0, "n_mutants": len(muts), "score": 0.0,
+           "n_result": 0, "rejected": 0, "n_pairs": len(bank), "score_v3": 0.0}
     code = extract_code(text, task["name"])
     if code is None:
         return res
@@ -323,7 +397,9 @@ def grade_contracts(text: str, task) -> dict:
             p.funcs.setdefault(n, h)
         return p
 
-    out = {"sound": False, "kills": 0, "score": 0.0}
+    out = {"sound": False, "kills": 0, "score": 0.0, "rejected": 0, "score_v3": 0.0}
+    rclauses = [c for c in own if RESULT_RE.search(c.text)]
+    out["n_result"] = len(rclauses)
     ref = build(task["ref_veri"])
     if not veri.check(ref):
         sound = True
@@ -346,7 +422,15 @@ def grade_contracts(text: str, task) -> dict:
                     except (veri.VeriError, RecursionError):
                         kills += 1
                         break
-            out = {"sound": True, "kills": kills, "score": kills / len(muts) if muts else 1.0}
+            out.update(sound=True, kills=kills, score=kills / len(muts) if muts else 1.0)
+            if rclauses and bank:
+                spec_req = [c for c in task["contracts"] if c.startswith("requires")]
+                try:
+                    stub = make_stub(task, spec_req, rclauses, helpers)
+                    rej = sum(not stub_accepts(stub, task, task["tests"][w["test"]]["args"], w["value"]) for w in bank)
+                except (veri.VeriError, RecursionError):
+                    rej = 0
+                out.update(rejected=rej, score_v3=rej / len(bank))
     if len(_contract_cache) > 50_000:
         _contract_cache.clear()
     _contract_cache[key] = out
@@ -374,6 +458,11 @@ if __name__ == "__main__":
     print("contract scoring on count_occ:", {k: (v["sound"], v["kills"], v["n_mutants"], round(v["score"], 2)) for k, v in
                                              (("no own contracts", none), ("exact ensures", good), ("over-strict", bad))})
     assert none["score"] == 0.0 and good["sound"] and good["score"] == 1.0 and bad["sound"] is False
+    vac = grade_contracts(f"```veri\n{sig}\n    ensures len(xs) >= 0\n{body}\n```", t)
+    weak = grade_contracts(f"```veri\n{sig}\n    ensures 0 <= result <= len(xs)\n{body}\n```", t)
+    print("reward v3 on count_occ:", {k: (v["sound"], v["n_result"], v["rejected"], v["n_pairs"], round(v["score_v3"], 2))
+                                      for k, v in (("exact", good), ("vacuous", vac), ("weak", weak), ("over-strict", bad))})
+    assert good["score_v3"] == 1.0 and vac["score_v3"] == 0.0 and bad["score_v3"] == 0.0 and 0 <= weak["score_v3"] < 1
     print("harness OK:", len(d["train"]) + len(d["test"]), "tasks, references score 100 % in Veri and in Python")
     print("--- example Veri prompt ---")
     for m in prompt_veri(d["test"][0]):

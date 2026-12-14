@@ -64,6 +64,15 @@ def summarize(records, lang):
             s[mode]["check_rate"] = sum(r["grade"]["check"] for r in rs) / len(rs)
             s[mode]["first_error_kinds"] = dict(Counter(r["grade"]["errors"][0]["kind"] for r in rs if r["grade"]["errors"]))
             s[mode]["mean_reward"] = sum(r["grade"]["reward"] for r in rs) / len(rs)
+            cs = [r["contracts"] for r in rs if r.get("contracts", {}).get("valid")]
+            own = [c for c in cs if c["n_own"]]
+            withm = [c for c in cs if c["n_mutants"]]
+            s[mode]["contracts"] = {
+                "own_contracts_per_program": sum(c["n_own"] for c in cs) / max(1, len(cs)),
+                "share_with_own_contracts": len(own) / max(1, len(cs)),
+                "sound_share_of_those": sum(bool(c["sound"]) for c in own) / max(1, len(own)),
+                "mutant_kill_rate": sum(c["kills"] for c in withm) / max(1, sum(c["n_mutants"] for c in withm)),
+            }
     s["n_tasks"] = len(tasks)
     return s
 
@@ -74,6 +83,7 @@ def main():
     ap.add_argument("--split", default="test")
     ap.add_argument("--adapter", default=None)
     ap.add_argument("--tag", required=True)
+    ap.add_argument("--ask_contracts", action="store_true", help="Veri prompt v2: ask for own ensures clauses")
     ap.add_argument("--n_samples", type=int, default=8)
     ap.add_argument("--temperature", type=float, default=0.8)
     ap.add_argument("--max_new_tokens", type=int, default=512)
@@ -93,7 +103,7 @@ def main():
 
     for lang in args.langs.split(","):
         t0 = time.time()
-        mk = harness.prompt_veri if lang == "veri" else harness.prompt_py
+        mk = (lambda t: harness.prompt_veri(t, args.ask_contracts)) if lang == "veri" else harness.prompt_py
         grade = harness.grade_veri if lang == "veri" else harness.grade_py
         prompts = [mk(t) for t in tasks]
         records = []
@@ -101,7 +111,10 @@ def main():
             outs = generate(model, tok, prompts, n, temp, args.max_new_tokens)
             for t, texts in zip(tasks, outs):
                 for txt in texts:
-                    records.append({"task": t["name"], "mode": mode, "text": txt, "grade": grade(txt, t)})
+                    rec = {"task": t["name"], "mode": mode, "text": txt, "grade": grade(txt, t)}
+                    if lang == "veri":
+                        rec["contracts"] = harness.grade_contracts(txt, t)
+                    records.append(rec)
         summ = summarize(records, lang)
         summ.update(lang=lang, split=args.split, tag=args.tag, adapter=args.adapter, seconds=round(time.time() - t0, 1))
         name = f"results/{args.tag}_{lang}_{args.split}"

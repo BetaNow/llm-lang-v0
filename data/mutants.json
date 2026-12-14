@@ -1,0 +1,2551 @@
+{
+ "max3": [],
+ "sign": [
+  {
+   "src": "def sign(x: int) -> int:\n    ensures result in [-1, 0, 1]\n    if x > 0:\n        return 1\n    if x < 1:\n        return -1\n    return 0",
+   "revealing": [
+    1
+   ]
+  },
+  {
+   "src": "def sign(x: int) -> int:\n    ensures result in [-1, 0, 1]\n    if x > 0:\n        return 0\n    if x < 0:\n        return -1\n    return 0",
+   "revealing": [
+    2,
+    3,
+    4,
+    8,
+    9
+   ]
+  },
+  {
+   "src": "def sign(x: int) -> int:\n    ensures result in [-1, 0, 1]\n    if x > 1:\n        return 1\n    if x < 0:\n        return -1\n    return 0",
+   "revealing": [
+    8
+   ]
+  },
+  {
+   "src": "def sign(x: int) -> int:\n    ensures result in [-1, 0, 1]\n    if x >= 0:\n        return 1\n    if x < 0:\n        return -1\n    return 0",
+   "revealing": [
+    1
+   ]
+  },
+  {
+   "src": "def sign(x: int) -> int:\n    ensures result in [-1, 0, 1]\n    if x > 0:\n        return 1\n    if x < 0:\n        return -0\n    return 0",
+   "revealing": [
+    0,
+    5,
+    6,
+    7,
+    10
+   ]
+  },
+  {
+   "src": "def sign(x: int) -> int:\n    ensures result in [-1, 0, 1]\n    if x > 0:\n        return 1\n    if x <= 0:\n        return -1\n    return 0",
+   "revealing": [
+    1
+   ]
+  }
+ ],
+ "power": [
+  {
+   "src": "def power(base: int, exp: int) -> int:\n    requires 0 <= exp <= 10\n    let r: int = 2\n    for i in range(exp):\n        r = r * base\n    return r",
+   "revealing": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def power(base: int, exp: int) -> int:\n    requires 0 <= exp <= 10\n    let r: int = 1\n    for i in range(exp):\n        r = r + base\n    return r",
+   "revealing": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def power(base: int, exp: int) -> int:\n    requires 0 <= exp <= 10\n    let r: int = 0\n    for i in range(exp):\n        r = r * base\n    return r",
+   "revealing": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "reverse_number": [
+  {
+   "src": "def reverse_number(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0\n    let r: int = 0\n    while n > 0:\n        r = r * 10 + n % 10\n        n = n % 10\n    return r",
+   "revealing": [
+    1,
+    7
+   ]
+  },
+  {
+   "src": "def reverse_number(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0\n    let r: int = 0\n    while n > 0:\n        r = r * 10 + n % 10\n        n = n // 11\n    return r",
+   "revealing": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def reverse_number(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0\n    let r: int = 0\n    while n > 1:\n        r = r * 10 + n % 10\n        n = n // 10\n    return r",
+   "revealing": [
+    0,
+    1,
+    3,
+    5,
+    7
+   ]
+  },
+  {
+   "src": "def reverse_number(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0\n    let r: int = 0\n    while n > 0:\n        r = r + 10 + n % 10\n        n = n // 10\n    return r",
+   "revealing": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def reverse_number(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0\n    let r: int = 0\n    while n > 0:\n        r = r * 9 + n % 10\n        n = n // 10\n    return r",
+   "revealing": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def reverse_number(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0\n    let r: int = 0\n    while n > 0:\n        r = r * 10 + n // 10\n        n = n // 10\n    return r",
+   "revealing": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "int_sqrt": [],
+ "lcm": [],
+ "collatz_steps": [
+  {
+   "src": "def collatz_steps(n: int) -> int:\n    requires 1 <= n <= 1000\n    ensures result >= 0\n    let steps: int = 0\n    while n != 1:\n        if n % 2 == 0:\n            n = n // 2\n        else:\n            n = 3 * n - 1\n        steps = steps + 1\n    return steps",
+   "revealing": [
+    1,
+    3,
+    4,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "src": "def collatz_steps(n: int) -> int:\n    requires 1 <= n <= 1000\n    ensures result >= 0\n    let steps: int = 0\n    while n != 1:\n        if n % 2 == 0:\n            n = n // 2\n        else:\n            n = 3 * n + 1\n        steps = steps + 2\n    return steps",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def collatz_steps(n: int) -> int:\n    requires 1 <= n <= 1000\n    ensures result >= 0\n    let steps: int = 0\n    while n == 1:\n        if n % 2 == 0:\n            n = n // 2\n        else:\n            n = 3 * n + 1\n        steps = steps + 1\n    return steps",
+   "revealing": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def collatz_steps(n: int) -> int:\n    requires 1 <= n <= 1000\n    ensures result >= 0\n    let steps: int = 0\n    while n != 1:\n        if n % 1 == 0:\n            n = n // 2\n        else:\n            n = 3 * n + 1\n        steps = steps + 1\n    return steps",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def collatz_steps(n: int) -> int:\n    requires 1 <= n <= 1000\n    ensures result >= 0\n    let steps: int = 0\n    while n != 1:\n        if n % 2 != 0:\n            n = n // 2\n        else:\n            n = 3 * n + 1\n        steps = steps + 1\n    return steps",
+   "revealing": [
+    3,
+    4,
+    5,
+    9
+   ]
+  },
+  {
+   "src": "def collatz_steps(n: int) -> int:\n    requires 1 <= n <= 1000\n    ensures result >= 0\n    let steps: int = 0\n    while n != 1:\n        if n % 3 == 0:\n            n = n // 2\n        else:\n            n = 3 * n + 1\n        steps = steps + 1\n    return steps",
+   "revealing": [
+    1,
+    8
+   ]
+  }
+ ],
+ "digit_sum": [
+  {
+   "src": "def digit_sum(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0\n    let s: int = 0\n    while n > 0:\n        s = s + n % 9\n        n = n // 10\n    return s",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def digit_sum(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0\n    let s: int = 0\n    while n > 0:\n        s = s + n // 10\n        n = n // 10\n    return s",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def digit_sum(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0\n    let s: int = 0\n    while n > 1:\n        s = s + n % 10\n        n = n // 10\n    return s",
+   "revealing": [
+    1,
+    7,
+    8
+   ]
+  },
+  {
+   "src": "def digit_sum(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0\n    let s: int = 1\n    while n > 0:\n        s = s + n % 10\n        n = n // 10\n    return s",
+   "revealing": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def digit_sum(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0\n    let s: int = 0\n    while n > 0:\n        s = s + n % 10\n        n = n // 11\n    return s",
+   "revealing": [
+    1,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def digit_sum(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0\n    let s: int = 0\n    while n > 0:\n        s = s + n % 11\n        n = n // 10\n    return s",
+   "revealing": [
+    1,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "factorial": [
+  {
+   "src": "def factorial(n: int) -> int:\n    requires 0 <= n <= 12\n    ensures result >= 1\n    let r: int = 1\n    for i in range(2, n + 0):\n        r = r * i\n    return r",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def factorial(n: int) -> int:\n    requires 0 <= n <= 12\n    ensures result >= 1\n    let r: int = 1\n    for i in range(3, n + 1):\n        r = r * i\n    return r",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def factorial(n: int) -> int:\n    requires 0 <= n <= 12\n    ensures result >= 1\n    let r: int = 1\n    for i in range(2, n - 1):\n        r = r * i\n    return r",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def factorial(n: int) -> int:\n    requires 0 <= n <= 12\n    ensures result >= 1\n    let r: int = 2\n    for i in range(2, n + 1):\n        r = r * i\n    return r",
+   "revealing": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def factorial(n: int) -> int:\n    requires 0 <= n <= 12\n    ensures result >= 1\n    let r: int = 1\n    for i in range(2, n + 1):\n        r = r + i\n    return r",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def factorial(n: int) -> int:\n    requires 0 <= n <= 12\n    ensures result >= 1\n    let r: int = 1\n    for i in range(2, n + 2):\n        r = r * i\n    return r",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "count_digits": [
+  {
+   "src": "def count_digits(n: int) -> int:\n    requires n >= 0\n    ensures result >= 1\n    let c: int = 1\n    while n >= 10:\n        n = n // 11\n        c = c + 1\n    return c",
+   "revealing": [
+    2
+   ]
+  },
+  {
+   "src": "def count_digits(n: int) -> int:\n    requires n >= 0\n    ensures result >= 1\n    let c: int = 0\n    while n >= 10:\n        n = n // 10\n        c = c + 1\n    return c",
+   "revealing": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def count_digits(n: int) -> int:\n    requires n >= 0\n    ensures result >= 1\n    let c: int = 1\n    while n >= 10:\n        n = n // 9\n        c = c + 1\n    return c",
+   "revealing": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "src": "def count_digits(n: int) -> int:\n    requires n >= 0\n    ensures result >= 1\n    let c: int = 1\n    while n >= 9:\n        n = n // 10\n        c = c + 1\n    return c",
+   "revealing": [
+    1,
+    7,
+    8
+   ]
+  },
+  {
+   "src": "def count_digits(n: int) -> int:\n    requires n >= 0\n    ensures result >= 1\n    let c: int = 2\n    while n >= 10:\n        n = n // 10\n        c = c + 1\n    return c",
+   "revealing": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def count_digits(n: int) -> int:\n    requires n >= 0\n    ensures result >= 1\n    let c: int = 1\n    while n >= 10:\n        n = n % 10\n        c = c + 1\n    return c",
+   "revealing": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "clamp": [],
+ "binary_ones": [
+  {
+   "src": "def binary_ones(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0\n    let c: int = 0\n    while n > 0:\n        c = c + n % 1\n        n = n // 2\n    return c",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "src": "def binary_ones(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0\n    let c: int = 0\n    while n > 0:\n        c = c + n // 2\n        n = n // 2\n    return c",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "src": "def binary_ones(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0\n    let c: int = 0\n    while n > 1:\n        c = c + n % 2\n        n = n // 2\n    return c",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "src": "def binary_ones(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0\n    let c: int = 1\n    while n > 0:\n        c = c + n % 2\n        n = n // 2\n    return c",
+   "revealing": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "src": "def binary_ones(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0\n    let c: int = 0\n    while n > 0:\n        c = c + n % 2\n        n = n % 2\n    return c",
+   "revealing": [
+    2,
+    8,
+    10,
+    11
+   ]
+  },
+  {
+   "src": "def binary_ones(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0\n    let c: int = 0\n    while n > 0:\n        c = c + n % 3\n        n = n // 2\n    return c",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11
+   ]
+  }
+ ],
+ "fib": [
+  {
+   "src": "def fib(n: int) -> int:\n    requires 0 <= n <= 30\n    ensures result >= 0\n    let a: int = 1\n    let b: int = 1\n    for i in range(n):\n        let t: int = a + b\n        a = b\n        b = t\n    return a",
+   "revealing": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def fib(n: int) -> int:\n    requires 0 <= n <= 30\n    ensures result >= 0\n    let a: int = 0\n    let b: int = 0\n    for i in range(n):\n        let t: int = a + b\n        a = b\n        b = t\n    return a",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def fib(n: int) -> int:\n    requires 0 <= n <= 30\n    ensures result >= 0\n    let a: int = 0\n    let b: int = 2\n    for i in range(n):\n        let t: int = a + b\n        a = b\n        b = t\n    return a",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "grade": [
+  {
+   "src": "def grade(score: int) -> int:\n    requires 0 <= score <= 100\n    ensures 0 <= result <= 4\n    if score >= 90:\n        return 4\n    if score >= 80:\n        return 2\n    if score >= 70:\n        return 2\n    if score >= 60:\n        return 1\n    return 0",
+   "revealing": [
+    1,
+    9,
+    11
+   ]
+  },
+  {
+   "src": "def grade(score: int) -> int:\n    requires 0 <= score <= 100\n    ensures 0 <= result <= 4\n    if score >= 90:\n        return 4\n    if score > 80:\n        return 3\n    if score >= 70:\n        return 2\n    if score >= 60:\n        return 1\n    return 0",
+   "revealing": [
+    1
+   ]
+  },
+  {
+   "src": "def grade(score: int) -> int:\n    requires 0 <= score <= 100\n    ensures 0 <= result <= 4\n    if score >= 90:\n        return 4\n    if score >= 80:\n        return 3\n    if score >= 70:\n        return 2\n    if score >= 60:\n        return 2\n    return 0",
+   "revealing": [
+    2,
+    10
+   ]
+  },
+  {
+   "src": "def grade(score: int) -> int:\n    requires 0 <= score <= 100\n    ensures 0 <= result <= 4\n    if score >= 90:\n        return 4\n    if score >= 81:\n        return 3\n    if score >= 70:\n        return 2\n    if score >= 60:\n        return 1\n    return 0",
+   "revealing": [
+    1
+   ]
+  },
+  {
+   "src": "def grade(score: int) -> int:\n    requires 0 <= score <= 100\n    ensures 0 <= result <= 4\n    if score >= 90:\n        return 3\n    if score >= 80:\n        return 3\n    if score >= 70:\n        return 2\n    if score >= 60:\n        return 1\n    return 0",
+   "revealing": [
+    0
+   ]
+  },
+  {
+   "src": "def grade(score: int) -> int:\n    requires 0 <= score <= 100\n    ensures 0 <= result <= 4\n    if score >= 90:\n        return 4\n    if score >= 80:\n        return 4\n    if score >= 70:\n        return 2\n    if score >= 60:\n        return 1\n    return 0",
+   "revealing": [
+    1,
+    9,
+    11
+   ]
+  }
+ ],
+ "days_in_month": [
+  {
+   "src": "def days_in_month(m: int, leap: bool) -> int:\n    requires 1 <= m <= 12\n    ensures 28 <= result <= 31\n    if m == 2:\n        if leap:\n            return 29\n        return 28\n    if m in [4, 6, 8, 11]:\n        return 30\n    return 31",
+   "revealing": [
+    11
+   ]
+  },
+  {
+   "src": "def days_in_month(m: int, leap: bool) -> int:\n    requires 1 <= m <= 12\n    ensures 28 <= result <= 31\n    if m == 2:\n        if leap:\n            return 29\n        return 28\n    if m in [4, 6, 9, 11]:\n        return 29\n    return 31",
+   "revealing": [
+    2,
+    4,
+    6
+   ]
+  },
+  {
+   "src": "def days_in_month(m: int, leap: bool) -> int:\n    requires 1 <= m <= 12\n    ensures 28 <= result <= 31\n    if m == 2:\n        if leap:\n            return 29\n        return 29\n    if m in [4, 6, 9, 11]:\n        return 30\n    return 31",
+   "revealing": [
+    1
+   ]
+  },
+  {
+   "src": "def days_in_month(m: int, leap: bool) -> int:\n    requires 1 <= m <= 12\n    ensures 28 <= result <= 31\n    if m == 3:\n        if leap:\n            return 29\n        return 28\n    if m in [4, 6, 9, 11]:\n        return 30\n    return 31",
+   "revealing": [
+    0,
+    1,
+    9
+   ]
+  },
+  {
+   "src": "def days_in_month(m: int, leap: bool) -> int:\n    requires 1 <= m <= 12\n    ensures 28 <= result <= 31\n    if m == 2:\n        if leap:\n            return 29\n        return 28\n    if m in [4, 5, 9, 11]:\n        return 30\n    return 31",
+   "revealing": [
+    4,
+    10
+   ]
+  },
+  {
+   "src": "def days_in_month(m: int, leap: bool) -> int:\n    requires 1 <= m <= 12\n    ensures 28 <= result <= 31\n    if m == 1:\n        if leap:\n            return 29\n        return 28\n    if m in [4, 6, 9, 11]:\n        return 30\n    return 31",
+   "revealing": [
+    0,
+    1
+   ]
+  }
+ ],
+ "is_leap": [
+  {
+   "src": "def is_leap(year: int) -> bool:\n    requires year > 0\n    if year // 400 == 0:\n        return True\n    if year % 100 == 0:\n        return False\n    return year % 4 == 0",
+   "revealing": [
+    0
+   ]
+  },
+  {
+   "src": "def is_leap(year: int) -> bool:\n    requires year > 0\n    if year % 400 == 0:\n        return True\n    if year % 100 == 0:\n        return False\n    return year % 4 != 0",
+   "revealing": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "src": "def is_leap(year: int) -> bool:\n    requires year > 0\n    if year % 400 == 0:\n        return True\n    if year % 100 == 1:\n        return False\n    return year % 4 == 0",
+   "revealing": [
+    1
+   ]
+  },
+  {
+   "src": "def is_leap(year: int) -> bool:\n    requires year > 0\n    if year % 400 == 0:\n        return True\n    if year % 100 != 0:\n        return False\n    return year % 4 == 0",
+   "revealing": [
+    1,
+    2,
+    4,
+    6,
+    7,
+    9
+   ]
+  },
+  {
+   "src": "def is_leap(year: int) -> bool:\n    requires year > 0\n    if year % 400 == 0:\n        return True\n    if year % 100 == 0:\n        return False\n    return year // 4 == 0",
+   "revealing": [
+    2,
+    4,
+    6,
+    7,
+    9
+   ]
+  },
+  {
+   "src": "def is_leap(year: int) -> bool:\n    requires year > 0\n    if year % 401 == 0:\n        return True\n    if year % 100 == 0:\n        return False\n    return year % 4 == 0",
+   "revealing": [
+    0
+   ]
+  }
+ ],
+ "same_sign": [
+  {
+   "src": "def same_sign(a: int, b: int) -> bool:\n    return (a > 0 and b > 0) or (a < 0 or b < 0)",
+   "revealing": [
+    3,
+    4,
+    5,
+    8,
+    10,
+    11
+   ]
+  },
+  {
+   "src": "def same_sign(a: int, b: int) -> bool:\n    return (a >= 0 and b > 0) or (a < 0 and b < 0)",
+   "revealing": [
+    2
+   ]
+  },
+  {
+   "src": "def same_sign(a: int, b: int) -> bool:\n    return (a > 0 or b > 0) or (a < 0 and b < 0)",
+   "revealing": [
+    2,
+    3,
+    4,
+    5,
+    8,
+    10,
+    11
+   ]
+  },
+  {
+   "src": "def same_sign(a: int, b: int) -> bool:\n    return (a > 0 and b > 0) and (a < 0 and b < 0)",
+   "revealing": [
+    0,
+    1,
+    6,
+    7,
+    9
+   ]
+  }
+ ],
+ "median3": [
+  {
+   "src": "def median3(a: int, b: int, c: int) -> int:\n    ensures result == a or result == b or result == c\n    if (a <= b and b <= c) or (c <= b and b <= a):\n        return b\n    if (b <= a and a <= c) or (c <= a or a <= b):\n        return a\n    return c",
+   "revealing": [
+    1,
+    6
+   ]
+  },
+  {
+   "src": "def median3(a: int, b: int, c: int) -> int:\n    ensures result == a or result == b or result == c\n    if (a <= b and b <= c) and (c <= b and b <= a):\n        return b\n    if (b <= a and a <= c) or (c <= a and a <= b):\n        return a\n    return c",
+   "revealing": [
+    0,
+    3,
+    4,
+    9
+   ]
+  },
+  {
+   "src": "def median3(a: int, b: int, c: int) -> int:\n    ensures result == a or result == b or result == c\n    if (a <= b and b <= c) or (c <= b or b <= a):\n        return b\n    if (b <= a and a <= c) or (c <= a and a <= b):\n        return a\n    return c",
+   "revealing": [
+    1,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "src": "def median3(a: int, b: int, c: int) -> int:\n    ensures result == a or result == b or result == c\n    if (a <= b or b <= c) or (c <= b and b <= a):\n        return b\n    if (b <= a and a <= c) or (c <= a and a <= b):\n        return a\n    return c",
+   "revealing": [
+    1,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "src": "def median3(a: int, b: int, c: int) -> int:\n    ensures result == a or result == b or result == c\n    if (a <= b and b <= c) or (c <= b and b <= a):\n        return b\n    if (b <= a and a <= c) and (c <= a and a <= b):\n        return a\n    return c",
+   "revealing": [
+    5,
+    7,
+    8
+   ]
+  },
+  {
+   "src": "def median3(a: int, b: int, c: int) -> int:\n    ensures result == a or result == b or result == c\n    if (a <= b and b <= c) or (c <= b and b <= a):\n        return b\n    if (b <= a or a <= c) or (c <= a and a <= b):\n        return a\n    return c",
+   "revealing": [
+    1,
+    6
+   ]
+  }
+ ],
+ "quadrant": [
+  {
+   "src": "def quadrant(x: int, y: int) -> int:\n    requires x != 0 and y != 0\n    ensures 1 <= result <= 4\n    if x > 0 and y > 0:\n        return 1\n    if x < 0 and y > 0:\n        return 2\n    if x < 0 and y < 0:\n        return 4\n    return 4",
+   "revealing": [
+    2,
+    5,
+    7,
+    8,
+    11
+   ]
+  },
+  {
+   "src": "def quadrant(x: int, y: int) -> int:\n    requires x != 0 and y != 0\n    ensures 1 <= result <= 4\n    if x > 0 and y > 0:\n        return 1\n    if x < 0 and y > 0:\n        return 2\n    if x < 0 and y < 0:\n        return 2\n    return 4",
+   "revealing": [
+    2,
+    5,
+    7,
+    8,
+    11
+   ]
+  },
+  {
+   "src": "def quadrant(x: int, y: int) -> int:\n    requires x != 0 and y != 0\n    ensures 1 <= result <= 4\n    if x > 1 and y > 0:\n        return 1\n    if x < 0 and y > 0:\n        return 2\n    if x < 0 and y < 0:\n        return 3\n    return 4",
+   "revealing": [
+    0
+   ]
+  },
+  {
+   "src": "def quadrant(x: int, y: int) -> int:\n    requires x != 0 and y != 0\n    ensures 1 <= result <= 4\n    if x > 0 and y > 1:\n        return 1\n    if x < 0 and y > 0:\n        return 2\n    if x < 0 and y < 0:\n        return 3\n    return 4",
+   "revealing": [
+    0
+   ]
+  },
+  {
+   "src": "def quadrant(x: int, y: int) -> int:\n    requires x != 0 and y != 0\n    ensures 1 <= result <= 4\n    if x > 0 and y > 0:\n        return 1\n    if x < 0 and y > 0:\n        return 3\n    if x < 0 and y < 0:\n        return 3\n    return 4",
+   "revealing": [
+    1,
+    6,
+    9
+   ]
+  },
+  {
+   "src": "def quadrant(x: int, y: int) -> int:\n    requires x != 0 and y != 0\n    ensures 1 <= result <= 4\n    if x > 0 and y > 0:\n        return 2\n    if x < 0 and y > 0:\n        return 2\n    if x < 0 and y < 0:\n        return 3\n    return 4",
+   "revealing": [
+    0,
+    4,
+    10
+   ]
+  }
+ ],
+ "tax": [
+  {
+   "src": "def tax(income: int) -> int:\n    requires income >= 0\n    ensures 0 <= result <= income\n    let t: int = 0\n    let rest: int = income\n    if rest > 40000:\n        t = t + (rest - 40000) + 40\n        rest = 40000\n    if rest > 10000:\n        t = t + (rest - 10000) * 20\n    return t // 100",
+   "revealing": [
+    2,
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "src": "def tax(income: int) -> int:\n    requires income >= 0\n    ensures 0 <= result <= income\n    let t: int = 0\n    let rest: int = income\n    if rest > 40000:\n        t = t + (rest - 40000) * 40\n        rest = 40000\n    if rest > 10000:\n        t = t + (rest - 10000) * 20\n    return t % 100",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def tax(income: int) -> int:\n    requires income >= 0\n    ensures 0 <= result <= income\n    let t: int = 0\n    let rest: int = income\n    if rest > 40000:\n        t = t + (rest - 40001) * 40\n        rest = 40000\n    if rest > 10000:\n        t = t + (rest - 10000) * 20\n    return t // 100",
+   "revealing": [
+    2,
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "src": "def tax(income: int) -> int:\n    requires income >= 0\n    ensures 0 <= result <= income\n    let t: int = 0\n    let rest: int = income\n    if rest > 40000:\n        t = t + (rest - 40000) * 40\n        rest = 40000\n    if rest > 10000:\n        t = t + (rest - 10000) * 20\n    return t // 99",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def tax(income: int) -> int:\n    requires income >= 0\n    ensures 0 <= result <= income\n    let t: int = 0\n    let rest: int = income\n    if rest > 40000:\n        t = t + (rest - 40000) * 40\n        rest = 40000\n    if rest > 10000:\n        t = t + (rest - 10001) * 20\n    return t // 100",
+   "revealing": [
+    1,
+    2,
+    3,
+    5,
+    6
+   ]
+  },
+  {
+   "src": "def tax(income: int) -> int:\n    requires income >= 0\n    ensures 0 <= result <= income\n    let t: int = 0\n    let rest: int = income\n    if rest > 40000:\n        t = t + (rest + 40000) * 40\n        rest = 40000\n    if rest > 10000:\n        t = t + (rest - 10000) * 20\n    return t // 100",
+   "revealing": [
+    2,
+    3,
+    5,
+    6
+   ]
+  }
+ ],
+ "two_sum_exists": [
+  {
+   "src": "def two_sum_exists(xs: list[int], t: int) -> bool:\n    for i in range(len(xs)):\n        for j in range(i + 1, len(xs)):\n            if xs[i] + xs[j] != t:\n                return True\n    return False",
+   "revealing": [
+    2,
+    3,
+    4,
+    7
+   ]
+  },
+  {
+   "src": "def two_sum_exists(xs: list[int], t: int) -> bool:\n    for i in range(len(xs)):\n        for j in range(i + 2, len(xs)):\n            if xs[i] + xs[j] == t:\n                return True\n    return False",
+   "revealing": [
+    0,
+    2
+   ]
+  },
+  {
+   "src": "def two_sum_exists(xs: list[int], t: int) -> bool:\n    for i in range(len(xs)):\n        for j in range(i + 0, len(xs)):\n            if xs[i] + xs[j] == t:\n                return True\n    return False",
+   "revealing": [
+    1,
+    3
+   ]
+  },
+  {
+   "src": "def two_sum_exists(xs: list[int], t: int) -> bool:\n    for i in range(len(xs)):\n        for j in range(i + 1, len(xs)):\n            if xs[i] - xs[j] == t:\n                return True\n    return False",
+   "revealing": [
+    0,
+    2,
+    6
+   ]
+  }
+ ],
+ "elementwise_max": [],
+ "sum_even_positions": [
+  {
+   "src": "def sum_even_positions(xs: list[int]) -> int:\n    let s: int = 0\n    let i: int = 0\n    while i < len(xs):\n        s = s - xs[i]\n        i = i + 2\n    return s",
+   "revealing": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "src": "def sum_even_positions(xs: list[int]) -> int:\n    let s: int = 0\n    let i: int = 1\n    while i < len(xs):\n        s = s + xs[i]\n        i = i + 2\n    return s",
+   "revealing": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def sum_even_positions(xs: list[int]) -> int:\n    let s: int = 1\n    let i: int = 0\n    while i < len(xs):\n        s = s + xs[i]\n        i = i + 2\n    return s",
+   "revealing": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def sum_even_positions(xs: list[int]) -> int:\n    let s: int = 0\n    let i: int = 0\n    while i < len(xs):\n        s = s + xs[i]\n        i = i + 1\n    return s",
+   "revealing": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def sum_even_positions(xs: list[int]) -> int:\n    let s: int = 0\n    let i: int = 0\n    while i < len(xs):\n        s = s + xs[i]\n        i = i + 3\n    return s",
+   "revealing": [
+    0,
+    3,
+    4,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "is_sorted": [
+  {
+   "src": "def is_sorted(xs: list[int]) -> bool:\n    for i in range(len(xs) - 2):\n        if xs[i] > xs[i + 1]:\n            return False\n    return True",
+   "revealing": [
+    1,
+    7,
+    9
+   ]
+  },
+  {
+   "src": "def is_sorted(xs: list[int]) -> bool:\n    for i in range(len(xs) - 1):\n        if xs[i] > xs[i + 0]:\n            return False\n    return True",
+   "revealing": [
+    1,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "src": "def is_sorted(xs: list[int]) -> bool:\n    for i in range(len(xs) - 1):\n        if xs[i] >= xs[i + 1]:\n            return False\n    return True",
+   "revealing": [
+    0
+   ]
+  }
+ ],
+ "count_occ": [
+  {
+   "src": "def count_occ(xs: list[int], v: int) -> int:\n    ensures 0 <= result <= len(xs)\n    let c: int = 0\n    for x in xs:\n        if x == v:\n            c = c + 2\n    return c",
+   "revealing": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "src": "def count_occ(xs: list[int], v: int) -> int:\n    ensures 0 <= result <= len(xs)\n    let c: int = 1\n    for x in xs:\n        if x == v:\n            c = c + 1\n    return c",
+   "revealing": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def count_occ(xs: list[int], v: int) -> int:\n    ensures 0 <= result <= len(xs)\n    let c: int = 0\n    for x in xs:\n        if x != v:\n            c = c + 1\n    return c",
+   "revealing": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def count_occ(xs: list[int], v: int) -> int:\n    ensures 0 <= result <= len(xs)\n    let c: int = 0\n    for x in xs:\n        if x == v:\n            c = c + 0\n    return c",
+   "revealing": [
+    0,
+    3,
+    5,
+    6,
+    7,
+    8,
+    10
+   ]
+  }
+ ],
+ "is_palindrome_list": [
+  {
+   "src": "def is_palindrome_list(xs: list[int]) -> bool:\n    let n: int = len(xs)\n    for i in range(n // 2):\n        if xs[i] == xs[n - 1 - i]:\n            return False\n    return True",
+   "revealing": [
+    0,
+    1,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "src": "def is_palindrome_list(xs: list[int]) -> bool:\n    let n: int = len(xs)\n    for i in range(n % 2):\n        if xs[i] != xs[n - 1 - i]:\n            return False\n    return True",
+   "revealing": [
+    1,
+    5,
+    7,
+    9
+   ]
+  },
+  {
+   "src": "def is_palindrome_list(xs: list[int]) -> bool:\n    let n: int = len(xs)\n    for i in range(n // 3):\n        if xs[i] != xs[n - 1 - i]:\n            return False\n    return True",
+   "revealing": [
+    1,
+    5,
+    7
+   ]
+  },
+  {
+   "src": "def is_palindrome_list(xs: list[int]) -> bool:\n    let n: int = len(xs)\n    for i in range(n // 2):\n        if xs[i] != xs[n - 2 - i]:\n            return False\n    return True",
+   "revealing": [
+    0,
+    1,
+    5,
+    6,
+    7
+   ]
+  }
+ ],
+ "digits_of": [
+  {
+   "src": "def digits_of(n: int) -> list[int]:\n    requires n >= 0\n    ensures len(result) >= 1\n    ensures all(0 <= d <= 9 for d in result)\n    if n == 0:\n        return [0]\n    let out: list[int] = []\n    while n > 0:\n        out = [n % 10] + out\n        n = n // 11\n    return out",
+   "revealing": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def digits_of(n: int) -> list[int]:\n    requires n >= 0\n    ensures len(result) >= 1\n    ensures all(0 <= d <= 9 for d in result)\n    if n == 0:\n        return [0]\n    let out: list[int] = []\n    while n > 0:\n        out = [n % 9] + out\n        n = n // 10\n    return out",
+   "revealing": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def digits_of(n: int) -> list[int]:\n    requires n >= 0\n    ensures len(result) >= 1\n    ensures all(0 <= d <= 9 for d in result)\n    if n == 0:\n        return [1]\n    let out: list[int] = []\n    while n > 0:\n        out = [n % 10] + out\n        n = n // 10\n    return out",
+   "revealing": [
+    0
+   ]
+  },
+  {
+   "src": "def digits_of(n: int) -> list[int]:\n    requires n >= 0\n    ensures len(result) >= 1\n    ensures all(0 <= d <= 9 for d in result)\n    if n == 0:\n        return [0]\n    let out: list[int] = []\n    while n > 0:\n        out = [n // 10] + out\n        n = n // 10\n    return out",
+   "revealing": [
+    2
+   ]
+  },
+  {
+   "src": "def digits_of(n: int) -> list[int]:\n    requires n >= 0\n    ensures len(result) >= 1\n    ensures all(0 <= d <= 9 for d in result)\n    if n == 0:\n        return [0]\n    let out: list[int] = []\n    while n > 0:\n        out = [n % 11] + out\n        n = n // 10\n    return out",
+   "revealing": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def digits_of(n: int) -> list[int]:\n    requires n >= 0\n    ensures len(result) >= 1\n    ensures all(0 <= d <= 9 for d in result)\n    if n == 0:\n        return [0]\n    let out: list[int] = []\n    while n > 1:\n        out = [n % 10] + out\n        n = n // 10\n    return out",
+   "revealing": [
+    1
+   ]
+  }
+ ],
+ "clamp_all": [],
+ "pairwise_diff": [
+  {
+   "src": "def pairwise_diff(xs: list[int]) -> list[int]:\n    ensures len(result) == max(len(xs) - 1, 0)\n    let out: list[int] = []\n    for i in range(len(xs) - 1):\n        out.append(xs[i + 1] + xs[i])\n    return out",
+   "revealing": [
+    0,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def pairwise_diff(xs: list[int]) -> list[int]:\n    ensures len(result) == max(len(xs) - 1, 0)\n    let out: list[int] = []\n    for i in range(len(xs) - 1):\n        out.append(xs[i + 0] - xs[i])\n    return out",
+   "revealing": [
+    0,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "max_profit": [
+  {
+   "src": "def max_profit(prices: list[int]) -> int:\n    ensures result >= 0\n    let best: int = 1\n    for i in range(len(prices)):\n        for j in range(i + 1, len(prices)):\n            best = max(best, prices[j] - prices[i])\n    return best",
+   "revealing": [
+    1,
+    2,
+    3,
+    8
+   ]
+  },
+  {
+   "src": "def max_profit(prices: list[int]) -> int:\n    ensures result >= 0\n    let best: int = 0\n    for i in range(len(prices)):\n        for j in range(i + 1, len(prices)):\n            best = max(best, prices[j] + prices[i])\n    return best",
+   "revealing": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def max_profit(prices: list[int]) -> int:\n    ensures result >= 0\n    let best: int = 0\n    for i in range(len(prices)):\n        for j in range(i + 2, len(prices)):\n            best = max(best, prices[j] - prices[i])\n    return best",
+   "revealing": [
+    5,
+    6,
+    7,
+    9,
+    10
+   ]
+  }
+ ],
+ "is_permutation": [
+  {
+   "src": "def is_permutation(xs: list[int], ys: list[int]) -> bool:\n    return sorted(xs) != sorted(ys)",
+   "revealing": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "gcd_list": [],
+ "count_evens": [
+  {
+   "src": "def count_evens(xs: list[int]) -> int:\n    ensures 0 <= result <= len(xs)\n    let c: int = 0\n    for x in xs:\n        if x % 1 == 0:\n            c = c + 1\n    return c",
+   "revealing": [
+    0,
+    2,
+    3,
+    4,
+    6,
+    7,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def count_evens(xs: list[int]) -> int:\n    ensures 0 <= result <= len(xs)\n    let c: int = 0\n    for x in xs:\n        if x % 2 != 0:\n            c = c + 1\n    return c",
+   "revealing": [
+    0,
+    3,
+    4,
+    5,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def count_evens(xs: list[int]) -> int:\n    ensures 0 <= result <= len(xs)\n    let c: int = 0\n    for x in xs:\n        if x % 2 == 1:\n            c = c + 1\n    return c",
+   "revealing": [
+    0,
+    3,
+    4,
+    5,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def count_evens(xs: list[int]) -> int:\n    ensures 0 <= result <= len(xs)\n    let c: int = 0\n    for x in xs:\n        if x // 2 == 0:\n            c = c + 1\n    return c",
+   "revealing": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def count_evens(xs: list[int]) -> int:\n    ensures 0 <= result <= len(xs)\n    let c: int = 1\n    for x in xs:\n        if x % 2 == 0:\n            c = c + 1\n    return c",
+   "revealing": [
+    0,
+    2,
+    3,
+    4,
+    6,
+    7,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def count_evens(xs: list[int]) -> int:\n    ensures 0 <= result <= len(xs)\n    let c: int = 0\n    for x in xs:\n        if x % 3 == 0:\n            c = c + 1\n    return c",
+   "revealing": [
+    0,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "max_subarray_sum": [
+  {
+   "src": "def max_subarray_sum(xs: list[int]) -> int:\n    requires len(xs) > 0\n    ensures result >= max(xs)\n    let best: int = xs[0]\n    let cur: int = xs[0]\n    for x in xs[0:]:\n        cur = max(x, cur + x)\n        best = max(best, cur)\n    return best",
+   "revealing": [
+    2,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "src": "def max_subarray_sum(xs: list[int]) -> int:\n    requires len(xs) > 0\n    ensures result >= max(xs)\n    let best: int = xs[0]\n    let cur: int = xs[1]\n    for x in xs[1:]:\n        cur = max(x, cur + x)\n        best = max(best, cur)\n    return best",
+   "revealing": [
+    3,
+    4,
+    5,
+    7,
+    9
+   ]
+  },
+  {
+   "src": "def max_subarray_sum(xs: list[int]) -> int:\n    requires len(xs) > 0\n    ensures result >= max(xs)\n    let best: int = xs[0]\n    let cur: int = xs[0]\n    for x in xs[2:]:\n        cur = max(x, cur + x)\n        best = max(best, cur)\n    return best",
+   "revealing": [
+    5,
+    6,
+    7,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def max_subarray_sum(xs: list[int]) -> int:\n    requires len(xs) > 0\n    ensures result >= max(xs)\n    let best: int = xs[0]\n    let cur: int = xs[0]\n    for x in xs[1:]:\n        cur = max(x, cur - x)\n        best = max(best, cur)\n    return best",
+   "revealing": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "dedupe": [],
+ "remove_value": [
+  {
+   "src": "def remove_value(xs: list[int], v: int) -> list[int]:\n    ensures v not in result\n    ensures len(result) <= len(xs)\n    return [x for x in xs if x == v]",
+   "revealing": [
+    6,
+    10
+   ]
+  }
+ ],
+ "dot_product": [
+  {
+   "src": "def dot_product(xs: list[int], ys: list[int]) -> int:\n    requires len(xs) == len(ys)\n    let s: int = 1\n    for i in range(len(xs)):\n        s = s + xs[i] * ys[i]\n    return s",
+   "revealing": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def dot_product(xs: list[int], ys: list[int]) -> int:\n    requires len(xs) == len(ys)\n    let s: int = 0\n    for i in range(len(xs)):\n        s = s + xs[i] + ys[i]\n    return s",
+   "revealing": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def dot_product(xs: list[int], ys: list[int]) -> int:\n    requires len(xs) == len(ys)\n    let s: int = 0\n    for i in range(len(xs)):\n        s = s - xs[i] * ys[i]\n    return s",
+   "revealing": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "max_frequency": [
+  {
+   "src": "def max_frequency(xs: list[int]) -> int:\n    requires len(xs) > 0\n    ensures 1 <= result <= len(xs)\n    let best: int = 0\n    for x in xs:\n        let c: int = 1\n        for y in xs:\n            if y == x:\n                c = c + 1\n        best = max(best, c)\n    return best",
+   "revealing": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def max_frequency(xs: list[int]) -> int:\n    requires len(xs) > 0\n    ensures 1 <= result <= len(xs)\n    let best: int = 0\n    for x in xs:\n        let c: int = 0\n        for y in xs:\n            if y == x:\n                c = c + 2\n        best = max(best, c)\n    return best",
+   "revealing": [
+    0,
+    3,
+    5,
+    6,
+    7,
+    9
+   ]
+  },
+  {
+   "src": "def max_frequency(xs: list[int]) -> int:\n    requires len(xs) > 0\n    ensures 1 <= result <= len(xs)\n    let best: int = 0\n    for x in xs:\n        let c: int = 0\n        for y in xs:\n            if y != x:\n                c = c + 1\n        best = max(best, c)\n    return best",
+   "revealing": [
+    0,
+    3,
+    5,
+    6,
+    7,
+    9
+   ]
+  }
+ ],
+ "count_inversions": [
+  {
+   "src": "def count_inversions(xs: list[int]) -> int:\n    ensures result >= 0\n    let c: int = 0\n    for i in range(len(xs)):\n        for j in range(i + 1, len(xs)):\n            if xs[i] >= xs[j]:\n                c = c + 1\n    return c",
+   "revealing": [
+    5,
+    6,
+    10
+   ]
+  },
+  {
+   "src": "def count_inversions(xs: list[int]) -> int:\n    ensures result >= 0\n    let c: int = 0\n    for i in range(len(xs)):\n        for j in range(i + 2, len(xs)):\n            if xs[i] > xs[j]:\n                c = c + 1\n    return c",
+   "revealing": [
+    0,
+    1,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def count_inversions(xs: list[int]) -> int:\n    ensures result >= 0\n    let c: int = 1\n    for i in range(len(xs)):\n        for j in range(i + 1, len(xs)):\n            if xs[i] > xs[j]:\n                c = c + 1\n    return c",
+   "revealing": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def count_inversions(xs: list[int]) -> int:\n    ensures result >= 0\n    let c: int = 0\n    for i in range(len(xs)):\n        for j in range(i + 1, len(xs)):\n            if xs[i] > xs[j]:\n                c = c + 0\n    return c",
+   "revealing": [
+    0,
+    1,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def count_inversions(xs: list[int]) -> int:\n    ensures result >= 0\n    let c: int = 0\n    for i in range(len(xs)):\n        for j in range(i + 1, len(xs)):\n            if xs[i] > xs[j]:\n                c = c + 2\n    return c",
+   "revealing": [
+    0,
+    1,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "index_of": [],
+ "window_sums": [],
+ "max_of": [],
+ "squares": [
+  {
+   "src": "def squares(n: int) -> list[int]:\n    requires 0 <= n <= 100\n    ensures len(result) == n\n    return [i + i for i in range(n)]",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  }
+ ],
+ "count_greater": [
+  {
+   "src": "def count_greater(xs: list[int], t: int) -> int:\n    ensures 0 <= result <= len(xs)\n    let c: int = 0\n    for x in xs:\n        if x > t:\n            c = c + 2\n    return c",
+   "revealing": [
+    9
+   ]
+  },
+  {
+   "src": "def count_greater(xs: list[int], t: int) -> int:\n    ensures 0 <= result <= len(xs)\n    let c: int = 1\n    for x in xs:\n        if x > t:\n            c = c + 1\n    return c",
+   "revealing": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def count_greater(xs: list[int], t: int) -> int:\n    ensures 0 <= result <= len(xs)\n    let c: int = 0\n    for x in xs:\n        if x >= t:\n            c = c + 1\n    return c",
+   "revealing": [
+    2
+   ]
+  },
+  {
+   "src": "def count_greater(xs: list[int], t: int) -> int:\n    ensures 0 <= result <= len(xs)\n    let c: int = 0\n    for x in xs:\n        if x > t:\n            c = c + 0\n    return c",
+   "revealing": [
+    0,
+    3,
+    5,
+    6,
+    9
+   ]
+  }
+ ],
+ "take_while_positive": [
+  {
+   "src": "def take_while_positive(xs: list[int]) -> list[int]:\n    ensures len(result) <= len(xs)\n    ensures all(x > 0 for x in result)\n    let n: int = 0\n    while n < len(xs) and xs[n] > 1:\n        n = n + 1\n    return xs[:n]",
+   "revealing": [
+    0
+   ]
+  }
+ ],
+ "sum_list": [
+  {
+   "src": "def sum_list(xs: list[int]) -> int:\n    let s: int = 1\n    for x in xs:\n        s = s + x\n    return s",
+   "revealing": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def sum_list(xs: list[int]) -> int:\n    let s: int = 0\n    for x in xs:\n        s = s - x\n    return s",
+   "revealing": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "count_peaks": [
+  {
+   "src": "def count_peaks(xs: list[int]) -> int:\n    ensures result >= 0\n    let c: int = 0\n    for i in range(2, len(xs) - 1):\n        if xs[i] > xs[i - 1] and xs[i] > xs[i + 1]:\n            c = c + 1\n    return c",
+   "revealing": [
+    0,
+    9
+   ]
+  },
+  {
+   "src": "def count_peaks(xs: list[int]) -> int:\n    ensures result >= 0\n    let c: int = 0\n    for i in range(1, len(xs) - 1):\n        if xs[i] > xs[i - 1] and xs[i] > xs[i + 0]:\n            c = c + 1\n    return c",
+   "revealing": [
+    0,
+    4,
+    6,
+    7,
+    9
+   ]
+  },
+  {
+   "src": "def count_peaks(xs: list[int]) -> int:\n    ensures result >= 0\n    let c: int = 0\n    for i in range(1, len(xs) - 1):\n        if xs[i] > xs[i - 1] and xs[i] > xs[i + 2]:\n            c = c + 1\n    return c",
+   "revealing": [
+    6,
+    7,
+    9
+   ]
+  },
+  {
+   "src": "def count_peaks(xs: list[int]) -> int:\n    ensures result >= 0\n    let c: int = 0\n    for i in range(1, len(xs) - 1):\n        if xs[i] > xs[i - 1] and xs[i] > xs[i - 1]:\n            c = c + 1\n    return c",
+   "revealing": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "src": "def count_peaks(xs: list[int]) -> int:\n    ensures result >= 0\n    let c: int = 0\n    for i in range(1, len(xs) - 1):\n        if xs[i] > xs[i - 1] and xs[i] > xs[i + 1]:\n            c = c + 2\n    return c",
+   "revealing": [
+    0,
+    4,
+    6,
+    7,
+    9
+   ]
+  },
+  {
+   "src": "def count_peaks(xs: list[int]) -> int:\n    ensures result >= 0\n    let c: int = 0\n    for i in range(1, len(xs) - 2):\n        if xs[i] > xs[i - 1] and xs[i] > xs[i + 1]:\n            c = c + 1\n    return c",
+   "revealing": [
+    0,
+    4
+   ]
+  }
+ ],
+ "last_index_of": [
+  {
+   "src": "def last_index_of(xs: list[int], v: int) -> int:\n    ensures -1 <= result < len(xs)\n    ensures result == -1 or xs[result] == v\n    let i: int = len(xs) - 2\n    while i >= 0:\n        if xs[i] == v:\n            return i\n        i = i - 1\n    return -1",
+   "revealing": [
+    0,
+    10
+   ]
+  }
+ ],
+ "sum_to": [],
+ "gcd": [],
+ "sum_of_squares": [
+  {
+   "src": "def sum_of_squares(n: int) -> int:\n    requires 0 <= n <= 1000\n    ensures result >= 0\n    let s: int = 0\n    for i in range(1, n + 0):\n        s = s + i * i\n    return s",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def sum_of_squares(n: int) -> int:\n    requires 0 <= n <= 1000\n    ensures result >= 0\n    let s: int = 0\n    for i in range(2, n + 1):\n        s = s + i * i\n    return s",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def sum_of_squares(n: int) -> int:\n    requires 0 <= n <= 1000\n    ensures result >= 0\n    let s: int = 0\n    for i in range(1, n - 1):\n        s = s + i * i\n    return s",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def sum_of_squares(n: int) -> int:\n    requires 0 <= n <= 1000\n    ensures result >= 0\n    let s: int = 1\n    for i in range(1, n + 1):\n        s = s + i * i\n    return s",
+   "revealing": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def sum_of_squares(n: int) -> int:\n    requires 0 <= n <= 1000\n    ensures result >= 0\n    let s: int = 0\n    for i in range(1, n + 1):\n        s = s + i + i\n    return s",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def sum_of_squares(n: int) -> int:\n    requires 0 <= n <= 1000\n    ensures result >= 0\n    let s: int = 0\n    for i in range(1, n + 2):\n        s = s + i * i\n    return s",
+   "revealing": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "is_perfect": [
+  {
+   "src": "def is_perfect(n: int) -> bool:\n    requires n >= 1\n    let s: int = 0\n    for d in range(1, n):\n        if n % d == 1:\n            s = s + d\n    return s == n",
+   "revealing": [
+    0,
+    1
+   ]
+  },
+  {
+   "src": "def is_perfect(n: int) -> bool:\n    requires n >= 1\n    let s: int = 0\n    for d in range(1, n):\n        if n % d != 0:\n            s = s + d\n    return s == n",
+   "revealing": [
+    0,
+    1
+   ]
+  },
+  {
+   "src": "def is_perfect(n: int) -> bool:\n    requires n >= 1\n    let s: int = 0\n    for d in range(2, n):\n        if n % d == 0:\n            s = s + d\n    return s == n",
+   "revealing": [
+    0,
+    1
+   ]
+  },
+  {
+   "src": "def is_perfect(n: int) -> bool:\n    requires n >= 1\n    let s: int = 1\n    for d in range(1, n):\n        if n % d == 0:\n            s = s + d\n    return s == n",
+   "revealing": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "src": "def is_perfect(n: int) -> bool:\n    requires n >= 1\n    let s: int = 0\n    for d in range(1, n):\n        if n % d == 0:\n            s = s - d\n    return s == n",
+   "revealing": [
+    0,
+    1
+   ]
+  },
+  {
+   "src": "def is_perfect(n: int) -> bool:\n    requires n >= 1\n    let s: int = 0\n    for d in range(1, n):\n        if n // d == 0:\n            s = s + d\n    return s == n",
+   "revealing": [
+    0,
+    1
+   ]
+  }
+ ],
+ "is_prime": [
+  {
+   "src": "def is_prime(n: int) -> bool:\n    requires n >= 0\n    if n < 2:\n        return False\n    let d: int = 2\n    while d * d <= n:\n        if n % d == 1:\n            return False\n        d = d + 1\n    return True",
+   "revealing": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    9
+   ]
+  },
+  {
+   "src": "def is_prime(n: int) -> bool:\n    requires n >= 0\n    if n < 2:\n        return False\n    let d: int = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d = d - 1\n    return True",
+   "revealing": [
+    3,
+    7
+   ]
+  },
+  {
+   "src": "def is_prime(n: int) -> bool:\n    requires n >= 0\n    if n < 3:\n        return False\n    let d: int = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d = d + 1\n    return True",
+   "revealing": [
+    1
+   ]
+  },
+  {
+   "src": "def is_prime(n: int) -> bool:\n    requires n >= 0\n    if n < 2:\n        return False\n    let d: int = 2\n    while d * d <= n:\n        if n % d != 0:\n            return False\n        d = d + 1\n    return True",
+   "revealing": [
+    3,
+    6,
+    7
+   ]
+  },
+  {
+   "src": "def is_prime(n: int) -> bool:\n    requires n >= 0\n    if n < 2:\n        return False\n    let d: int = 3\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d = d + 1\n    return True",
+   "revealing": [
+    6
+   ]
+  },
+  {
+   "src": "def is_prime(n: int) -> bool:\n    requires n >= 0\n    if n < 2:\n        return False\n    let d: int = 1\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d = d + 1\n    return True",
+   "revealing": [
+    1,
+    3,
+    7
+   ]
+  }
+ ],
+ "abs_diff": [
+  {
+   "src": "def abs_diff(a: int, b: int) -> int:\n    ensures result >= 0\n    if a > b:\n        return a + b\n    return b - a",
+   "revealing": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "src": "def abs_diff(a: int, b: int) -> int:\n    ensures result >= 0\n    if a > b:\n        return a - b\n    return b + a",
+   "revealing": [
+    0,
+    2,
+    3
+   ]
+  }
+ ],
+ "count_divisors": [
+  {
+   "src": "def count_divisors(n: int) -> int:\n    requires n >= 1\n    ensures 1 <= result <= n\n    let c: int = 0\n    for d in range(1, n + 1):\n        if n % d != 0:\n            c = c + 1\n    return c",
+   "revealing": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def count_divisors(n: int) -> int:\n    requires n >= 1\n    ensures 1 <= result <= n\n    let c: int = 0\n    for d in range(2, n + 1):\n        if n % d == 0:\n            c = c + 1\n    return c",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def count_divisors(n: int) -> int:\n    requires n >= 1\n    ensures 1 <= result <= n\n    let c: int = 0\n    for d in range(1, n - 1):\n        if n % d == 0:\n            c = c + 1\n    return c",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def count_divisors(n: int) -> int:\n    requires n >= 1\n    ensures 1 <= result <= n\n    let c: int = 1\n    for d in range(1, n + 1):\n        if n % d == 0:\n            c = c + 1\n    return c",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def count_divisors(n: int) -> int:\n    requires n >= 1\n    ensures 1 <= result <= n\n    let c: int = 0\n    for d in range(1, n + 1):\n        if n % d == 1:\n            c = c + 1\n    return c",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def count_divisors(n: int) -> int:\n    requires n >= 1\n    ensures 1 <= result <= n\n    let c: int = 0\n    for d in range(1, n + 0):\n        if n % d == 0:\n            c = c + 1\n    return c",
+   "revealing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "fizzbuzz_code": [
+  {
+   "src": "def fizzbuzz_code(n: int) -> int:\n    requires n >= 1\n    ensures 0 <= result <= 3\n    if n % 15 == 0:\n        return 3\n    if n % 5 == 1:\n        return 2\n    if n % 3 == 0:\n        return 1\n    return 0",
+   "revealing": [
+    1,
+    4,
+    7,
+    8,
+    10
+   ]
+  },
+  {
+   "src": "def fizzbuzz_code(n: int) -> int:\n    requires n >= 1\n    ensures 0 <= result <= 3\n    if n % 15 == 0:\n        return 3\n    if n % 5 == 0:\n        return 2\n    if n % 3 == 0:\n        return 0\n    return 0",
+   "revealing": [
+    2,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "src": "def fizzbuzz_code(n: int) -> int:\n    requires n >= 1\n    ensures 0 <= result <= 3\n    if n % 15 == 0:\n        return 3\n    if n % 5 == 0:\n        return 2\n    if n % 3 == 1:\n        return 1\n    return 0",
+   "revealing": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+   ]
+  },
+  {
+   "src": "def fizzbuzz_code(n: int) -> int:\n    requires n >= 1\n    ensures 0 <= result <= 3\n    if n % 15 == 0:\n        return 3\n    if n % 5 == 0:\n        return 2\n    if n // 3 == 0:\n        return 1\n    return 0",
+   "revealing": [
+    2,
+    4,
+    5,
+    6,
+    8
+   ]
+  },
+  {
+   "src": "def fizzbuzz_code(n: int) -> int:\n    requires n >= 1\n    ensures 0 <= result <= 3\n    if n % 15 != 0:\n        return 3\n    if n % 5 == 0:\n        return 2\n    if n % 3 == 0:\n        return 1\n    return 0",
+   "revealing": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "src": "def fizzbuzz_code(n: int) -> int:\n    requires n >= 1\n    ensures 0 <= result <= 3\n    if n % 15 == 0:\n        return 3\n    if n % 5 == 0:\n        return 2\n    if n % 3 == 0:\n        return 2\n    return 0",
+   "revealing": [
+    2,
+    4,
+    5,
+    6
+   ]
+  }
+ ],
+ "triangle_kind": [
+  {
+   "src": "def triangle_kind(a: int, b: int, c: int) -> int:\n    requires a > 0 and b > 0 and c > 0\n    ensures 0 <= result <= 3\n    if a >= b + c or b >= a + c or c >= a + b:\n        return 0\n    if a == b or b == c:\n        return 3\n    if a == b or b == c or a == c:\n        return 2\n    return 1",
+   "revealing": [
+    1,
+    7,
+    8
+   ]
+  },
+  {
+   "src": "def triangle_kind(a: int, b: int, c: int) -> int:\n    requires a > 0 and b > 0 and c > 0\n    ensures 0 <= result <= 3\n    if a >= b + c or b >= a + c or c >= a + b:\n        return 0\n    if a == b and b == c:\n        return 3\n    if a != b or b == c or a == c:\n        return 2\n    return 1",
+   "revealing": [
+    1,
+    2,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "src": "def triangle_kind(a: int, b: int, c: int) -> int:\n    requires a > 0 and b > 0 and c > 0\n    ensures 0 <= result <= 3\n    if a >= b + c or b >= a + c or c >= a + b:\n        return 0\n    if a == b and b == c:\n        return 3\n    if a == b and b == c or a == c:\n        return 2\n    return 1",
+   "revealing": [
+    1,
+    7,
+    8
+   ]
+  },
+  {
+   "src": "def triangle_kind(a: int, b: int, c: int) -> int:\n    requires a > 0 and b > 0 and c > 0\n    ensures 0 <= result <= 3\n    if a >= b + c or b >= a + c or c >= a + b:\n        return 0\n    if a == b and b == c:\n        return 3\n    if a == b or b == c or a == c:\n        return 2\n    return 0",
+   "revealing": [
+    2,
+    9
+   ]
+  },
+  {
+   "src": "def triangle_kind(a: int, b: int, c: int) -> int:\n    requires a > 0 and b > 0 and c > 0\n    ensures 0 <= result <= 3\n    if a >= b + c or b >= a + c or c > a + b:\n        return 0\n    if a == b and b == c:\n        return 3\n    if a == b or b == c or a == c:\n        return 2\n    return 1",
+   "revealing": [
+    3,
+    6
+   ]
+  },
+  {
+   "src": "def triangle_kind(a: int, b: int, c: int) -> int:\n    requires a > 0 and b > 0 and c > 0\n    ensures 0 <= result <= 3\n    if a >= b + c or b >= a + c or c >= a + b:\n        return 0\n    if a == b and b == c:\n        return 3\n    if a == b or b == c or a == c:\n        return 1\n    return 1",
+   "revealing": [
+    1,
+    7,
+    8
+   ]
+  }
+ ],
+ "ticket_price": [
+  {
+   "src": "def ticket_price(age: int, student: bool) -> int:\n    requires 0 <= age <= 120\n    ensures 0 <= result <= 12\n    if age < 3:\n        return 0\n    if age < 12:\n        return 5\n    if student and age <= 25:\n        return 7\n    if age >= 65:\n        return 11\n    return 10",
+   "revealing": [
+    4,
+    5,
+    7,
+    9
+   ]
+  },
+  {
+   "src": "def ticket_price(age: int, student: bool) -> int:\n    requires 0 <= age <= 120\n    ensures 0 <= result <= 12\n    if age < 3:\n        return 0\n    if age < 12:\n        return 5\n    if student and age <= 25:\n        return 7\n    if age >= 65:\n        return 12\n    return 11",
+   "revealing": [
+    3,
+    6,
+    8,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "src": "def ticket_price(age: int, student: bool) -> int:\n    requires 0 <= age <= 120\n    ensures 0 <= result <= 12\n    if age < 3:\n        return 1\n    if age < 12:\n        return 5\n    if student and age <= 25:\n        return 7\n    if age >= 65:\n        return 12\n    return 10",
+   "revealing": [
+    0
+   ]
+  },
+  {
+   "src": "def ticket_price(age: int, student: bool) -> int:\n    requires 0 <= age <= 120\n    ensures 0 <= result <= 12\n    if age < 3:\n        return 0\n    if age < 12:\n        return 5\n    if student and age <= 25:\n        return 8\n    if age >= 65:\n        return 12\n    return 10",
+   "revealing": [
+    2
+   ]
+  },
+  {
+   "src": "def ticket_price(age: int, student: bool) -> int:\n    requires 0 <= age <= 120\n    ensures 0 <= result <= 12\n    if age < 3:\n        return 0\n    if age < 12:\n        return 4\n    if student and age <= 25:\n        return 7\n    if age >= 65:\n        return 12\n    return 10",
+   "revealing": [
+    1
+   ]
+  },
+  {
+   "src": "def ticket_price(age: int, student: bool) -> int:\n    requires 0 <= age <= 120\n    ensures 0 <= result <= 12\n    if age < 3:\n        return 0\n    if age < 12:\n        return 5\n    if student or age <= 25:\n        return 7\n    if age >= 65:\n        return 12\n    return 10",
+   "revealing": [
+    3,
+    5,
+    6,
+    8,
+    10,
+    11,
+    12
+   ]
+  }
+ ],
+ "binary_search": [],
+ "nth_smallest": [],
+ "longest_increasing_run": [
+  {
+   "src": "def longest_increasing_run(xs: list[int]) -> int:\n    ensures 0 <= result <= len(xs)\n    ensures len(xs) == 0 or result >= 1\n    if len(xs) == 0:\n        return 0\n    let best: int = 1\n    let cur: int = 1\n    for i in range(1, len(xs)):\n        if xs[i] > xs[i - 1]:\n            cur = cur + 0\n        else:\n            cur = 1\n        best = max(best, cur)\n    return best",
+   "revealing": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9
+   ]
+  },
+  {
+   "src": "def longest_increasing_run(xs: list[int]) -> int:\n    ensures 0 <= result <= len(xs)\n    ensures len(xs) == 0 or result >= 1\n    if len(xs) == 0:\n        return 0\n    let best: int = 1\n    let cur: int = 1\n    for i in range(1, len(xs)):\n        if xs[i] > xs[i - 1]:\n            cur = cur + 1\n        else:\n            cur = 2\n        best = max(best, cur)\n    return best",
+   "revealing": [
+    0,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "src": "def longest_increasing_run(xs: list[int]) -> int:\n    ensures 0 <= result <= len(xs)\n    ensures len(xs) == 0 or result >= 1\n    if len(xs) == 0:\n        return 0\n    let best: int = 1\n    let cur: int = 2\n    for i in range(1, len(xs)):\n        if xs[i] > xs[i - 1]:\n            cur = cur + 1\n        else:\n            cur = 1\n        best = max(best, cur)\n    return best",
+   "revealing": [
+    4,
+    5,
+    8,
+    9
+   ]
+  },
+  {
+   "src": "def longest_increasing_run(xs: list[int]) -> int:\n    ensures 0 <= result <= len(xs)\n    ensures len(xs) == 0 or result >= 1\n    if len(xs) == 0:\n        return 0\n    let best: int = 1\n    let cur: int = 0\n    for i in range(1, len(xs)):\n        if xs[i] > xs[i - 1]:\n            cur = cur + 1\n        else:\n            cur = 1\n        best = max(best, cur)\n    return best",
+   "revealing": [
+    3,
+    9
+   ]
+  },
+  {
+   "src": "def longest_increasing_run(xs: list[int]) -> int:\n    ensures 0 <= result <= len(xs)\n    ensures len(xs) == 0 or result >= 1\n    if len(xs) == 0:\n        return 0\n    let best: int = 1\n    let cur: int = 1\n    for i in range(1, len(xs)):\n        if xs[i] > xs[i - 0]:\n            cur = cur + 1\n        else:\n            cur = 1\n        best = max(best, cur)\n    return best",
+   "revealing": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9
+   ]
+  },
+  {
+   "src": "def longest_increasing_run(xs: list[int]) -> int:\n    ensures 0 <= result <= len(xs)\n    ensures len(xs) == 0 or result >= 1\n    if len(xs) == 0:\n        return 0\n    let best: int = 1\n    let cur: int = 1\n    for i in range(2, len(xs)):\n        if xs[i] > xs[i - 1]:\n            cur = cur + 1\n        else:\n            cur = 1\n        best = max(best, cur)\n    return best",
+   "revealing": [
+    3,
+    9
+   ]
+  }
+ ],
+ "interleave": [],
+ "reverse_list": [],
+ "merge_sorted": [],
+ "min_index": [
+  {
+   "src": "def min_index(xs: list[int]) -> int:\n    requires len(xs) > 0\n    ensures 0 <= result < len(xs)\n    ensures all(xs[result] <= x for x in xs)\n    let best: int = 0\n    for i in range(2, len(xs)):\n        if xs[i] < xs[best]:\n            best = i\n    return best",
+   "revealing": [
+    0
+   ]
+  },
+  {
+   "src": "def min_index(xs: list[int]) -> int:\n    requires len(xs) > 0\n    ensures 0 <= result < len(xs)\n    ensures all(xs[result] <= x for x in xs)\n    let best: int = 0\n    for i in range(1, len(xs)):\n        if xs[i] <= xs[best]:\n            best = i\n    return best",
+   "revealing": [
+    0,
+    3
+   ]
+  }
+ ],
+ "rotate_left": [
+  {
+   "src": "def rotate_left(xs: list[int], k: int) -> list[int]:\n    requires k >= 0\n    ensures len(result) == len(xs)\n    if len(xs) == 0:\n        return []\n    let s: int = k // len(xs)\n    return xs[s:] + xs[:s]",
+   "revealing": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10
+   ]
+  }
+ ],
+ "second_largest": [
+  {
+   "src": "def second_largest(xs: list[int]) -> int:\n    requires len(xs) >= 2\n    ensures result in xs\n    let s: list[int] = sorted(xs)\n    return s[len(s) - 3]",
+   "revealing": [
+    0,
+    1,
+    3,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def second_largest(xs: list[int]) -> int:\n    requires len(xs) >= 2\n    ensures result in xs\n    let s: list[int] = sorted(xs)\n    return s[len(s) - 1]",
+   "revealing": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "sort_desc": [],
+ "cumulative_sum": [
+  {
+   "src": "def cumulative_sum(xs: list[int]) -> list[int]:\n    ensures len(result) == len(xs)\n    let out: list[int] = []\n    let s: int = 1\n    for x in xs:\n        s = s + x\n        out.append(s)\n    return out",
+   "revealing": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def cumulative_sum(xs: list[int]) -> list[int]:\n    ensures len(result) == len(xs)\n    let out: list[int] = []\n    let s: int = 0\n    for x in xs:\n        s = s - x\n        out.append(s)\n    return out",
+   "revealing": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "filter_positive": [
+  {
+   "src": "def filter_positive(xs: list[int]) -> list[int]:\n    ensures all(x > 0 for x in result)\n    return [x for x in xs if x > 1]",
+   "revealing": [
+    0,
+    5
+   ]
+  }
+ ],
+ "alternating_sum": [
+  {
+   "src": "def alternating_sum(xs: list[int]) -> int:\n    let s: int = 0\n    for i in range(len(xs)):\n        if i % 1 == 0:\n            s = s + xs[i]\n        else:\n            s = s - xs[i]\n    return s",
+   "revealing": [
+    0,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def alternating_sum(xs: list[int]) -> int:\n    let s: int = 0\n    for i in range(len(xs)):\n        if i % 2 != 0:\n            s = s + xs[i]\n        else:\n            s = s - xs[i]\n    return s",
+   "revealing": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def alternating_sum(xs: list[int]) -> int:\n    let s: int = 0\n    for i in range(len(xs)):\n        if i % 2 == 1:\n            s = s + xs[i]\n        else:\n            s = s - xs[i]\n    return s",
+   "revealing": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def alternating_sum(xs: list[int]) -> int:\n    let s: int = 0\n    for i in range(len(xs)):\n        if i // 2 == 0:\n            s = s + xs[i]\n        else:\n            s = s - xs[i]\n    return s",
+   "revealing": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def alternating_sum(xs: list[int]) -> int:\n    let s: int = 1\n    for i in range(len(xs)):\n        if i % 2 == 0:\n            s = s + xs[i]\n        else:\n            s = s - xs[i]\n    return s",
+   "revealing": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "src": "def alternating_sum(xs: list[int]) -> int:\n    let s: int = 0\n    for i in range(len(xs)):\n        if i % 3 == 0:\n            s = s + xs[i]\n        else:\n            s = s - xs[i]\n    return s",
+   "revealing": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ],
+ "running_max": [
+  {
+   "src": "def running_max(xs: list[int]) -> list[int]:\n    ensures len(result) == len(xs)\n    let out: list[int] = []\n    for i in range(len(xs)):\n        if i == 0 or xs[i] > out[i - 1]:\n            out.append(xs[i])\n        else:\n            out.append(out[i - 2])\n    return out",
+   "revealing": [
+    0,
+    9,
+    10
+   ]
+  }
+ ]
+}

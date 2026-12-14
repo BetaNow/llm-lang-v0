@@ -68,11 +68,17 @@ def examples_text(task) -> str:
     return "\n".join(lines)
 
 
-def prompt_veri(task) -> list[dict]:
+CONTRACT_ASK = ("Also add your own `ensures` clauses, right after the given contracts, that state as precisely as "
+                "possible what the result must be. They are checked at run time: a precise contract catches bugs, "
+                "but a contract that is false for a correct answer is itself a bug.\n\n")
+
+
+def prompt_veri(task, ask_contracts: bool = False) -> list[dict]:
     user = (f"Write the following function in Veri.\n\n{task['desc']}\n\n"
             f"Start from this signature and contracts (keep them):\n```veri\n{task['header']}\n```\n\n"
             f"Examples:\n{examples_text(task)}\n\n"
-            "Answer with the complete function in a single ```veri code block.")
+            + (CONTRACT_ASK if ask_contracts else "")
+            + "Answer with the complete function in a single ```veri code block.")
     return [{"role": "system", "content": SYSTEM_VERI}, {"role": "user", "content": user}]
 
 
@@ -259,6 +265,95 @@ def load_tasks(path=None):
         return json.load(fh)
 
 
+# ---------------------------------------------------------------------------
+# Contract quality (mutation testing)
+# ---------------------------------------------------------------------------
+
+_mutants: dict | None = None
+_contract_cache: dict = {}
+
+
+def load_mutants() -> dict:
+    global _mutants
+    if _mutants is None:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "mutants.json")) as fh:
+            _mutants = json.load(fh)
+    return _mutants
+
+
+def grade_contracts(text: str, task) -> dict:
+    """Score the contracts the model wrote ITSELF (the ones that are not copies of the specification).
+
+    sound : with these contracts added, the reference solution still passes every test (no false alarm);
+    kills : how many mutants that silently survive the specification's contracts are now caught;
+    score : 0 if unsound; else kills / n_mutants; if the task has no surviving mutant, 1.0 (nothing to catch).
+    Programs without contracts of their own are sound and kill nothing.
+    """
+    muts = load_mutants().get(task["name"], [])
+    res = {"valid": False, "n_own": 0, "sound": None, "kills": 0, "n_mutants": len(muts), "score": 0.0}
+    code = extract_code(text, task["name"])
+    if code is None:
+        return res
+    try:
+        prog = veri.parse(code)
+    except (veri.VeriError, RecursionError):
+        return res
+    f = prog.funcs.get(task["name"])
+    spec = task_func(task)
+    if f is None or f.params != spec.params or f.ret != spec.ret:
+        return res
+    res["valid"] = True
+    spec_texts = set(task["contracts"])
+    own = [c for c in f.contracts if c.text not in spec_texts]
+    res["n_own"] = len(own)
+    if not own:
+        res.update(sound=True, score=0.0 if muts else 1.0)
+        return res
+    helpers = {n: g for n, g in prog.funcs.items() if n != task["name"]}
+    key = (task["name"], tuple(c.text for c in own), code if helpers else "")
+    if key in _contract_cache:
+        res.update(_contract_cache[key])
+        return res
+
+    def build(src):
+        p = veri.parse(src)  # reference or mutant source (already carries the specification contracts)
+        g = p.funcs[task["name"]]
+        g.contracts = g.contracts + own
+        for n, h in helpers.items():
+            p.funcs.setdefault(n, h)
+        return p
+
+    out = {"sound": False, "kills": 0, "score": 0.0}
+    ref = build(task["ref_veri"])
+    if not veri.check(ref):
+        sound = True
+        for t in task["tests"]:
+            try:
+                if not same_value(veri.call(ref, task["name"], veri.copyv(t["args"]), fuel=50_000), t["expected"]):
+                    sound = False
+            except (veri.VeriError, RecursionError):
+                sound = False
+            if not sound:
+                break
+        if sound:
+            kills = 0
+            for m in muts:
+                p = build(m["src"])
+                for i in m["revealing"]:
+                    t = task["tests"][i]
+                    try:
+                        veri.call(p, task["name"], veri.copyv(t["args"]), fuel=50_000)
+                    except (veri.VeriError, RecursionError):
+                        kills += 1
+                        break
+            out = {"sound": True, "kills": kills, "score": kills / len(muts) if muts else 1.0}
+    if len(_contract_cache) > 50_000:
+        _contract_cache.clear()
+    _contract_cache[key] = out
+    res.update(out)
+    return res
+
+
 if __name__ == "__main__":
     # self-test: the reference solutions must get the maximum reward
     d = load_tasks()
@@ -269,6 +364,16 @@ if __name__ == "__main__":
         assert grade_veri(body_only, t)["passed"], t["name"]  # contracts re-injected
         gp = grade_py("```python\n" + t["ref_py"] + "\n```", t)
         assert gp["passed"], (t["name"], gp)
+    # contract scoring: no own contracts; a sound and useful contract; an over-strict contract
+    t = next(t for t in d["train"] + d["test"] if t["name"] == "count_occ")
+    body = "\n".join(l for l in t["ref_veri"].split("\n")[1:] if not l.strip().startswith(("requires", "ensures")))
+    sig = t["ref_veri"].split("\n")[0]
+    none = grade_contracts(f"```veri\n{t['ref_veri']}\n```", t)
+    good = grade_contracts(f"```veri\n{sig}\n    ensures result == len([x for x in xs if x == v])\n{body}\n```", t)
+    bad = grade_contracts(f"```veri\n{sig}\n    ensures result > 0\n{body}\n```", t)
+    print("contract scoring on count_occ:", {k: (v["sound"], v["kills"], v["n_mutants"], round(v["score"], 2)) for k, v in
+                                             (("no own contracts", none), ("exact ensures", good), ("over-strict", bad))})
+    assert none["score"] == 0.0 and good["sound"] and good["score"] == 1.0 and bad["sound"] is False
     print("harness OK:", len(d["train"]) + len(d["test"]), "tasks, references score 100 % in Veri and in Python")
     print("--- example Veri prompt ---")
     for m in prompt_veri(d["test"][0]):

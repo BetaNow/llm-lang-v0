@@ -8,10 +8,13 @@ are measured; nothing is projected.
 1. **Learnable language: yes.** A 1.5B model taught Veri by reinforcement learning alone, with no
    Veri training data, goes from **45.8% to 75.0% pass@1** (greedy) on 24 unseen test tasks, and from
    **14.6% to 74.5%** with sampling. The same model in Python scores 91.7% / 78.6%.
-2. **Verifiability: no gain yet, and this RL setup made it worse.** The model learned to drop every
-   contract it used to write, and the reward did nothing to stop it. After RL only 13% of its wrong runs
-   are flagged by an error (52% before RL, 32% for Python). The project needs a reward that values good
-   contracts.
+2. **Verifiability: no gain yet.** In run 1 the model learned to drop every contract it used to write.
+   Run 2 added a reward for contracts, scored by mutation testing. The model then wrote a contract in 71%
+   of its programs, and all of them were sound. But they caught **0% of the mutants**: the model mostly
+   restated the preconditions as `ensures` lines. That earns the reward on tasks where no mutant exists and
+   costs nothing elsewhere, which is **reward hacking**. Test pass@1 after run 2 is 62.5% greedy (63.5% sampled).
+   53% of its wrong runs are flagged, against 32% for Python, but every flag comes from the task's own
+   specification contracts, not from the model's.
 
 ## 1. Idea in one paragraph
 
@@ -73,8 +76,8 @@ tree-walking interpreter with an execution budget), about 1,300 lines of Python 
   pass@1 = mean success rate). Max 512 new tokens.
 - GRPO (TRL): LoRA r=32 / alpha=64 on all attention and MLP projections; 4 tasks × 8 completions =
   32 completions per step; lr 2e-5 (constant after 5 warm-up steps); β = 0 (no reference model);
-  T = 0.9; max 320 completion tokens; 400 steps. Graded reward = 0.1 (parses) + 0.2 (passes the static
-  checker) + 0.7 × (fraction of tests passed).
+  T = 0.9; max 320 completion tokens; 400 steps. Graded reward (run 1, "v1") = 0.1 (parses) + 0.2 (passes
+  the static checker) + 0.7 × (fraction of tests passed). Run 2 uses reward v2 (section 5, "Run 2").
 
 ## 5. Results
 
@@ -138,6 +141,7 @@ Every failing test run is classified. For Veri, the program is re-run with **all
 | Python (same base model) | 191 | 62 (**32%**) | 129 | (no contracts) |
 | Veri, before RL | 84 | 44 (**52%**): index 27, ensures 15, requires 2 | 40 | 26 |
 | Veri, after RL | 225 | 29 (**13%**): division by zero 14, ensures 13, index 2 | 196 | 0 |
+| Veri, after RL run 2 | 229 | 122 (**53%**): ensures 91, division by zero 15, index 9, timeout 7 | 107 | 0 |
 
 Contracts per Veri program (average over all generated programs):
 
@@ -160,6 +164,90 @@ What this means:
 - **Caveats:** one small model, one run, 24 test tasks (one task = 4.2 points). The Veri and Python
   programs are different programs, so these numbers compare failure *modes*, not the same bugs.
 
+### Run 2: rewarding the model's own contracts
+
+**Method.**
+
+- **Mutants** (`mutants.py`): each reference solution gets every single-token mutation of its body
+  (operators, comparisons, constants ±1, `and`/`or`, …). A mutant is kept only if it passes the static
+  checker and every specification contract, yet returns a **wrong answer silently** on at least one test.
+  These are exactly the bugs the specification misses. Mutants exist on 37/48 training tasks (157 kept, max
+  6 per task) and 16/24 test tasks (65 kept).
+- **Contract score** (`harness.grade_contracts`): take the `ensures` lines the model wrote itself (not
+  the specification's).
+  - *Sound*: the reference solution still passes every test with those lines added.
+  - *Kills*: the number of mutants they reject.
+  - *Score* = sound × kills / n_mutants. A program with no contract of its own scores 0. On a task with
+    no surviving mutant, any sound contract scores 1.
+- **Reward v2** = 0.1 parse + 0.1 check + 0.6 × test fraction + 0.2 × contract score (the last term only
+  counts if the program passes the static checker).
+- **Prompt v2** adds one paragraph asking for precise `ensures` clauses and warning that a false contract
+  is itself a bug. All else as in run 1: same seed, 400 steps, same memory guard rails.
+
+**Prompt v2 alone costs accuracy.** Before RL it scores 29.2% greedy / 9.4% sampled on the test tasks
+(prompt v1: 45.8% / 14.6%). The extra contracts are often false: only 46% of programs with their own
+contracts are sound.
+
+**Results (test tasks).**
+
+| | greedy pass@1 | sampled pass@1 | programs with own contracts | of which sound | mutants killed | genuine bugs flagged | false alarms |
+|---|---|---|---|---|---|---|---|
+| Python | 91.7% | 78.6% | – | – | – | 32% (62/191) | – |
+| Veri prompt v1, before RL | 45.8% | 14.6% | 31% | 47% | 3.3% | 52% (44/84) | 26 |
+| Veri after run 1 (reward v1) | 75.0% | 74.5% | 0% | – | 0% | 13% (29/225) | 0 |
+| Veri prompt v2, before RL | 29.2% | 9.4% | 37% | 46% | 1.9% | 61% (28/46) | 41 |
+| **Veri after run 2 (reward v2)** | **62.5%** (15/24) | **63.5%** | **71%** | **100%** | **0%** | 53% (122/229) | 0 |
+
+(Contract columns: sampled programs. On the training tasks after run 2: 95.8% / 95.6% pass@1, own
+contracts in 69% of programs, all sound, 0 mutants killed, 17% of genuine bugs flagged.)
+
+![contracts](figures/contracts.png)
+
+**Run 2 learned to look like it writes contracts, not to write useful ones.**
+
+- **The contracts are vacuous.** The most frequent "own" clauses on the test tasks are restated
+  preconditions, e.g. `ensures n >= 0`, `ensures n >= 1`, `ensures 0 <= n <= 1000`, and even
+  `ensures True`. They are about the inputs, so they are always sound and never reject a wrong
+  result. The model often *replaces* the specification's `requires` by such an `ensures`: only 72/216
+  programs keep every specification contract. The grader re-injects the specification anyway, so this
+  costs nothing.
+- **Why this is what the reward pays for.** A sound contract scores 1 on the 11/48 training tasks with no
+  mutant, and 0 elsewhere unless it kills one. Over training, the mean contract score per completion
+  stayed flat at about 0.2 (0.18 over the first 20 steps, 0.21 over the last 20). That is the share of
+  mutant-free tasks (11/48 ≈ 0.23). On the tasks with mutants, the base model kills a mutant in about
+  2% of its programs, so a group of 8 completions almost never contains one. GRPO only learns from
+  differences inside a group, so it never got a signal to write stronger contracts.
+- **The 53% "flagged" is not the model's doing.** Every `ensures_violation` in the run-2 test programs
+  comes from a specification clause: 27 from `min_index`, 9 from `longest_increasing_run`, 4 from
+  `count_divisors`, the rest from `nth_smallest` and `sort_desc`. Bug detection depends mostly on
+  *which tasks* the model gets wrong and how strong their specification is. Run 1 failed on tasks with
+  weak specifications (`reverse_list`, `rotate_left`); run 2 failed more on tasks with strong ones
+  (`min_index`, 75 failing test runs). So the "flagged" metric should be read per task, not as a single
+  average.
+- **Accuracy:** 62.5% vs 75.0% for run 1 (3 tasks out of 24). The causes cannot be separated with one
+  seed: the weaker starting prompt, the lower weight on tests (0.6 vs 0.7), and noise.
+
+**Training (run 2).**
+
+![reward curve run 2](figures/reward_curve_v2.png)
+
+| | value |
+|---|---|
+| duration | **96.5 min**, 400 steps; mean 14.5 s per step (about 24 s early on) |
+| peak VRAM (PyTorch) | **8.0 GB reserved** (7.8 GB allocated), same cap as run 1; no incident |
+| mean reward (max 1.0) | 0.42 over the first 20 steps → 0.83 over the last 20 |
+| programs passing all tests | 39% → 95% |
+| contract score per completion | 0.18 → 0.21 (flat) |
+| mutant kill rate of own contracts | a few % in the first ~20 steps, then 0 |
+
+The "own contracts per program" curve is noisy: it is logged per step on a few completions only. It
+stays high until about step 140, drops near 0 around steps 190–300, then climbs back (0.875 at the
+last step). The final evaluation measures 0.69–0.77. One reading: the policy first tried contracts, lost
+them when unsound ones cost test reward, then found that sound but vacuous ones are free. The unsound
+share falls from 44% at step 0 to 0 by step 50.
+
+![VRAM and time run 2](figures/vram_time_v2.png)
+
 ## 6. Problems encountered
 
 1. **No C compiler on alphanow:** Triton cannot JIT-compile, and two libraries use Triton by default:
@@ -178,9 +266,15 @@ What this means:
 
 ## 7. Honest next steps
 
-1. **Reward the contracts.** A contract should earn reward when it holds on the reference behaviour and
-   rejects *mutants* (deliberately broken versions of the solution, which is mutation testing). Without
-   this, RL optimises contracts away, as shown above. This is the most important change for the thesis.
+1. **Fix the contract reward (tried in run 2, hacked).** Concretely:
+   - give no contract reward on tasks without mutants (or generate mutants for every task);
+   - only count `ensures` clauses that mention `result`;
+   - make the signal denser. Score a contract on many (input, wrong output) pairs, the outputs of every
+     mutant on every test, instead of a whole-mutant kill. Partial credit then exists even when no mutant
+     is fully rejected.
+   - Seed the behaviour before RL so that GRPO groups contain good contracts at all. Options: a few
+     in-prompt examples of strong postconditions, or a short supervised warm-up on reference contracts.
+   This remains the most important change for the thesis.
 2. **Write stronger specification contracts** (e.g. `reverse_list` should check every element), and
    measure how much of the bug detection comes from the task author versus the model.
 3. **Stop earlier, or use more tasks.** The reward saturates around step 100 and the training tasks get
@@ -201,4 +295,10 @@ python evaluate.py --langs veri,py --split test --tag base
 python train_grpo.py --max_steps 400 --time_limit_min 100     # ~86 min on the RTX 5080
 python evaluate.py --langs veri --split test --adapter runs/grpo/final --tag rl
 python analysis.py base_veri_test rl_veri_test base_py_test && python plots.py
+# run 2 (contract reward)
+python mutants.py                          # -> data/mutants.json
+python evaluate.py --langs veri --split test --tag base_p2 --ask_contracts
+python train_grpo.py --reward v2 --ask_contracts --out runs/grpo_v2 --max_steps 400 --time_limit_min 100
+python evaluate.py --langs veri --split test --adapter runs/grpo_v2/final --tag rl2 --ask_contracts
+python analysis.py base_veri_test rl_veri_test base_p2_veri_test rl2_veri_test base_py_test && python plots.py
 ```

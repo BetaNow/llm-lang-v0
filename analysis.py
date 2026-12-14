@@ -98,6 +98,25 @@ def genuine_bug_detection(records, tasks):
             "false_alarms": c.get("false_alarm_model_contract_too_strict", 0), "detail": dict(c.most_common())}
 
 
+def contract_quality(records, tasks):
+    """Contracts the model wrote itself, scored by mutation testing (harness.grade_contracts), per mode."""
+    by = {t["name"]: t for t in tasks}
+    out = {}
+    for mode in ("greedy", "sampled"):
+        cs = [harness.grade_contracts(r["text"], by[r["task"]]) for r in records if r["mode"] == mode]
+        cs = [c for c in cs if c["valid"]]
+        own = [c for c in cs if c["n_own"]]
+        withm = [c for c in cs if c["n_mutants"]]
+        out[mode] = {
+            "programs": len(cs),
+            "own_contracts_per_program": round(sum(c["n_own"] for c in cs) / max(1, len(cs)), 3),
+            "share_with_own_contracts": round(len(own) / max(1, len(cs)), 3),
+            "sound_share_of_those": round(sum(bool(c["sound"]) for c in own) / max(1, len(own)), 3),
+            "mutant_kill_rate": round(sum(c["kills"] for c in withm) / max(1, sum(c["n_mutants"] for c in withm)), 3),
+        }
+    return out
+
+
 def static_rejections(records):
     c = Counter()
     for r in records:
@@ -124,6 +143,7 @@ def main(tags):
         if "_veri_" in tag:
             entry["counterfactual_without_ensures"] = dict(counterfactual_no_ensures(recs, d[split]))
             entry["genuine_bug_detection"] = genuine_bug_detection(recs, d[split])
+            entry["contract_quality"] = contract_quality(recs, d[split])
             entry["static_rejections_first_error"] = dict(static_rejections(recs))
             neg = sum(1 for r in recs for e in r["grade"]["errors"] if "negative" in e.get("message", ""))
             entry["negative_index_errors"] = neg

@@ -1,0 +1,438 @@
+{
+ "base_veri_test": {
+  "n_programs": 216,
+  "failing_runs": {
+   "failing_test_runs": 110,
+   "silent": 40,
+   "flagged": 70,
+   "silent_share": 0.364,
+   "detail": {
+    "silent_wrong_answer": 40,
+    "flagged:ensures_violation": 29,
+    "flagged:index_error": 27,
+    "flagged:requires_violation": 14
+   }
+  },
+  "counterfactual_without_ensures": {
+   "would_be_silent_wrong_answer": 15,
+   "contract_too_strict_answer_ok": 14
+  },
+  "genuine_bug_detection": {
+   "genuine_bug_runs": 84,
+   "flagged": 44,
+   "flagged_share": 0.524,
+   "false_alarms": 26,
+   "detail": {
+    "genuine_bug_silent": 40,
+    "genuine_bug_flagged:index_error": 27,
+    "false_alarm_model_contract_too_strict": 26,
+    "genuine_bug_flagged:ensures_violation": 15,
+    "genuine_bug_flagged:requires_violation": 2
+   }
+  },
+  "contract_quality": {
+   "greedy": {
+    "programs": 19,
+    "own_contracts_per_program": 0.368,
+    "share_with_own_contracts": 0.316,
+    "sound_share_of_those": 0.5,
+    "mutant_kill_rate": 0.0
+   },
+   "sampled": {
+    "programs": 55,
+    "own_contracts_per_program": 0.436,
+    "share_with_own_contracts": 0.309,
+    "sound_share_of_those": 0.471,
+    "mutant_kill_rate": 0.033
+   }
+  },
+  "static_rejections_first_error": {
+   "missing_return": 1,
+   "name_error": 16
+  },
+  "negative_index_errors": 2
+ },
+ "rl_veri_test": {
+  "n_programs": 216,
+  "failing_runs": {
+   "failing_test_runs": 225,
+   "silent": 196,
+   "flagged": 29,
+   "silent_share": 0.871,
+   "detail": {
+    "silent_wrong_answer": 196,
+    "flagged:zero_division": 14,
+    "flagged:ensures_violation": 13,
+    "flagged:index_error": 2
+   }
+  },
+  "counterfactual_without_ensures": {
+   "would_be_silent_wrong_answer": 13
+  },
+  "genuine_bug_detection": {
+   "genuine_bug_runs": 225,
+   "flagged": 29,
+   "flagged_share": 0.129,
+   "false_alarms": 0,
+   "detail": {
+    "genuine_bug_silent": 196,
+    "genuine_bug_flagged:zero_division": 14,
+    "genuine_bug_flagged:ensures_violation": 13,
+    "genuine_bug_flagged:index_error": 2
+   }
+  },
+  "contract_quality": {
+   "greedy": {
+    "programs": 22,
+    "own_contracts_per_program": 0.0,
+    "share_with_own_contracts": 0.0,
+    "sound_share_of_those": 0.0,
+    "mutant_kill_rate": 0.0
+   },
+   "sampled": {
+    "programs": 176,
+    "own_contracts_per_program": 0.0,
+    "share_with_own_contracts": 0.0,
+    "sound_share_of_those": 0.0,
+    "mutant_kill_rate": 0.0
+   }
+  },
+  "static_rejections_first_error": {
+   "name_error": 2
+  },
+  "negative_index_errors": 0
+ },
+ "base_p2_veri_test": {
+  "n_programs": 216,
+  "failing_runs": {
+   "failing_test_runs": 87,
+   "silent": 18,
+   "flagged": 69,
+   "silent_share": 0.207,
+   "detail": {
+    "flagged:ensures_violation": 45,
+    "silent_wrong_answer": 18,
+    "flagged:index_error": 12,
+    "flagged:zero_division": 11,
+    "flagged:requires_violation": 1
+   }
+  },
+  "counterfactual_without_ensures": {
+   "would_be_silent_wrong_answer": 16,
+   "contract_too_strict_answer_ok": 29
+  },
+  "genuine_bug_detection": {
+   "genuine_bug_runs": 46,
+   "flagged": 28,
+   "flagged_share": 0.609,
+   "false_alarms": 41,
+   "detail": {
+    "false_alarm_model_contract_too_strict": 41,
+    "genuine_bug_silent": 18,
+    "genuine_bug_flagged:ensures_violation": 16,
+    "genuine_bug_flagged:index_error": 12
+   }
+  },
+  "contract_quality": {
+   "greedy": {
+    "programs": 16,
+    "own_contracts_per_program": 0.562,
+    "share_with_own_contracts": 0.438,
+    "sound_share_of_those": 0.286,
+    "mutant_kill_rate": 0.0
+   },
+   "sampled": {
+    "programs": 35,
+    "own_contracts_per_program": 0.486,
+    "share_with_own_contracts": 0.371,
+    "sound_share_of_those": 0.462,
+    "mutant_kill_rate": 0.019
+   }
+  },
+  "static_rejections_first_error": {
+   "name_error": 12,
+   "missing_return": 1,
+   "type_error": 1
+  },
+  "negative_index_errors": 3
+ },
+ "rl2_veri_test": {
+  "n_programs": 216,
+  "failing_runs": {
+   "failing_test_runs": 229,
+   "silent": 107,
+   "flagged": 122,
+   "silent_share": 0.467,
+   "detail": {
+    "silent_wrong_answer": 107,
+    "flagged:ensures_violation": 91,
+    "flagged:zero_division": 15,
+    "flagged:index_error": 9,
+    "flagged:timeout": 7
+   }
+  },
+  "counterfactual_without_ensures": {
+   "would_be_silent_wrong_answer": 91
+  },
+  "genuine_bug_detection": {
+   "genuine_bug_runs": 229,
+   "flagged": 122,
+   "flagged_share": 0.533,
+   "false_alarms": 0,
+   "detail": {
+    "genuine_bug_silent": 107,
+    "genuine_bug_flagged:ensures_violation": 91,
+    "genuine_bug_flagged:zero_division": 15,
+    "genuine_bug_flagged:index_error": 9,
+    "genuine_bug_flagged:timeout": 7
+   }
+  },
+  "contract_quality": {
+   "greedy": {
+    "programs": 22,
+    "own_contracts_per_program": 0.773,
+    "share_with_own_contracts": 0.727,
+    "sound_share_of_those": 1.0,
+    "mutant_kill_rate": 0.0
+   },
+   "sampled": {
+    "programs": 171,
+    "own_contracts_per_program": 0.749,
+    "share_with_own_contracts": 0.708,
+    "sound_share_of_those": 1.0,
+    "mutant_kill_rate": 0.0
+   }
+  },
+  "static_rejections_first_error": {},
+  "negative_index_errors": 0
+ },
+ "base_py_test": {
+  "n_programs": 216,
+  "failing_runs": {
+   "failing_test_runs": 191,
+   "silent": 129,
+   "flagged": 62,
+   "silent_share": 0.675,
+   "detail": {
+    "silent_wrong_answer": 129,
+    "flagged:exception:NameError": 31,
+    "flagged:exception:TypeError": 20,
+    "flagged:exception:ZeroDivisionError": 8,
+    "flagged:exception:IndexError": 3
+   }
+  }
+ },
+ "base_veri_train": {
+  "n_programs": 432,
+  "failing_runs": {
+   "failing_test_runs": 221,
+   "silent": 25,
+   "flagged": 196,
+   "silent_share": 0.113,
+   "detail": {
+    "flagged:ensures_violation": 128,
+    "flagged:requires_violation": 53,
+    "silent_wrong_answer": 25,
+    "flagged:index_error": 12,
+    "flagged:timeout": 3
+   }
+  },
+  "counterfactual_without_ensures": {
+   "contract_too_strict_answer_ok": 100,
+   "would_be_silent_wrong_answer": 28
+  },
+  "genuine_bug_detection": {
+   "genuine_bug_runs": 77,
+   "flagged": 52,
+   "flagged_share": 0.675,
+   "false_alarms": 144,
+   "detail": {
+    "false_alarm_model_contract_too_strict": 144,
+    "genuine_bug_flagged:ensures_violation": 28,
+    "genuine_bug_silent": 25,
+    "genuine_bug_flagged:requires_violation": 17,
+    "genuine_bug_flagged:index_error": 4,
+    "genuine_bug_flagged:timeout": 3
+   }
+  },
+  "contract_quality": {
+   "greedy": {
+    "programs": 36,
+    "own_contracts_per_program": 0.583,
+    "share_with_own_contracts": 0.417,
+    "sound_share_of_those": 0.133,
+    "mutant_kill_rate": 0.0
+   },
+   "sampled": {
+    "programs": 125,
+    "own_contracts_per_program": 0.544,
+    "share_with_own_contracts": 0.392,
+    "sound_share_of_those": 0.306,
+    "mutant_kill_rate": 0.01
+   }
+  },
+  "static_rejections_first_error": {
+   "name_error": 23,
+   "missing_return": 4
+  },
+  "negative_index_errors": 2
+ },
+ "rl_veri_train": {
+  "n_programs": 432,
+  "failing_runs": {
+   "failing_test_runs": 117,
+   "silent": 108,
+   "flagged": 9,
+   "silent_share": 0.923,
+   "detail": {
+    "silent_wrong_answer": 108,
+    "flagged:ensures_violation": 9
+   }
+  },
+  "counterfactual_without_ensures": {
+   "would_be_silent_wrong_answer": 9
+  },
+  "genuine_bug_detection": {
+   "genuine_bug_runs": 117,
+   "flagged": 9,
+   "flagged_share": 0.077,
+   "false_alarms": 0,
+   "detail": {
+    "genuine_bug_silent": 108,
+    "genuine_bug_flagged:ensures_violation": 9
+   }
+  },
+  "contract_quality": {
+   "greedy": {
+    "programs": 48,
+    "own_contracts_per_program": 0.0,
+    "share_with_own_contracts": 0.0,
+    "sound_share_of_those": 0.0,
+    "mutant_kill_rate": 0.0
+   },
+   "sampled": {
+    "programs": 383,
+    "own_contracts_per_program": 0.0,
+    "share_with_own_contracts": 0.0,
+    "sound_share_of_those": 0.0,
+    "mutant_kill_rate": 0.0
+   }
+  },
+  "static_rejections_first_error": {},
+  "negative_index_errors": 0
+ },
+ "base_p2_veri_train": {
+  "n_programs": 432,
+  "failing_runs": {
+   "failing_test_runs": 207,
+   "silent": 32,
+   "flagged": 175,
+   "silent_share": 0.155,
+   "detail": {
+    "flagged:ensures_violation": 127,
+    "flagged:requires_violation": 48,
+    "silent_wrong_answer": 32
+   }
+  },
+  "counterfactual_without_ensures": {
+   "contract_too_strict_answer_ok": 118,
+   "would_be_silent_wrong_answer": 9
+  },
+  "genuine_bug_detection": {
+   "genuine_bug_runs": 53,
+   "flagged": 21,
+   "flagged_share": 0.396,
+   "false_alarms": 154,
+   "detail": {
+    "false_alarm_model_contract_too_strict": 154,
+    "genuine_bug_silent": 32,
+    "genuine_bug_flagged:requires_violation": 12,
+    "genuine_bug_flagged:ensures_violation": 9
+   }
+  },
+  "contract_quality": {
+   "greedy": {
+    "programs": 30,
+    "own_contracts_per_program": 0.667,
+    "share_with_own_contracts": 0.467,
+    "sound_share_of_those": 0.286,
+    "mutant_kill_rate": 0.079
+   },
+   "sampled": {
+    "programs": 79,
+    "own_contracts_per_program": 0.835,
+    "share_with_own_contracts": 0.481,
+    "sound_share_of_those": 0.237,
+    "mutant_kill_rate": 0.024
+   }
+  },
+  "static_rejections_first_error": {
+   "name_error": 22,
+   "missing_return": 3,
+   "type_error": 3
+  },
+  "negative_index_errors": 3
+ },
+ "rl2_veri_train": {
+  "n_programs": 432,
+  "failing_runs": {
+   "failing_test_runs": 54,
+   "silent": 45,
+   "flagged": 9,
+   "silent_share": 0.833,
+   "detail": {
+    "silent_wrong_answer": 45,
+    "flagged:ensures_violation": 8,
+    "flagged:index_error": 1
+   }
+  },
+  "counterfactual_without_ensures": {
+   "would_be_silent_wrong_answer": 8
+  },
+  "genuine_bug_detection": {
+   "genuine_bug_runs": 54,
+   "flagged": 9,
+   "flagged_share": 0.167,
+   "false_alarms": 0,
+   "detail": {
+    "genuine_bug_silent": 45,
+    "genuine_bug_flagged:ensures_violation": 8,
+    "genuine_bug_flagged:index_error": 1
+   }
+  },
+  "contract_quality": {
+   "greedy": {
+    "programs": 48,
+    "own_contracts_per_program": 0.688,
+    "share_with_own_contracts": 0.688,
+    "sound_share_of_those": 1.0,
+    "mutant_kill_rate": 0.0
+   },
+   "sampled": {
+    "programs": 383,
+    "own_contracts_per_program": 0.687,
+    "share_with_own_contracts": 0.687,
+    "sound_share_of_those": 1.0,
+    "mutant_kill_rate": 0.0
+   }
+  },
+  "static_rejections_first_error": {},
+  "negative_index_errors": 0
+ },
+ "base_py_train": {
+  "n_programs": 432,
+  "failing_runs": {
+   "failing_test_runs": 281,
+   "silent": 190,
+   "flagged": 91,
+   "silent_share": 0.676,
+   "detail": {
+    "silent_wrong_answer": 190,
+    "flagged:exception:NameError": 76,
+    "flagged:exception:UnboundLocalError": 9,
+    "flagged:exception:KeyError": 4,
+    "flagged:exception:IndexError": 2
+   }
+  }
+ }
+}

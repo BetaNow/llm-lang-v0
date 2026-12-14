@@ -1,0 +1,68 @@
+{
+ "greedy": {
+  "pass@1": 0.625,
+  "tasks_solved_any": 15,
+  "n_samples": 24,
+  "parse_rate": 0.9166666666666666,
+  "mean_test_frac": 0.7992424242424243,
+  "outcomes": {
+   "ok": 216,
+   "timeout": 1,
+   "ensures_violation": 13,
+   "wrong_answer": 14,
+   "zero_division": 2,
+   "index_error": 1
+  },
+  "check_rate": 0.9166666666666666,
+  "first_error_kinds": {
+   "timeout": 1,
+   "ensures_violation": 4,
+   "zero_division": 1,
+   "parse_error": 2,
+   "index_error": 1
+  },
+  "mean_reward": 0.834469696969697,
+  "contracts": {
+   "own_contracts_per_program": 0.7727272727272727,
+   "share_with_own_contracts": 0.7272727272727273,
+   "sound_share_of_those": 1.0,
+   "mutant_kill_rate": 0.0
+  }
+ },
+ "sampled": {
+  "pass@1": 0.6354166666666666,
+  "tasks_solved_any": 17,
+  "n_samples": 192,
+  "parse_rate": 0.890625,
+  "mean_test_frac": 0.796875,
+  "outcomes": {
+   "ok": 1723,
+   "timeout": 6,
+   "zero_division": 13,
+   "ensures_violation": 78,
+   "wrong_answer": 93,
+   "index_error": 8
+  },
+  "check_rate": 0.890625,
+  "first_error_kinds": {
+   "timeout": 6,
+   "zero_division": 7,
+   "ensures_violation": 20,
+   "parse_error": 21,
+   "index_error": 8
+  },
+  "mean_reward": 0.8250000000000001,
+  "contracts": {
+   "own_contracts_per_program": 0.7485380116959064,
+   "share_with_own_contracts": 0.7076023391812866,
+   "sound_share_of_those": 1.0,
+   "mutant_kill_rate": 0.0
+  }
+ },
+ "n_tasks": 24,
+ "lang": "veri",
+ "split": "test",
+ "tag": "rl2",
+ "adapter": "runs/grpo_v2/final",
+ "seconds": 30.1
+}

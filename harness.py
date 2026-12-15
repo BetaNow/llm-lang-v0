@@ -164,8 +164,11 @@ def same_value(a, b) -> bool:
     return a == b
 
 
-def grade_veri(text: str, task) -> dict:
-    """Return {parse, check, n_pass, n_tests, frac, passed, errors, outcomes, reward}."""
+def grade_veri(text: str, task, own_contracts: bool = True) -> dict:
+    """Return {parse, check, n_pass, n_tests, frac, passed, errors, outcomes, reward}.
+
+    own_contracts=False: the model's own clauses must still parse and type-check, but the tests run with the
+    specification's contracts only (reward v4 grades the code and the contracts separately)."""
     n = len(task["tests"])
     res = {"parse": False, "check": False, "n_pass": 0, "n_tests": n, "frac": 0.0, "passed": False,
            "errors": [], "outcomes": [], "reward": 0.0}
@@ -200,6 +203,8 @@ def grade_veri(text: str, task) -> dict:
         res["errors"] = [e.to_dict() for e in errs]
         return res
     res["check"] = True
+    if not own_contracts:
+        f.contracts = list(spec.contracts)
     for t in task["tests"]:
         try:
             out = veri.call(prog, task["name"], veri.copyv(t["args"]), fuel=100_000)

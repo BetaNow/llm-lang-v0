@@ -71,11 +71,16 @@ def main():
     ap.add_argument("--vram_fraction", type=float, default=0.75,
                     help="hard cap on PyTorch GPU memory (fraction of the card)")
     ap.add_argument("--out", default="runs/grpo")
-    ap.add_argument("--reward", choices=["v1", "v2", "v3"], default="v1",
+    ap.add_argument("--reward", choices=["v1", "v2", "v3", "v4"], default="v1",
                     help="v1: 0.1 parse + 0.2 check + 0.7 tests. "
                          "v2: 0.1 parse + 0.1 check + 0.6 tests + 0.2 contract quality (mutation testing). "
                          "v3: same weights, contract quality = share of silent wrong outputs rejected by own "
-                         "result clauses (harness.grade_contracts score_v3)")
+                         "result clauses (harness.grade_contracts score_v3). "
+                         "v4: same weights as v3, but no double penalty: tests run with the specification's "
+                         "contracts only, and an unsound own contract costs the contract weight once (-0.2)")
+    ap.add_argument("--beta", type=float, default=0.0,
+                    help="KL coefficient. With --init_adapter, TRL copies the starting adapter as a frozen 'ref' "
+                         "adapter, so the KL term pulls toward the warm-up model, not the base model")
     ap.add_argument("--init_adapter", default=None,
                     help="start from an existing LoRA adapter (e.g. runs/grpo/final) instead of a fresh one")
     ap.add_argument("--ask_contracts", nargs="?", const="v2", default=None, choices=["v2", "v3"],
@@ -93,12 +98,23 @@ def main():
     rows = [{"prompt": harness.prompt_veri(t, args.ask_contracts), "task_name": t["name"]} for t in tasks]
     W = {"v1": dict(parse=0.1, check=0.2, tests=0.7, contracts=0.0),
          "v2": dict(parse=0.1, check=0.1, tests=0.6, contracts=0.2),
-         "v3": dict(parse=0.1, check=0.1, tests=0.6, contracts=0.2)}[args.reward]
-    SCORE = "score_v3" if args.reward == "v3" else "score"
+         "v3": dict(parse=0.1, check=0.1, tests=0.6, contracts=0.2),
+         "v4": dict(parse=0.1, check=0.1, tests=0.6, contracts=0.2)}[args.reward]
+    SCORE = "score_v3" if args.reward in ("v3", "v4") else "score"
+    V4 = args.reward == "v4"
     random.Random(0).shuffle(rows)
     ds = Dataset.from_list(rows)
 
     cache: dict = {}
+
+    def contract_term(g):
+        """Contract score in [0, 1] (v2/v3), or in [-1, 1] for v4 (-1 when the own clauses are unsound)."""
+        c = g.get("contracts")
+        if not c or not g["check"]:
+            return 0.0
+        if V4 and c["n_own"] and c["sound"] is False:
+            return -1.0
+        return c[SCORE]
     reward_log = open(os.path.join(args.out, "rewards.jsonl"), "a")
 
     def graded(completions, task_name):
@@ -107,8 +123,9 @@ def main():
             text = c[0]["content"] if isinstance(c, list) else c
             key = (name, text)
             if key not in cache:
-                g = harness.grade_veri(text, by_name[name])
+                g = harness.grade_veri(text, by_name[name], own_contracts=not V4)
                 g["contracts"] = harness.grade_contracts(text, by_name[name]) if W["contracts"] else None
+                g["cterm"] = contract_term(g)
                 cache[key] = g
             out.append(cache[key])
         return out
@@ -131,8 +148,8 @@ def main():
         if trainer_state is not None:
             reward_log.write(json.dumps({"step": trainer_state.global_step,
                                          "rewards": [round(W["parse"] * g["parse"] + W["check"] * g["check"] + W["tests"] * g["frac"]
-                                                           + (W["contracts"] * g["contracts"][SCORE] * g["check"] if W["contracts"] else 0), 3) for g in gs],
-                                         "contract_scores": [g["contracts"][SCORE] if g["contracts"] else None for g in gs],
+                                                           + W["contracts"] * g["cterm"], 3) for g in gs],
+                                         "contract_scores": [g["cterm"] if g["contracts"] else None for g in gs],
                                          "parse": [g["parse"] for g in gs], "check": [g["check"] for g in gs],
                                          "passed": [g["passed"] for g in gs], "tasks": list(task_name)}) + "\n")
             reward_log.flush()
@@ -149,7 +166,7 @@ def main():
 
     def r_contracts(prompts, completions, task_name, **kw):
         # only programs that pass the static checker can earn it
-        return [W["contracts"] * g["contracts"][SCORE] * g["check"] for g in graded(completions, task_name)]
+        return [W["contracts"] * g["cterm"] for g in graded(completions, task_name)]
 
     total = args.num_generations * args.prompts_per_step
     accum = total // args.micro_batch
@@ -164,7 +181,7 @@ def main():
         num_generations=args.num_generations,
         max_completion_length=args.max_completion_length,
         temperature=0.9,
-        beta=0.0,
+        beta=args.beta,
         bf16=True,
         gradient_checkpointing=True,
         logging_steps=1,

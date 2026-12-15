@@ -6,6 +6,9 @@ training tasks is never seen here, so GRPO still has tasks where it must find co
 Test tasks are not used.
 
 python sft_warmup.py --out runs/sft_warmup   (a few minutes on the RTX 5080)
+
+Run 4: --data data/warmup_v1.json uses instead the model-generated, machine-filtered contracts of
+gen_warmup.py, on every training task where a good one was found (no hand-written data).
 """
 from __future__ import annotations
 
@@ -41,14 +44,21 @@ def main():
     ap.add_argument("--out", default="runs/sft_warmup")
     ap.add_argument("--epochs", type=float, default=2)
     ap.add_argument("--lr", type=float, default=5e-5)
+    ap.add_argument("--data", default=None, help="warm-up set from gen_warmup.py (default: hand-written, run 3)")
     args = ap.parse_args()
     torch.cuda.set_per_process_memory_fraction(0.75)  # same guard rail as the GRPO runs
 
     train = harness.load_tasks()["train"]
-    tasks = sft_tasks(train)
-    rows = [{"prompt": harness.prompt_veri(t, "v3"),
-             "completion": [{"role": "assistant",
-                             "content": "```veri\n" + sft_contracts.with_contracts(t) + "\n```"}]} for t in tasks]
+    if args.data:
+        by = {t["name"]: t for t in train}
+        gen = json.load(open(args.data))["rows"]
+        tasks = [by[r["task"]] for r in gen]
+        targets = [r["completion"] for r in gen]
+    else:
+        tasks = sft_tasks(train)
+        targets = ["```veri\n" + sft_contracts.with_contracts(t) + "\n```" for t in tasks]
+    rows = [{"prompt": harness.prompt_veri(t, "v3"), "completion": [{"role": "assistant", "content": c}]}
+            for t, c in zip(tasks, targets)]
     os.makedirs(args.out, exist_ok=True)
     with open(os.path.join(args.out, "sft_tasks.json"), "w") as fh:
         json.dump([t["name"] for t in tasks], fh)

@@ -2,3 +2,6 @@
 __pycache__/
 runs/
 .pytest_cache/
+
+# runtime leftovers
+*.pid

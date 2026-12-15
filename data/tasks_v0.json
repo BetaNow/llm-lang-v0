@@ -1,0 +1,9155 @@
+{
+ "train": [
+  {
+   "name": "max3",
+   "cat": "arith",
+   "desc": "Return the largest of the three integers a, b, c.",
+   "header": "def max3(a: int, b: int, c: int) -> int:\n    ensures result >= a and result >= b and result >= c\n    ensures result == a or result == b or result == c",
+   "py_signature": "def max3(a: int, b: int, c: int) -> int:",
+   "contracts": [
+    "ensures result >= a and result >= b and result >= c",
+    "ensures result == a or result == b or result == c"
+   ],
+   "ref_py": "def max3(a: int, b: int, c: int) -> int:\n    return max(a, b, c)",
+   "ref_veri": "def max3(a: int, b: int, c: int) -> int:\n    ensures result >= a and result >= b and result >= c\n    ensures result == a or result == b or result == c\n    let m: int = a\n    if b > m:\n        m = b\n    if c > m:\n        m = c\n    return m",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      1,
+      5,
+      3
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      -1,
+      -5,
+      -3
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      7,
+      7,
+      2
+     ],
+     "expected": 7
+    },
+    {
+     "args": [
+      -14,
+      19,
+      -4
+     ],
+     "expected": 19
+    },
+    {
+     "args": [
+      14,
+      18,
+      -11
+     ],
+     "expected": 18
+    },
+    {
+     "args": [
+      -1,
+      -14,
+      -16
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      1,
+      10,
+      15
+     ],
+     "expected": 15
+    },
+    {
+     "args": [
+      -14,
+      2,
+      7
+     ],
+     "expected": 7
+    },
+    {
+     "args": [
+      0,
+      19,
+      20
+     ],
+     "expected": 20
+    },
+    {
+     "args": [
+      -7,
+      15,
+      10
+     ],
+     "expected": 15
+    },
+    {
+     "args": [
+      8,
+      13,
+      -4
+     ],
+     "expected": 13
+    }
+   ]
+  },
+  {
+   "name": "sign",
+   "cat": "arith",
+   "desc": "Return -1 if x is negative, 0 if x is zero, 1 if x is positive.",
+   "header": "def sign(x: int) -> int:\n    ensures result in [-1, 0, 1]",
+   "py_signature": "def sign(x: int) -> int:",
+   "contracts": [
+    "ensures result in [-1, 0, 1]"
+   ],
+   "ref_py": "def sign(x: int) -> int:\n    return (x > 0) - (x < 0)",
+   "ref_veri": "def sign(x: int) -> int:\n    ensures result in [-1, 0, 1]\n    if x > 0:\n        return 1\n    if x < 0:\n        return -1\n    return 0",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      -5
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      0
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      3
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      10
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      16
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      -10
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      -7
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      -17
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      1
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      13
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      -4
+     ],
+     "expected": -1
+    }
+   ]
+  },
+  {
+   "name": "power",
+   "cat": "arith",
+   "desc": "Return base raised to the power exp.",
+   "header": "def power(base: int, exp: int) -> int:\n    requires 0 <= exp <= 10",
+   "py_signature": "def power(base: int, exp: int) -> int:",
+   "contracts": [
+    "requires 0 <= exp <= 10"
+   ],
+   "ref_py": "def power(base: int, exp: int) -> int:\n    return base ** exp",
+   "ref_veri": "def power(base: int, exp: int) -> int:\n    requires 0 <= exp <= 10\n    let r: int = 1\n    for i in range(exp):\n        r = r * base\n    return r",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      2,
+      10
+     ],
+     "expected": 1024
+    },
+    {
+     "args": [
+      -3,
+      3
+     ],
+     "expected": -27
+    },
+    {
+     "args": [
+      5,
+      0
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      2,
+      1
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      1,
+      9
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      -6,
+      7
+     ],
+     "expected": -279936
+    },
+    {
+     "args": [
+      9,
+      10
+     ],
+     "expected": 3486784401
+    },
+    {
+     "args": [
+      1,
+      3
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      -2,
+      0
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      -1,
+      1
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      -2,
+      5
+     ],
+     "expected": -32
+    }
+   ]
+  },
+  {
+   "name": "reverse_number",
+   "cat": "arith",
+   "desc": "Return the number obtained by reversing the decimal digits of n (e.g. 1230 -> 321).",
+   "header": "def reverse_number(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0",
+   "py_signature": "def reverse_number(n: int) -> int:",
+   "contracts": [
+    "requires n >= 0",
+    "ensures result >= 0"
+   ],
+   "ref_py": "def reverse_number(n: int) -> int:\n    return int(str(n)[::-1])",
+   "ref_veri": "def reverse_number(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0\n    let r: int = 0\n    while n > 0:\n        r = r * 10 + n % 10\n        n = n // 10\n    return r",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      123
+     ],
+     "expected": 321
+    },
+    {
+     "args": [
+      1200
+     ],
+     "expected": 21
+    },
+    {
+     "args": [
+      0
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      15688
+     ],
+     "expected": 88651
+    },
+    {
+     "args": [
+      51276
+     ],
+     "expected": 67215
+    },
+    {
+     "args": [
+      11997
+     ],
+     "expected": 79911
+    },
+    {
+     "args": [
+      48514
+     ],
+     "expected": 41584
+    },
+    {
+     "args": [
+      15210
+     ],
+     "expected": 1251
+    },
+    {
+     "args": [
+      4769
+     ],
+     "expected": 9674
+    },
+    {
+     "args": [
+      79364
+     ],
+     "expected": 46397
+    },
+    {
+     "args": [
+      2835
+     ],
+     "expected": 5382
+    }
+   ]
+  },
+  {
+   "name": "int_sqrt",
+   "cat": "arith",
+   "desc": "Return the integer square root of n: the largest r such that r * r <= n.",
+   "header": "def int_sqrt(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0 and result * result <= n and (result + 1) * (result + 1) > n",
+   "py_signature": "def int_sqrt(n: int) -> int:",
+   "contracts": [
+    "requires n >= 0",
+    "ensures result >= 0 and result * result <= n and (result + 1) * (result + 1) > n"
+   ],
+   "ref_py": "def int_sqrt(n: int) -> int:\n    r = 0\n    while (r + 1) * (r + 1) <= n:\n        r += 1\n    return r",
+   "ref_veri": "def int_sqrt(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0 and result * result <= n and (result + 1) * (result + 1) > n\n    let r: int = 0\n    while (r + 1) * (r + 1) <= n:\n        r = r + 1\n    return r",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      0
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      15
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      16
+     ],
+     "expected": 4
+    },
+    {
+     "args": [
+      99
+     ],
+     "expected": 9
+    },
+    {
+     "args": [
+      1270
+     ],
+     "expected": 35
+    },
+    {
+     "args": [
+      207
+     ],
+     "expected": 14
+    },
+    {
+     "args": [
+      1711
+     ],
+     "expected": 41
+    },
+    {
+     "args": [
+      532
+     ],
+     "expected": 23
+    },
+    {
+     "args": [
+      143
+     ],
+     "expected": 11
+    },
+    {
+     "args": [
+      452
+     ],
+     "expected": 21
+    },
+    {
+     "args": [
+      147
+     ],
+     "expected": 12
+    },
+    {
+     "args": [
+      1324
+     ],
+     "expected": 36
+    }
+   ]
+  },
+  {
+   "name": "lcm",
+   "cat": "arith",
+   "desc": "Return the least common multiple of a and b.",
+   "header": "def lcm(a: int, b: int) -> int:\n    requires a > 0 and b > 0\n    ensures result > 0 and result % a == 0 and result % b == 0",
+   "py_signature": "def lcm(a: int, b: int) -> int:",
+   "contracts": [
+    "requires a > 0 and b > 0",
+    "ensures result > 0 and result % a == 0 and result % b == 0"
+   ],
+   "ref_py": "def lcm(a: int, b: int) -> int:\n    x, y = a, b\n    while y:\n        x, y = y, x % y\n    return a * b // x",
+   "ref_veri": "def lcm(a: int, b: int) -> int:\n    requires a > 0 and b > 0\n    ensures result > 0 and result % a == 0 and result % b == 0\n    let m: int = a\n    while m % b != 0:\n        m = m + a\n    return m",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      4,
+      6
+     ],
+     "expected": 12
+    },
+    {
+     "args": [
+      3,
+      5
+     ],
+     "expected": 15
+    },
+    {
+     "args": [
+      7,
+      7
+     ],
+     "expected": 7
+    },
+    {
+     "args": [
+      10,
+      12
+     ],
+     "expected": 60
+    },
+    {
+     "args": [
+      14,
+      6
+     ],
+     "expected": 42
+    },
+    {
+     "args": [
+      2,
+      17
+     ],
+     "expected": 34
+    },
+    {
+     "args": [
+      15,
+      2
+     ],
+     "expected": 30
+    },
+    {
+     "args": [
+      20,
+      4
+     ],
+     "expected": 20
+    },
+    {
+     "args": [
+      23,
+      13
+     ],
+     "expected": 299
+    },
+    {
+     "args": [
+      7,
+      9
+     ],
+     "expected": 63
+    },
+    {
+     "args": [
+      12,
+      29
+     ],
+     "expected": 348
+    }
+   ]
+  },
+  {
+   "name": "collatz_steps",
+   "cat": "arith",
+   "desc": "Return how many steps of the Collatz process (n -> n/2 if n is even, else 3n+1) are needed to reach 1.",
+   "header": "def collatz_steps(n: int) -> int:\n    requires 1 <= n <= 1000\n    ensures result >= 0",
+   "py_signature": "def collatz_steps(n: int) -> int:",
+   "contracts": [
+    "requires 1 <= n <= 1000",
+    "ensures result >= 0"
+   ],
+   "ref_py": "def collatz_steps(n: int) -> int:\n    steps = 0\n    while n != 1:\n        n = n // 2 if n % 2 == 0 else 3 * n + 1\n        steps += 1\n    return steps",
+   "ref_veri": "def collatz_steps(n: int) -> int:\n    requires 1 <= n <= 1000\n    ensures result >= 0\n    let steps: int = 0\n    while n != 1:\n        if n % 2 == 0:\n            n = n // 2\n        else:\n            n = 3 * n + 1\n        steps = steps + 1\n    return steps",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      1
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      6
+     ],
+     "expected": 8
+    },
+    {
+     "args": [
+      27
+     ],
+     "expected": 111
+    },
+    {
+     "args": [
+      745
+     ],
+     "expected": 90
+    },
+    {
+     "args": [
+      820
+     ],
+     "expected": 28
+    },
+    {
+     "args": [
+      63
+     ],
+     "expected": 107
+    },
+    {
+     "args": [
+      960
+     ],
+     "expected": 23
+    },
+    {
+     "args": [
+      696
+     ],
+     "expected": 33
+    },
+    {
+     "args": [
+      24
+     ],
+     "expected": 10
+    },
+    {
+     "args": [
+      558
+     ],
+     "expected": 43
+    },
+    {
+     "args": [
+      436
+     ],
+     "expected": 115
+    }
+   ]
+  },
+  {
+   "name": "digit_sum",
+   "cat": "arith",
+   "desc": "Return the sum of the decimal digits of n.",
+   "header": "def digit_sum(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0",
+   "py_signature": "def digit_sum(n: int) -> int:",
+   "contracts": [
+    "requires n >= 0",
+    "ensures result >= 0"
+   ],
+   "ref_py": "def digit_sum(n: int) -> int:\n    return sum(int(d) for d in str(n))",
+   "ref_veri": "def digit_sum(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0\n    let s: int = 0\n    while n > 0:\n        s = s + n % 10\n        n = n // 10\n    return s",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      0
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      1234
+     ],
+     "expected": 10
+    },
+    {
+     "args": [
+      909
+     ],
+     "expected": 18
+    },
+    {
+     "args": [
+      22345
+     ],
+     "expected": 16
+    },
+    {
+     "args": [
+      43586
+     ],
+     "expected": 26
+    },
+    {
+     "args": [
+      55853
+     ],
+     "expected": 26
+    },
+    {
+     "args": [
+      8151
+     ],
+     "expected": 15
+    },
+    {
+     "args": [
+      13186
+     ],
+     "expected": 19
+    },
+    {
+     "args": [
+      19183
+     ],
+     "expected": 22
+    },
+    {
+     "args": [
+      91445
+     ],
+     "expected": 23
+    },
+    {
+     "args": [
+      28675
+     ],
+     "expected": 28
+    }
+   ]
+  },
+  {
+   "name": "factorial",
+   "cat": "arith",
+   "desc": "Return n! (the factorial of n, with 0! = 1).",
+   "header": "def factorial(n: int) -> int:\n    requires 0 <= n <= 12\n    ensures result >= 1",
+   "py_signature": "def factorial(n: int) -> int:",
+   "contracts": [
+    "requires 0 <= n <= 12",
+    "ensures result >= 1"
+   ],
+   "ref_py": "def factorial(n: int) -> int:\n    r = 1\n    for i in range(2, n + 1):\n        r *= i\n    return r",
+   "ref_veri": "def factorial(n: int) -> int:\n    requires 0 <= n <= 12\n    ensures result >= 1\n    let r: int = 1\n    for i in range(2, n + 1):\n        r = r * i\n    return r",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      0
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      5
+     ],
+     "expected": 120
+    },
+    {
+     "args": [
+      10
+     ],
+     "expected": 3628800
+    },
+    {
+     "args": [
+      2
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      9
+     ],
+     "expected": 362880
+    },
+    {
+     "args": [
+      4
+     ],
+     "expected": 24
+    },
+    {
+     "args": [
+      7
+     ],
+     "expected": 5040
+    },
+    {
+     "args": [
+      1
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      12
+     ],
+     "expected": 479001600
+    },
+    {
+     "args": [
+      11
+     ],
+     "expected": 39916800
+    },
+    {
+     "args": [
+      8
+     ],
+     "expected": 40320
+    }
+   ]
+  },
+  {
+   "name": "count_digits",
+   "cat": "arith",
+   "desc": "Return the number of decimal digits of n (0 has one digit).",
+   "header": "def count_digits(n: int) -> int:\n    requires n >= 0\n    ensures result >= 1",
+   "py_signature": "def count_digits(n: int) -> int:",
+   "contracts": [
+    "requires n >= 0",
+    "ensures result >= 1"
+   ],
+   "ref_py": "def count_digits(n: int) -> int:\n    return len(str(n))",
+   "ref_veri": "def count_digits(n: int) -> int:\n    requires n >= 0\n    ensures result >= 1\n    let c: int = 1\n    while n >= 10:\n        n = n // 10\n        c = c + 1\n    return c",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      0
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      9
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      12345
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      47431
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      856812
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      601742
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      665013
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      954220
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      982012
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      560147
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      631421
+     ],
+     "expected": 6
+    }
+   ]
+  },
+  {
+   "name": "clamp",
+   "cat": "arith",
+   "desc": "Clamp x into the interval [lo, hi]: return lo if x < lo, hi if x > hi, otherwise x.",
+   "header": "def clamp(x: int, lo: int, hi: int) -> int:\n    requires lo <= hi\n    ensures lo <= result <= hi",
+   "py_signature": "def clamp(x: int, lo: int, hi: int) -> int:",
+   "contracts": [
+    "requires lo <= hi",
+    "ensures lo <= result <= hi"
+   ],
+   "ref_py": "def clamp(x: int, lo: int, hi: int) -> int:\n    return max(lo, min(x, hi))",
+   "ref_veri": "def clamp(x: int, lo: int, hi: int) -> int:\n    requires lo <= hi\n    ensures lo <= result <= hi\n    if x < lo:\n        return lo\n    if x > hi:\n        return hi\n    return x",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      5,
+      0,
+      10
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      -3,
+      0,
+      10
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      12,
+      0,
+      10
+     ],
+     "expected": 10
+    },
+    {
+     "args": [
+      -15,
+      5,
+      20
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      1,
+      -5,
+      0
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      -16,
+      -8,
+      16
+     ],
+     "expected": -8
+    },
+    {
+     "args": [
+      -15,
+      0,
+      12
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      11,
+      -14,
+      -1
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      15,
+      1,
+      14
+     ],
+     "expected": 14
+    },
+    {
+     "args": [
+      17,
+      -2,
+      8
+     ],
+     "expected": 8
+    },
+    {
+     "args": [
+      -2,
+      -9,
+      -8
+     ],
+     "expected": -8
+    }
+   ]
+  },
+  {
+   "name": "binary_ones",
+   "cat": "arith",
+   "desc": "Return the number of 1 bits in the binary representation of n.",
+   "header": "def binary_ones(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0",
+   "py_signature": "def binary_ones(n: int) -> int:",
+   "contracts": [
+    "requires n >= 0",
+    "ensures result >= 0"
+   ],
+   "ref_py": "def binary_ones(n: int) -> int:\n    return bin(n).count(\"1\")",
+   "ref_veri": "def binary_ones(n: int) -> int:\n    requires n >= 0\n    ensures result >= 0\n    let c: int = 0\n    while n > 0:\n        c = c + n % 2\n        n = n // 2\n    return c",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      0
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      7
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      8
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      255
+     ],
+     "expected": 8
+    },
+    {
+     "args": [
+      101
+     ],
+     "expected": 4
+    },
+    {
+     "args": [
+      3751
+     ],
+     "expected": 8
+    },
+    {
+     "args": [
+      647
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      2751
+     ],
+     "expected": 9
+    },
+    {
+     "args": [
+      374
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      4459
+     ],
+     "expected": 7
+    },
+    {
+     "args": [
+      2300
+     ],
+     "expected": 7
+    },
+    {
+     "args": [
+      1104
+     ],
+     "expected": 3
+    }
+   ]
+  },
+  {
+   "name": "fib",
+   "cat": "arith",
+   "desc": "Return the n-th Fibonacci number, with fib(0) = 0 and fib(1) = 1.",
+   "header": "def fib(n: int) -> int:\n    requires 0 <= n <= 30\n    ensures result >= 0",
+   "py_signature": "def fib(n: int) -> int:",
+   "contracts": [
+    "requires 0 <= n <= 30",
+    "ensures result >= 0"
+   ],
+   "ref_py": "def fib(n: int) -> int:\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a",
+   "ref_veri": "def fib(n: int) -> int:\n    requires 0 <= n <= 30\n    ensures result >= 0\n    let a: int = 0\n    let b: int = 1\n    for i in range(n):\n        let t: int = a + b\n        a = b\n        b = t\n    return a",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      0
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      1
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      10
+     ],
+     "expected": 55
+    },
+    {
+     "args": [
+      21
+     ],
+     "expected": 10946
+    },
+    {
+     "args": [
+      12
+     ],
+     "expected": 144
+    },
+    {
+     "args": [
+      26
+     ],
+     "expected": 121393
+    },
+    {
+     "args": [
+      22
+     ],
+     "expected": 17711
+    },
+    {
+     "args": [
+      16
+     ],
+     "expected": 987
+    },
+    {
+     "args": [
+      8
+     ],
+     "expected": 21
+    },
+    {
+     "args": [
+      25
+     ],
+     "expected": 75025
+    },
+    {
+     "args": [
+      7
+     ],
+     "expected": 13
+    }
+   ]
+  },
+  {
+   "name": "grade",
+   "cat": "cond",
+   "desc": "Convert a score from 0 to 100 into a grade: 4 if score >= 90, 3 if >= 80, 2 if >= 70, 1 if >= 60, else 0.",
+   "header": "def grade(score: int) -> int:\n    requires 0 <= score <= 100\n    ensures 0 <= result <= 4",
+   "py_signature": "def grade(score: int) -> int:",
+   "contracts": [
+    "requires 0 <= score <= 100",
+    "ensures 0 <= result <= 4"
+   ],
+   "ref_py": "def grade(score: int) -> int:\n    for g, t in ((4, 90), (3, 80), (2, 70), (1, 60)):\n        if score >= t:\n            return g\n    return 0",
+   "ref_veri": "def grade(score: int) -> int:\n    requires 0 <= score <= 100\n    ensures 0 <= result <= 4\n    if score >= 90:\n        return 4\n    if score >= 80:\n        return 3\n    if score >= 70:\n        return 2\n    if score >= 60:\n        return 1\n    return 0",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      95
+     ],
+     "expected": 4
+    },
+    {
+     "args": [
+      80
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      61
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      12
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      35
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      57
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      14
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      32
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      17
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      83
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      66
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      82
+     ],
+     "expected": 3
+    }
+   ]
+  },
+  {
+   "name": "days_in_month",
+   "cat": "cond",
+   "desc": "Return the number of days in month m (1 = January ... 12 = December); leap tells whether the year is a leap year.",
+   "header": "def days_in_month(m: int, leap: bool) -> int:\n    requires 1 <= m <= 12\n    ensures 28 <= result <= 31",
+   "py_signature": "def days_in_month(m: int, leap: bool) -> int:",
+   "contracts": [
+    "requires 1 <= m <= 12",
+    "ensures 28 <= result <= 31"
+   ],
+   "ref_py": "def days_in_month(m: int, leap: bool) -> int:\n    if m == 2:\n        return 29 if leap else 28\n    if m in (4, 6, 9, 11):\n        return 30\n    return 31",
+   "ref_veri": "def days_in_month(m: int, leap: bool) -> int:\n    requires 1 <= m <= 12\n    ensures 28 <= result <= 31\n    if m == 2:\n        if leap:\n            return 29\n        return 28\n    if m in [4, 6, 9, 11]:\n        return 30\n    return 31",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      2,
+      true
+     ],
+     "expected": 29
+    },
+    {
+     "args": [
+      2,
+      false
+     ],
+     "expected": 28
+    },
+    {
+     "args": [
+      4,
+      false
+     ],
+     "expected": 30
+    },
+    {
+     "args": [
+      12,
+      true
+     ],
+     "expected": 31
+    },
+    {
+     "args": [
+      6,
+      true
+     ],
+     "expected": 30
+    },
+    {
+     "args": [
+      7,
+      false
+     ],
+     "expected": 31
+    },
+    {
+     "args": [
+      11,
+      false
+     ],
+     "expected": 30
+    },
+    {
+     "args": [
+      7,
+      true
+     ],
+     "expected": 31
+    },
+    {
+     "args": [
+      12,
+      false
+     ],
+     "expected": 31
+    },
+    {
+     "args": [
+      3,
+      true
+     ],
+     "expected": 31
+    },
+    {
+     "args": [
+      5,
+      false
+     ],
+     "expected": 31
+    },
+    {
+     "args": [
+      8,
+      false
+     ],
+     "expected": 31
+    }
+   ]
+  },
+  {
+   "name": "is_leap",
+   "cat": "cond",
+   "desc": "Return True if year is a leap year in the Gregorian calendar.",
+   "header": "def is_leap(year: int) -> bool:\n    requires year > 0",
+   "py_signature": "def is_leap(year: int) -> bool:",
+   "contracts": [
+    "requires year > 0"
+   ],
+   "ref_py": "def is_leap(year: int) -> bool:\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)",
+   "ref_veri": "def is_leap(year: int) -> bool:\n    requires year > 0\n    if year % 400 == 0:\n        return True\n    if year % 100 == 0:\n        return False\n    return year % 4 == 0",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      2000
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      1900
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      2024
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      2023
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      1472
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      2418
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      2596
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      2544
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      543
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      2932
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      1271
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      1590
+     ],
+     "expected": false
+    }
+   ]
+  },
+  {
+   "name": "same_sign",
+   "cat": "cond",
+   "desc": "Return True if a and b are both strictly positive or both strictly negative.",
+   "header": "def same_sign(a: int, b: int) -> bool:",
+   "py_signature": "def same_sign(a: int, b: int) -> bool:",
+   "contracts": [],
+   "ref_py": "def same_sign(a: int, b: int) -> bool:\n    return (a > 0 and b > 0) or (a < 0 and b < 0)",
+   "ref_veri": "def same_sign(a: int, b: int) -> bool:\n    return (a > 0 and b > 0) or (a < 0 and b < 0)",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      3,
+      4
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      -1,
+      -9
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      0,
+      5
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      -2,
+      2
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      -11,
+      17
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      -2,
+      3
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      5,
+      15
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      -12,
+      -2
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      -13,
+      10
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      -5,
+      -17
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      13,
+      -16
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      -1,
+      5
+     ],
+     "expected": false
+    }
+   ]
+  },
+  {
+   "name": "median3",
+   "cat": "cond",
+   "desc": "Return the median (middle value) of the three integers a, b, c.",
+   "header": "def median3(a: int, b: int, c: int) -> int:\n    ensures result == a or result == b or result == c",
+   "py_signature": "def median3(a: int, b: int, c: int) -> int:",
+   "contracts": [
+    "ensures result == a or result == b or result == c"
+   ],
+   "ref_py": "def median3(a: int, b: int, c: int) -> int:\n    return sorted([a, b, c])[1]",
+   "ref_veri": "def median3(a: int, b: int, c: int) -> int:\n    ensures result == a or result == b or result == c\n    if (a <= b and b <= c) or (c <= b and b <= a):\n        return b\n    if (b <= a and a <= c) or (c <= a and a <= b):\n        return a\n    return c",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      1,
+      2,
+      3
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      3,
+      1,
+      2
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      5,
+      5,
+      1
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      11,
+      15,
+      18
+     ],
+     "expected": 15
+    },
+    {
+     "args": [
+      -20,
+      -18,
+      11
+     ],
+     "expected": -18
+    },
+    {
+     "args": [
+      0,
+      -1,
+      9
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      -17,
+      6,
+      -8
+     ],
+     "expected": -8
+    },
+    {
+     "args": [
+      15,
+      20,
+      -15
+     ],
+     "expected": 15
+    },
+    {
+     "args": [
+      -12,
+      -20,
+      5
+     ],
+     "expected": -12
+    },
+    {
+     "args": [
+      6,
+      0,
+      -20
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      -7,
+      -20,
+      -20
+     ],
+     "expected": -20
+    }
+   ]
+  },
+  {
+   "name": "quadrant",
+   "cat": "cond",
+   "desc": "Return the quadrant (1, 2, 3 or 4) of the point (x, y): 1 for x>0,y>0; 2 for x<0,y>0; 3 for x<0,y<0; 4 for x>0,y<0.",
+   "header": "def quadrant(x: int, y: int) -> int:\n    requires x != 0 and y != 0\n    ensures 1 <= result <= 4",
+   "py_signature": "def quadrant(x: int, y: int) -> int:",
+   "contracts": [
+    "requires x != 0 and y != 0",
+    "ensures 1 <= result <= 4"
+   ],
+   "ref_py": "def quadrant(x: int, y: int) -> int:\n    if x > 0:\n        return 1 if y > 0 else 4\n    return 2 if y > 0 else 3",
+   "ref_veri": "def quadrant(x: int, y: int) -> int:\n    requires x != 0 and y != 0\n    ensures 1 <= result <= 4\n    if x > 0 and y > 0:\n        return 1\n    if x < 0 and y > 0:\n        return 2\n    if x < 0 and y < 0:\n        return 3\n    return 4",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      1,
+      1
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      -2,
+      3
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      -1,
+      -1
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      4,
+      -4
+     ],
+     "expected": 4
+    },
+    {
+     "args": [
+      13,
+      19
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      -14,
+      -8
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      -13,
+      18
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      -8,
+      -1
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      -3,
+      -9
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      -14,
+      10
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      5,
+      20
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      -15,
+      -19
+     ],
+     "expected": 3
+    }
+   ]
+  },
+  {
+   "name": "tax",
+   "cat": "cond",
+   "desc": "Compute an income tax: 0% on the first 10000, 20% on the part between 10000 and 40000, 40% on the part above 40000. Round down (integer division).",
+   "header": "def tax(income: int) -> int:\n    requires income >= 0\n    ensures 0 <= result <= income",
+   "py_signature": "def tax(income: int) -> int:",
+   "contracts": [
+    "requires income >= 0",
+    "ensures 0 <= result <= income"
+   ],
+   "ref_py": "def tax(income: int) -> int:\n    t = 0\n    if income > 40000:\n        t += (income - 40000) * 40\n        income = 40000\n    if income > 10000:\n        t += (income - 10000) * 20\n    return t // 100",
+   "ref_veri": "def tax(income: int) -> int:\n    requires income >= 0\n    ensures 0 <= result <= income\n    let t: int = 0\n    let rest: int = income\n    if rest > 40000:\n        t = t + (rest - 40000) * 40\n        rest = 40000\n    if rest > 10000:\n        t = t + (rest - 10000) * 20\n    return t // 100",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      5000
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      20000
+     ],
+     "expected": 2000
+    },
+    {
+     "args": [
+      50000
+     ],
+     "expected": 10000
+    },
+    {
+     "args": [
+      94175
+     ],
+     "expected": 27670
+    },
+    {
+     "args": [
+      12282
+     ],
+     "expected": 456
+    },
+    {
+     "args": [
+      44335
+     ],
+     "expected": 7734
+    },
+    {
+     "args": [
+      81335
+     ],
+     "expected": 22534
+    },
+    {
+     "args": [
+      4674
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      5400
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      35339
+     ],
+     "expected": 5067
+    },
+    {
+     "args": [
+      21477
+     ],
+     "expected": 2295
+    }
+   ]
+  },
+  {
+   "name": "two_sum_exists",
+   "cat": "list",
+   "desc": "Return True if there are two different positions i < j with xs[i] + xs[j] == t.",
+   "header": "def two_sum_exists(xs: list[int], t: int) -> bool:",
+   "py_signature": "def two_sum_exists(xs: list[int], t: int) -> bool:",
+   "contracts": [],
+   "ref_py": "def two_sum_exists(xs: list[int], t: int) -> bool:\n    return any(xs[i] + xs[j] == t for i in range(len(xs)) for j in range(i + 1, len(xs)))",
+   "ref_veri": "def two_sum_exists(xs: list[int], t: int) -> bool:\n    for i in range(len(xs)):\n        for j in range(i + 1, len(xs)):\n            if xs[i] + xs[j] == t:\n                return True\n    return False",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       4,
+       6
+      ],
+      10
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      [
+       5
+      ],
+      10
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       5,
+       5
+      ],
+      10
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      [
+       1,
+       2
+      ],
+      4
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       2,
+       6,
+       2,
+       1,
+       1
+      ],
+      13
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       7
+      ],
+      4
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       1,
+       6,
+       4,
+       4,
+       1
+      ],
+      10
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      [
+       8,
+       8
+      ],
+      12
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [],
+      0
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [],
+      9
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [],
+      12
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       1
+      ],
+      6
+     ],
+     "expected": false
+    }
+   ]
+  },
+  {
+   "name": "elementwise_max",
+   "cat": "list",
+   "desc": "Return the list whose i-th element is the larger of xs[i] and ys[i]; both lists have the same length.",
+   "header": "def elementwise_max(xs: list[int], ys: list[int]) -> list[int]:\n    requires len(xs) == len(ys)\n    ensures len(result) == len(xs)",
+   "py_signature": "def elementwise_max(xs: list[int], ys: list[int]) -> list[int]:",
+   "contracts": [
+    "requires len(xs) == len(ys)",
+    "ensures len(result) == len(xs)"
+   ],
+   "ref_py": "def elementwise_max(xs: list[int], ys: list[int]) -> list[int]:\n    return [max(a, b) for a, b in zip(xs, ys)]",
+   "ref_veri": "def elementwise_max(xs: list[int], ys: list[int]) -> list[int]:\n    requires len(xs) == len(ys)\n    ensures len(result) == len(xs)\n    let out: list[int] = []\n    for i in range(len(xs)):\n        out.append(max(xs[i], ys[i]))\n    return out",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       5,
+       3
+      ],
+      [
+       4,
+       2,
+       3
+      ]
+     ],
+     "expected": [
+      4,
+      5,
+      3
+     ]
+    },
+    {
+     "args": [
+      [],
+      []
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       -12
+      ],
+      [
+       10
+      ]
+     ],
+     "expected": [
+      10
+     ]
+    },
+    {
+     "args": [
+      [
+       -8,
+       -4
+      ],
+      [
+       -4,
+       -4
+      ]
+     ],
+     "expected": [
+      -4,
+      -4
+     ]
+    },
+    {
+     "args": [
+      [
+       18,
+       2,
+       16
+      ],
+      [
+       1,
+       4,
+       12
+      ]
+     ],
+     "expected": [
+      18,
+      4,
+      16
+     ]
+    },
+    {
+     "args": [
+      [
+       -10
+      ],
+      [
+       -10
+      ]
+     ],
+     "expected": [
+      -10
+     ]
+    },
+    {
+     "args": [
+      [
+       2
+      ],
+      [
+       -10
+      ]
+     ],
+     "expected": [
+      2
+     ]
+    },
+    {
+     "args": [
+      [
+       5,
+       -16,
+       -12,
+       6
+      ],
+      [
+       2,
+       -14,
+       7,
+       7
+      ]
+     ],
+     "expected": [
+      5,
+      -14,
+      7,
+      7
+     ]
+    },
+    {
+     "args": [
+      [
+       2,
+       -11
+      ],
+      [
+       10,
+       20
+      ]
+     ],
+     "expected": [
+      10,
+      20
+     ]
+    },
+    {
+     "args": [
+      [
+       -17,
+       -8,
+       -4,
+       -9
+      ],
+      [
+       0,
+       -2,
+       4,
+       20
+      ]
+     ],
+     "expected": [
+      0,
+      -2,
+      4,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "name": "sum_even_positions",
+   "cat": "list",
+   "desc": "Return the sum of the elements at even indexes (0, 2, 4, ...).",
+   "header": "def sum_even_positions(xs: list[int]) -> int:",
+   "py_signature": "def sum_even_positions(xs: list[int]) -> int:",
+   "contracts": [],
+   "ref_py": "def sum_even_positions(xs: list[int]) -> int:\n    return sum(xs[::2])",
+   "ref_veri": "def sum_even_positions(xs: list[int]) -> int:\n    let s: int = 0\n    let i: int = 0\n    while i < len(xs):\n        s = s + xs[i]\n        i = i + 2\n    return s",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     ],
+     "expected": 9
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       7,
+       1
+      ]
+     ],
+     "expected": 7
+    },
+    {
+     "args": [
+      [
+       19,
+       -14,
+       -3,
+       12,
+       11,
+       15,
+       5
+      ]
+     ],
+     "expected": 32
+    },
+    {
+     "args": [
+      [
+       -4,
+       -9,
+       -6,
+       14,
+       3,
+       -10,
+       -1
+      ]
+     ],
+     "expected": -8
+    },
+    {
+     "args": [
+      [
+       9,
+       -16
+      ]
+     ],
+     "expected": 9
+    },
+    {
+     "args": [
+      [
+       10
+      ]
+     ],
+     "expected": 10
+    },
+    {
+     "args": [
+      [
+       16,
+       6,
+       15,
+       -15,
+       -4,
+       10
+      ]
+     ],
+     "expected": 27
+    },
+    {
+     "args": [
+      [
+       -13,
+       -2,
+       -11
+      ]
+     ],
+     "expected": -24
+    },
+    {
+     "args": [
+      [
+       -14,
+       -12,
+       -17,
+       -12,
+       17
+      ]
+     ],
+     "expected": -14
+    },
+    {
+     "args": [
+      [
+       -8,
+       -20,
+       -18,
+       5,
+       15,
+       18,
+       11,
+       -14
+      ]
+     ],
+     "expected": 0
+    }
+   ]
+  },
+  {
+   "name": "is_sorted",
+   "cat": "list",
+   "desc": "Return True if xs is sorted in non-decreasing order.",
+   "header": "def is_sorted(xs: list[int]) -> bool:",
+   "py_signature": "def is_sorted(xs: list[int]) -> bool:",
+   "contracts": [],
+   "ref_py": "def is_sorted(xs: list[int]) -> bool:\n    return all(xs[i] <= xs[i + 1] for i in range(len(xs) - 1))",
+   "ref_veri": "def is_sorted(xs: list[int]) -> bool:\n    for i in range(len(xs) - 1):\n        if xs[i] > xs[i + 1]:\n            return False\n    return True",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       2,
+       5
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      [
+       3,
+       1
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      [
+       1,
+       1,
+       0,
+       1
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       5,
+       5,
+       0,
+       5,
+       0
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       2,
+       5
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      [
+       1,
+       6,
+       1,
+       1
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       0,
+       3,
+       2
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       2,
+       1,
+       0,
+       1,
+       2
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       3,
+       2
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       4,
+       5
+      ]
+     ],
+     "expected": true
+    }
+   ]
+  },
+  {
+   "name": "count_occ",
+   "cat": "list",
+   "desc": "Return how many times v appears in xs.",
+   "header": "def count_occ(xs: list[int], v: int) -> int:\n    ensures 0 <= result <= len(xs)",
+   "py_signature": "def count_occ(xs: list[int], v: int) -> int:",
+   "contracts": [
+    "ensures 0 <= result <= len(xs)"
+   ],
+   "ref_py": "def count_occ(xs: list[int], v: int) -> int:\n    return xs.count(v)",
+   "ref_veri": "def count_occ(xs: list[int], v: int) -> int:\n    ensures 0 <= result <= len(xs)\n    let c: int = 0\n    for x in xs:\n        if x == v:\n            c = c + 1\n    return c",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       1,
+       1
+      ],
+      1
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      [],
+      3
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       4,
+       5
+      ],
+      6
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       0,
+       0,
+       3,
+       3,
+       1
+      ],
+      3
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       1
+      ],
+      2
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       0,
+       4,
+       3,
+       3,
+       3,
+       0
+      ],
+      0
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       1,
+       0,
+       0,
+       4,
+       4,
+       1,
+       2
+      ],
+      0
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       2,
+       1,
+       3,
+       3,
+       0,
+       0,
+       4,
+       3
+      ],
+      4
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       0,
+       4,
+       2,
+       1,
+       3
+      ],
+      2
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       4
+      ],
+      1
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       2,
+       1,
+       3,
+       2,
+       0,
+       0,
+       0
+      ],
+      3
+     ],
+     "expected": 1
+    }
+   ]
+  },
+  {
+   "name": "is_palindrome_list",
+   "cat": "list",
+   "desc": "Return True if xs reads the same forwards and backwards.",
+   "header": "def is_palindrome_list(xs: list[int]) -> bool:",
+   "py_signature": "def is_palindrome_list(xs: list[int]) -> bool:",
+   "contracts": [],
+   "ref_py": "def is_palindrome_list(xs: list[int]) -> bool:\n    return xs == xs[::-1]",
+   "ref_veri": "def is_palindrome_list(xs: list[int]) -> bool:\n    let n: int = len(xs)\n    for i in range(n // 2):\n        if xs[i] != xs[n - 1 - i]:\n            return False\n    return True",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       1
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      [
+       1,
+       2
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      [
+       2
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      [
+       0,
+       0
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      [
+       2,
+       1
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       2,
+       0,
+       0,
+       2,
+       0
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       0,
+       1
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       2,
+       1,
+       1
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       1,
+       0,
+       2,
+       0
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       0
+      ]
+     ],
+     "expected": true
+    }
+   ]
+  },
+  {
+   "name": "digits_of",
+   "cat": "list",
+   "desc": "Return the list of decimal digits of n, most significant first (0 gives [0]).",
+   "header": "def digits_of(n: int) -> list[int]:\n    requires n >= 0\n    ensures len(result) >= 1\n    ensures all(0 <= d <= 9 for d in result)",
+   "py_signature": "def digits_of(n: int) -> list[int]:",
+   "contracts": [
+    "requires n >= 0",
+    "ensures len(result) >= 1",
+    "ensures all(0 <= d <= 9 for d in result)"
+   ],
+   "ref_py": "def digits_of(n: int) -> list[int]:\n    return [int(c) for c in str(n)]",
+   "ref_veri": "def digits_of(n: int) -> list[int]:\n    requires n >= 0\n    ensures len(result) >= 1\n    ensures all(0 <= d <= 9 for d in result)\n    if n == 0:\n        return [0]\n    let out: list[int] = []\n    while n > 0:\n        out = [n % 10] + out\n        n = n // 10\n    return out",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      0
+     ],
+     "expected": [
+      0
+     ]
+    },
+    {
+     "args": [
+      1203
+     ],
+     "expected": [
+      1,
+      2,
+      0,
+      3
+     ]
+    },
+    {
+     "args": [
+      7
+     ],
+     "expected": [
+      7
+     ]
+    },
+    {
+     "args": [
+      35839
+     ],
+     "expected": [
+      3,
+      5,
+      8,
+      3,
+      9
+     ]
+    },
+    {
+     "args": [
+      67075
+     ],
+     "expected": [
+      6,
+      7,
+      0,
+      7,
+      5
+     ]
+    },
+    {
+     "args": [
+      26481
+     ],
+     "expected": [
+      2,
+      6,
+      4,
+      8,
+      1
+     ]
+    },
+    {
+     "args": [
+      46392
+     ],
+     "expected": [
+      4,
+      6,
+      3,
+      9,
+      2
+     ]
+    },
+    {
+     "args": [
+      53308
+     ],
+     "expected": [
+      5,
+      3,
+      3,
+      0,
+      8
+     ]
+    },
+    {
+     "args": [
+      41330
+     ],
+     "expected": [
+      4,
+      1,
+      3,
+      3,
+      0
+     ]
+    },
+    {
+     "args": [
+      95796
+     ],
+     "expected": [
+      9,
+      5,
+      7,
+      9,
+      6
+     ]
+    },
+    {
+     "args": [
+      2718
+     ],
+     "expected": [
+      2,
+      7,
+      1,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "name": "clamp_all",
+   "cat": "list",
+   "desc": "Return a copy of xs where every element is clamped into [lo, hi].",
+   "header": "def clamp_all(xs: list[int], lo: int, hi: int) -> list[int]:\n    requires lo <= hi\n    ensures len(result) == len(xs)\n    ensures all(lo <= x <= hi for x in result)",
+   "py_signature": "def clamp_all(xs: list[int], lo: int, hi: int) -> list[int]:",
+   "contracts": [
+    "requires lo <= hi",
+    "ensures len(result) == len(xs)",
+    "ensures all(lo <= x <= hi for x in result)"
+   ],
+   "ref_py": "def clamp_all(xs: list[int], lo: int, hi: int) -> list[int]:\n    return [max(lo, min(x, hi)) for x in xs]",
+   "ref_veri": "def clamp_all(xs: list[int], lo: int, hi: int) -> list[int]:\n    requires lo <= hi\n    ensures len(result) == len(xs)\n    ensures all(lo <= x <= hi for x in result)\n    return [max(lo, min(x, hi)) for x in xs]",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       -5,
+       3,
+       12
+      ],
+      0,
+      10
+     ],
+     "expected": [
+      0,
+      3,
+      10
+     ]
+    },
+    {
+     "args": [
+      [],
+      1,
+      2
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       -1,
+       -11,
+       19,
+       -3,
+       -7,
+       -15,
+       -12
+      ],
+      3,
+      5
+     ],
+     "expected": [
+      3,
+      3,
+      5,
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    {
+     "args": [
+      [
+       -15,
+       19,
+       -3,
+       18
+      ],
+      -3,
+      0
+     ],
+     "expected": [
+      -3,
+      0,
+      -3,
+      0
+     ]
+    },
+    {
+     "args": [
+      [
+       -7,
+       16
+      ],
+      -10,
+      13
+     ],
+     "expected": [
+      -7,
+      13
+     ]
+    },
+    {
+     "args": [
+      [
+       -11,
+       11
+      ],
+      -9,
+      10
+     ],
+     "expected": [
+      -9,
+      10
+     ]
+    },
+    {
+     "args": [
+      [
+       -9,
+       9,
+       0
+      ],
+      4,
+      7
+     ],
+     "expected": [
+      4,
+      7,
+      4
+     ]
+    },
+    {
+     "args": [
+      [
+       -8,
+       -14,
+       2,
+       11
+      ],
+      -2,
+      11
+     ],
+     "expected": [
+      -2,
+      -2,
+      2,
+      11
+     ]
+    },
+    {
+     "args": [
+      [
+       17,
+       -2,
+       -7,
+       -2,
+       15,
+       5,
+       -16,
+       -9
+      ],
+      2,
+      3
+     ],
+     "expected": [
+      3,
+      2,
+      2,
+      2,
+      3,
+      3,
+      2,
+      2
+     ]
+    },
+    {
+     "args": [
+      [
+       13
+      ],
+      -6,
+      14
+     ],
+     "expected": [
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "name": "pairwise_diff",
+   "cat": "list",
+   "desc": "Return the list of differences between consecutive elements: result[i] = xs[i+1] - xs[i].",
+   "header": "def pairwise_diff(xs: list[int]) -> list[int]:\n    ensures len(result) == max(len(xs) - 1, 0)",
+   "py_signature": "def pairwise_diff(xs: list[int]) -> list[int]:",
+   "contracts": [
+    "ensures len(result) == max(len(xs) - 1, 0)"
+   ],
+   "ref_py": "def pairwise_diff(xs: list[int]) -> list[int]:\n    return [b - a for a, b in zip(xs, xs[1:])]",
+   "ref_veri": "def pairwise_diff(xs: list[int]) -> list[int]:\n    ensures len(result) == max(len(xs) - 1, 0)\n    let out: list[int] = []\n    for i in range(len(xs) - 1):\n        out.append(xs[i + 1] - xs[i])\n    return out",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       4,
+       9
+      ]
+     ],
+     "expected": [
+      3,
+      5
+     ]
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       7
+      ]
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       20,
+       -7,
+       14,
+       -14,
+       6,
+       20,
+       14,
+       5
+      ]
+     ],
+     "expected": [
+      -27,
+      21,
+      -28,
+      20,
+      14,
+      -6,
+      -9
+     ]
+    },
+    {
+     "args": [
+      [
+       -2,
+       8,
+       3,
+       16
+      ]
+     ],
+     "expected": [
+      10,
+      -5,
+      13
+     ]
+    },
+    {
+     "args": [
+      [
+       -10,
+       -13
+      ]
+     ],
+     "expected": [
+      -3
+     ]
+    },
+    {
+     "args": [
+      [
+       4
+      ]
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       17,
+       9,
+       -12,
+       15,
+       -1,
+       2
+      ]
+     ],
+     "expected": [
+      -8,
+      -21,
+      27,
+      -16,
+      3
+     ]
+    },
+    {
+     "args": [
+      [
+       6,
+       -7,
+       10,
+       11,
+       12,
+       0,
+       11
+      ]
+     ],
+     "expected": [
+      -13,
+      17,
+      1,
+      1,
+      -12,
+      11
+     ]
+    },
+    {
+     "args": [
+      [
+       -1,
+       -11,
+       11,
+       -17,
+       19,
+       -7,
+       -19
+      ]
+     ],
+     "expected": [
+      -10,
+      22,
+      -28,
+      36,
+      -26,
+      -12
+     ]
+    },
+    {
+     "args": [
+      [
+       10,
+       5,
+       -20,
+       13,
+       -16
+      ]
+     ],
+     "expected": [
+      -5,
+      -25,
+      33,
+      -29
+     ]
+    }
+   ]
+  },
+  {
+   "name": "max_profit",
+   "cat": "list",
+   "desc": "prices[i] is a stock price on day i. Return the best profit from buying on one day and selling on a later day, or 0 if no profit is possible.",
+   "header": "def max_profit(prices: list[int]) -> int:\n    ensures result >= 0",
+   "py_signature": "def max_profit(prices: list[int]) -> int:",
+   "contracts": [
+    "ensures result >= 0"
+   ],
+   "ref_py": "def max_profit(prices: list[int]) -> int:\n    best, lo = 0, None\n    for p in prices:\n        if lo is not None:\n            best = max(best, p - lo)\n        lo = p if lo is None else min(lo, p)\n    return best",
+   "ref_veri": "def max_profit(prices: list[int]) -> int:\n    ensures result >= 0\n    let best: int = 0\n    for i in range(len(prices)):\n        for j in range(i + 1, len(prices)):\n            best = max(best, prices[j] - prices[i])\n    return best",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       7,
+       1,
+       5,
+       3,
+       6,
+       4
+      ]
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      [
+       7,
+       6,
+       4
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       14,
+       9
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       7,
+       6,
+       3,
+       9,
+       15,
+       11,
+       13,
+       17
+      ]
+     ],
+     "expected": 14
+    },
+    {
+     "args": [
+      [
+       13,
+       13,
+       18,
+       5,
+       18
+      ]
+     ],
+     "expected": 13
+    },
+    {
+     "args": [
+      [
+       2,
+       10
+      ]
+     ],
+     "expected": 8
+    },
+    {
+     "args": [
+      [
+       17,
+       19,
+       14,
+       7,
+       15,
+       7,
+       13
+      ]
+     ],
+     "expected": 8
+    },
+    {
+     "args": [
+      [
+       4
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       13,
+       4,
+       17,
+       15,
+       6,
+       2,
+       7,
+       8
+      ]
+     ],
+     "expected": 13
+    },
+    {
+     "args": [
+      [
+       4,
+       20,
+       13
+      ]
+     ],
+     "expected": 16
+    }
+   ]
+  },
+  {
+   "name": "is_permutation",
+   "cat": "list",
+   "desc": "Return True if ys contains exactly the same elements as xs (same counts), possibly in another order.",
+   "header": "def is_permutation(xs: list[int], ys: list[int]) -> bool:",
+   "py_signature": "def is_permutation(xs: list[int], ys: list[int]) -> bool:",
+   "contracts": [],
+   "ref_py": "def is_permutation(xs: list[int], ys: list[int]) -> bool:\n    return sorted(xs) == sorted(ys)",
+   "ref_veri": "def is_permutation(xs: list[int], ys: list[int]) -> bool:\n    return sorted(xs) == sorted(ys)",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       3,
+       1,
+       2
+      ]
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      [
+       1,
+       1
+      ],
+      [
+       1
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [],
+      []
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      [],
+      [
+       1
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       1,
+       3,
+       0,
+       2
+      ],
+      [
+       2,
+       3,
+       3,
+       2
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       3,
+       2,
+       3,
+       3
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       0,
+       2,
+       0,
+       1
+      ],
+      []
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       0,
+       3
+      ],
+      [
+       1
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       2,
+       1
+      ],
+      [
+       1
+      ]
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ],
+     "expected": false
+    }
+   ]
+  },
+  {
+   "name": "gcd_list",
+   "cat": "list",
+   "desc": "Return the greatest common divisor of all the (strictly positive) elements of the non-empty list xs.",
+   "header": "def gcd_list(xs: list[int]) -> int:\n    requires len(xs) > 0 and all(x > 0 for x in xs)\n    ensures result >= 1 and all(x % result == 0 for x in xs)",
+   "py_signature": "def gcd_list(xs: list[int]) -> int:",
+   "contracts": [
+    "requires len(xs) > 0 and all(x > 0 for x in xs)",
+    "ensures result >= 1 and all(x % result == 0 for x in xs)"
+   ],
+   "ref_py": "def gcd_list(xs: list[int]) -> int:\n    import math\n    g = 0\n    for x in xs:\n        g = math.gcd(g, x)\n    return g",
+   "ref_veri": "def gcd_list(xs: list[int]) -> int:\n    requires len(xs) > 0 and all(x > 0 for x in xs)\n    ensures result >= 1 and all(x % result == 0 for x in xs)\n    let g: int = xs[0]\n    for x in xs:\n        let a: int = g\n        let b: int = x\n        while b != 0:\n            let t: int = a % b\n            a = b\n            b = t\n        g = a\n    return g",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       12,
+       18,
+       24
+      ]
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      [
+       7
+      ]
+     ],
+     "expected": 7
+    },
+    {
+     "args": [
+      [
+       5,
+       9
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       22,
+       40,
+       41,
+       10,
+       21
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       10,
+       55
+      ]
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      [
+       36,
+       12,
+       35
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       8,
+       58,
+       60,
+       29,
+       31
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       45,
+       12
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      [
+       23,
+       39,
+       16,
+       46,
+       52
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       35
+      ]
+     ],
+     "expected": 35
+    },
+    {
+     "args": [
+      [
+       58,
+       14,
+       19,
+       25
+      ]
+     ],
+     "expected": 1
+    }
+   ]
+  },
+  {
+   "name": "count_evens",
+   "cat": "list",
+   "desc": "Return how many elements of xs are even.",
+   "header": "def count_evens(xs: list[int]) -> int:\n    ensures 0 <= result <= len(xs)",
+   "py_signature": "def count_evens(xs: list[int]) -> int:",
+   "contracts": [
+    "ensures 0 <= result <= len(xs)"
+   ],
+   "ref_py": "def count_evens(xs: list[int]) -> int:\n    return sum(1 for x in xs if x % 2 == 0)",
+   "ref_veri": "def count_evens(xs: list[int]) -> int:\n    ensures 0 <= result <= len(xs)\n    let c: int = 0\n    for x in xs:\n        if x % 2 == 0:\n            c = c + 1\n    return c",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       4
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       -3,
+       -4
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       0,
+       -14,
+       8,
+       3,
+       17,
+       -4,
+       11
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "args": [
+      [
+       -10,
+       15,
+       15
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       12
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       -19,
+       -10
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       6,
+       18,
+       -7,
+       8,
+       5,
+       -4,
+       -19,
+       17
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "args": [
+      [
+       4,
+       -10
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       16,
+       -17,
+       4,
+       -15,
+       17,
+       5,
+       1
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       12,
+       9,
+       -18
+      ]
+     ],
+     "expected": 2
+    }
+   ]
+  },
+  {
+   "name": "max_subarray_sum",
+   "cat": "list",
+   "desc": "Return the largest sum of a non-empty contiguous sublist of xs.",
+   "header": "def max_subarray_sum(xs: list[int]) -> int:\n    requires len(xs) > 0\n    ensures result >= max(xs)",
+   "py_signature": "def max_subarray_sum(xs: list[int]) -> int:",
+   "contracts": [
+    "requires len(xs) > 0",
+    "ensures result >= max(xs)"
+   ],
+   "ref_py": "def max_subarray_sum(xs: list[int]) -> int:\n    best = cur = xs[0]\n    for x in xs[1:]:\n        cur = max(x, cur + x)\n        best = max(best, cur)\n    return best",
+   "ref_veri": "def max_subarray_sum(xs: list[int]) -> int:\n    requires len(xs) > 0\n    ensures result >= max(xs)\n    let best: int = xs[0]\n    let cur: int = xs[0]\n    for x in xs[1:]:\n        cur = max(x, cur + x)\n        best = max(best, cur)\n    return best",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       -2,
+       1,
+       -3,
+       4,
+       -1,
+       2,
+       1,
+       -5,
+       4
+      ]
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      [
+       -3,
+       -1
+      ]
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [
+       5
+      ]
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      [
+       -20,
+       18,
+       -11,
+       2,
+       2
+      ]
+     ],
+     "expected": 18
+    },
+    {
+     "args": [
+      [
+       -1,
+       12,
+       -4,
+       -12,
+       -19,
+       10
+      ]
+     ],
+     "expected": 12
+    },
+    {
+     "args": [
+      [
+       18,
+       5,
+       1,
+       10
+      ]
+     ],
+     "expected": 34
+    },
+    {
+     "args": [
+      [
+       8,
+       -12,
+       10,
+       -2,
+       1
+      ]
+     ],
+     "expected": 10
+    },
+    {
+     "args": [
+      [
+       20,
+       18,
+       4,
+       5,
+       17,
+       5
+      ]
+     ],
+     "expected": 69
+    },
+    {
+     "args": [
+      [
+       16,
+       -5,
+       -8,
+       7,
+       -7
+      ]
+     ],
+     "expected": 16
+    },
+    {
+     "args": [
+      [
+       12,
+       -10,
+       12,
+       -12,
+       18
+      ]
+     ],
+     "expected": 20
+    },
+    {
+     "args": [
+      [
+       1,
+       -4,
+       7,
+       -1,
+       9,
+       13,
+       -17,
+       -8
+      ]
+     ],
+     "expected": 28
+    }
+   ]
+  },
+  {
+   "name": "dedupe",
+   "cat": "list",
+   "desc": "Return xs without duplicates, keeping the first occurrence of each value in its original order.",
+   "header": "def dedupe(xs: list[int]) -> list[int]:\n    ensures len(result) <= len(xs)\n    ensures all(x in result for x in xs)",
+   "py_signature": "def dedupe(xs: list[int]) -> list[int]:",
+   "contracts": [
+    "ensures len(result) <= len(xs)",
+    "ensures all(x in result for x in xs)"
+   ],
+   "ref_py": "def dedupe(xs: list[int]) -> list[int]:\n    out = []\n    for x in xs:\n        if x not in out:\n            out.append(x)\n    return out",
+   "ref_veri": "def dedupe(xs: list[int]) -> list[int]:\n    ensures len(result) <= len(xs)\n    ensures all(x in result for x in xs)\n    let out: list[int] = []\n    for x in xs:\n        if x not in out:\n            out.append(x)\n    return out",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       1,
+       3,
+       2
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       4,
+       4,
+       4
+      ]
+     ],
+     "expected": [
+      4
+     ]
+    },
+    {
+     "args": [
+      [
+       5,
+       0,
+       1
+      ]
+     ],
+     "expected": [
+      5,
+      0,
+      1
+     ]
+    },
+    {
+     "args": [
+      [
+       0,
+       5,
+       5,
+       5,
+       1
+      ]
+     ],
+     "expected": [
+      0,
+      5,
+      1
+     ]
+    },
+    {
+     "args": [
+      [
+       4,
+       2,
+       4
+      ]
+     ],
+     "expected": [
+      4,
+      2
+     ]
+    },
+    {
+     "args": [
+      [
+       5
+      ]
+     ],
+     "expected": [
+      5
+     ]
+    },
+    {
+     "args": [
+      [
+       2,
+       2,
+       3,
+       3,
+       0,
+       5,
+       5,
+       4
+      ]
+     ],
+     "expected": [
+      2,
+      3,
+      0,
+      5,
+      4
+     ]
+    },
+    {
+     "args": [
+      [
+       5,
+       3,
+       4,
+       3,
+       3,
+       2,
+       5,
+       3
+      ]
+     ],
+     "expected": [
+      5,
+      3,
+      4,
+      2
+     ]
+    },
+    {
+     "args": [
+      [
+       2,
+       2,
+       0
+      ]
+     ],
+     "expected": [
+      2,
+      0
+     ]
+    },
+    {
+     "args": [
+      [
+       2,
+       0
+      ]
+     ],
+     "expected": [
+      2,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "remove_value",
+   "cat": "list",
+   "desc": "Return a copy of xs with every occurrence of v removed.",
+   "header": "def remove_value(xs: list[int], v: int) -> list[int]:\n    ensures v not in result\n    ensures len(result) <= len(xs)",
+   "py_signature": "def remove_value(xs: list[int], v: int) -> list[int]:",
+   "contracts": [
+    "ensures v not in result",
+    "ensures len(result) <= len(xs)"
+   ],
+   "ref_py": "def remove_value(xs: list[int], v: int) -> list[int]:\n    return [x for x in xs if x != v]",
+   "ref_veri": "def remove_value(xs: list[int], v: int) -> list[int]:\n    ensures v not in result\n    ensures len(result) <= len(xs)\n    return [x for x in xs if x != v]",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       1,
+       3
+      ],
+      1
+     ],
+     "expected": [
+      2,
+      3
+     ]
+    },
+    {
+     "args": [
+      [],
+      0
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       4,
+       4
+      ],
+      4
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       2,
+       4,
+       0,
+       3,
+       3,
+       0,
+       3
+      ],
+      2
+     ],
+     "expected": [
+      4,
+      0,
+      3,
+      3,
+      0,
+      3
+     ]
+    },
+    {
+     "args": [
+      [
+       1,
+       2,
+       2,
+       3,
+       0,
+       1,
+       0
+      ],
+      2
+     ],
+     "expected": [
+      1,
+      3,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "args": [
+      [
+       4
+      ],
+      4
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       3,
+       3
+      ],
+      1
+     ],
+     "expected": [
+      3,
+      3
+     ]
+    },
+    {
+     "args": [
+      [
+       3,
+       1,
+       1,
+       3,
+       2,
+       4
+      ],
+      1
+     ],
+     "expected": [
+      3,
+      3,
+      2,
+      4
+     ]
+    },
+    {
+     "args": [
+      [
+       3,
+       0,
+       3,
+       1,
+       2
+      ],
+      0
+     ],
+     "expected": [
+      3,
+      3,
+      1,
+      2
+     ]
+    },
+    {
+     "args": [
+      [
+       4,
+       3,
+       0,
+       1,
+       2,
+       0,
+       2
+      ],
+      4
+     ],
+     "expected": [
+      3,
+      0,
+      1,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "args": [
+      [
+       3,
+       3
+      ],
+      0
+     ],
+     "expected": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "name": "dot_product",
+   "cat": "list",
+   "desc": "Return the dot product of xs and ys (sum of xs[i] * ys[i]); both lists have the same length.",
+   "header": "def dot_product(xs: list[int], ys: list[int]) -> int:\n    requires len(xs) == len(ys)",
+   "py_signature": "def dot_product(xs: list[int], ys: list[int]) -> int:",
+   "contracts": [
+    "requires len(xs) == len(ys)"
+   ],
+   "ref_py": "def dot_product(xs: list[int], ys: list[int]) -> int:\n    return sum(a * b for a, b in zip(xs, ys))",
+   "ref_veri": "def dot_product(xs: list[int], ys: list[int]) -> int:\n    requires len(xs) == len(ys)\n    let s: int = 0\n    for i in range(len(xs)):\n        s = s + xs[i] * ys[i]\n    return s",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       4,
+       5,
+       6
+      ]
+     ],
+     "expected": 32
+    },
+    {
+     "args": [
+      [],
+      []
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       -1
+      ],
+      [
+       7
+      ]
+     ],
+     "expected": -7
+    },
+    {
+     "args": [
+      [
+       -9
+      ],
+      [
+       -19
+      ]
+     ],
+     "expected": 171
+    },
+    {
+     "args": [
+      [
+       15
+      ],
+      [
+       -15
+      ]
+     ],
+     "expected": -225
+    },
+    {
+     "args": [
+      [
+       18,
+       -14,
+       19
+      ],
+      [
+       -11,
+       19,
+       18
+      ]
+     ],
+     "expected": -122
+    },
+    {
+     "args": [
+      [
+       -12,
+       1,
+       -20
+      ],
+      [
+       -4,
+       19,
+       -8
+      ]
+     ],
+     "expected": 227
+    },
+    {
+     "args": [
+      [
+       -16
+      ],
+      [
+       17
+      ]
+     ],
+     "expected": -272
+    },
+    {
+     "args": [
+      [
+       -3
+      ],
+      [
+       6
+      ]
+     ],
+     "expected": -18
+    },
+    {
+     "args": [
+      [
+       -16,
+       7,
+       20
+      ],
+      [
+       -3,
+       -4,
+       7
+      ]
+     ],
+     "expected": 160
+    },
+    {
+     "args": [
+      [
+       5,
+       -12
+      ],
+      [
+       6,
+       -11
+      ]
+     ],
+     "expected": 162
+    }
+   ]
+  },
+  {
+   "name": "max_frequency",
+   "cat": "list",
+   "desc": "Return how many times the most frequent value appears in the non-empty list xs.",
+   "header": "def max_frequency(xs: list[int]) -> int:\n    requires len(xs) > 0\n    ensures 1 <= result <= len(xs)",
+   "py_signature": "def max_frequency(xs: list[int]) -> int:",
+   "contracts": [
+    "requires len(xs) > 0",
+    "ensures 1 <= result <= len(xs)"
+   ],
+   "ref_py": "def max_frequency(xs: list[int]) -> int:\n    return max(xs.count(x) for x in xs)",
+   "ref_veri": "def max_frequency(xs: list[int]) -> int:\n    requires len(xs) > 0\n    ensures 1 <= result <= len(xs)\n    let best: int = 0\n    for x in xs:\n        let c: int = 0\n        for y in xs:\n            if y == x:\n                c = c + 1\n        best = max(best, c)\n    return best",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       2,
+       3
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       7
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       4,
+       4,
+       4,
+       1
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      [
+       2,
+       1,
+       3,
+       1,
+       2
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       1,
+       3,
+       1
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       4,
+       1,
+       0,
+       0,
+       3,
+       4,
+       0
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      [
+       4,
+       0,
+       3
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       2,
+       4,
+       1,
+       0,
+       2
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       2,
+       2,
+       3
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       4,
+       2,
+       2,
+       0,
+       3,
+       1,
+       0,
+       4
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       4,
+       3,
+       4,
+       3,
+       3
+      ]
+     ],
+     "expected": 3
+    }
+   ]
+  },
+  {
+   "name": "count_inversions",
+   "cat": "list",
+   "desc": "Return the number of pairs (i, j) with i < j and xs[i] > xs[j].",
+   "header": "def count_inversions(xs: list[int]) -> int:\n    ensures result >= 0",
+   "py_signature": "def count_inversions(xs: list[int]) -> int:",
+   "contracts": [
+    "ensures result >= 0"
+   ],
+   "ref_py": "def count_inversions(xs: list[int]) -> int:\n    return sum(1 for i in range(len(xs)) for j in range(i + 1, len(xs)) if xs[i] > xs[j])",
+   "ref_veri": "def count_inversions(xs: list[int]) -> int:\n    ensures result >= 0\n    let c: int = 0\n    for i in range(len(xs)):\n        for j in range(i + 1, len(xs)):\n            if xs[i] > xs[j]:\n                c = c + 1\n    return c",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       2,
+       1,
+       3
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       3,
+       2,
+       1
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       -5,
+       13
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       -19,
+       9,
+       -8,
+       -17
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      [
+       -10,
+       4,
+       12,
+       4,
+       -7,
+       4
+      ]
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      [
+       13,
+       11,
+       -14,
+       -12,
+       -15,
+       14,
+       -20,
+       -15
+      ]
+     ],
+     "expected": 20
+    },
+    {
+     "args": [
+      [
+       5,
+       8,
+       -3
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       2,
+       5,
+       -4,
+       -16,
+       -10,
+       17
+      ]
+     ],
+     "expected": 8
+    },
+    {
+     "args": [
+      [
+       -7,
+       -18,
+       -17
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       -16,
+       8,
+       -5,
+       8,
+       -12,
+       18,
+       20,
+       12
+      ]
+     ],
+     "expected": 6
+    }
+   ]
+  },
+  {
+   "name": "index_of",
+   "cat": "list",
+   "desc": "Return the index of the first occurrence of v in xs, or -1 if v is not in xs.",
+   "header": "def index_of(xs: list[int], v: int) -> int:\n    ensures -1 <= result < len(xs)\n    ensures result == -1 or xs[result] == v",
+   "py_signature": "def index_of(xs: list[int], v: int) -> int:",
+   "contracts": [
+    "ensures -1 <= result < len(xs)",
+    "ensures result == -1 or xs[result] == v"
+   ],
+   "ref_py": "def index_of(xs: list[int], v: int) -> int:\n    return xs.index(v) if v in xs else -1",
+   "ref_veri": "def index_of(xs: list[int], v: int) -> int:\n    ensures -1 <= result < len(xs)\n    ensures result == -1 or xs[result] == v\n    for i in range(len(xs)):\n        if xs[i] == v:\n            return i\n    return -1",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       5,
+       3,
+       5
+      ],
+      5
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       1,
+       2
+      ],
+      9
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [],
+      0
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [
+       1,
+       5,
+       2,
+       3,
+       4,
+       4,
+       3,
+       4
+      ],
+      5
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       2,
+       1,
+       0,
+       0
+      ],
+      4
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [
+       1
+      ],
+      5
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [
+       1,
+       1,
+       2,
+       5,
+       5,
+       0
+      ],
+      5
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      [
+       4,
+       3,
+       0,
+       0,
+       3,
+       5,
+       2,
+       0
+      ],
+      5
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      [
+       1,
+       5,
+       5,
+       5,
+       4
+      ],
+      5
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       1,
+       5,
+       1,
+       0
+      ],
+      4
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [
+       5,
+       2,
+       1,
+       2
+      ],
+      5
+     ],
+     "expected": 0
+    }
+   ]
+  },
+  {
+   "name": "window_sums",
+   "cat": "list",
+   "desc": "Return the sums of all contiguous windows of length k: result[i] = xs[i] + ... + xs[i+k-1].",
+   "header": "def window_sums(xs: list[int], k: int) -> list[int]:\n    requires k >= 1\n    ensures len(result) == max(len(xs) - k + 1, 0)",
+   "py_signature": "def window_sums(xs: list[int], k: int) -> list[int]:",
+   "contracts": [
+    "requires k >= 1",
+    "ensures len(result) == max(len(xs) - k + 1, 0)"
+   ],
+   "ref_py": "def window_sums(xs: list[int], k: int) -> list[int]:\n    return [sum(xs[i:i + k]) for i in range(len(xs) - k + 1)]",
+   "ref_veri": "def window_sums(xs: list[int], k: int) -> list[int]:\n    requires k >= 1\n    ensures len(result) == max(len(xs) - k + 1, 0)\n    let out: list[int] = []\n    for i in range(len(xs) - k + 1):\n        out.append(sum(xs[i:i + k]))\n    return out",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      2
+     ],
+     "expected": [
+      3,
+      5,
+      7
+     ]
+    },
+    {
+     "args": [
+      [
+       1,
+       2
+      ],
+      3
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       5
+      ],
+      1
+     ],
+     "expected": [
+      5
+     ]
+    },
+    {
+     "args": [
+      [
+       10,
+       -19,
+       0,
+       20,
+       -12,
+       -15
+      ],
+      4
+     ],
+     "expected": [
+      11,
+      -11,
+      -7
+     ]
+    },
+    {
+     "args": [
+      [
+       -17,
+       -7,
+       6
+      ],
+      1
+     ],
+     "expected": [
+      -17,
+      -7,
+      6
+     ]
+    },
+    {
+     "args": [
+      [],
+      4
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       15,
+       -1
+      ],
+      4
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       14,
+       -17,
+       8,
+       14,
+       -11,
+       15
+      ],
+      2
+     ],
+     "expected": [
+      -3,
+      -9,
+      22,
+      3,
+      4
+     ]
+    },
+    {
+     "args": [
+      [
+       17,
+       -10,
+       -15
+      ],
+      4
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       -3,
+       -4,
+       -7,
+       5
+      ],
+      1
+     ],
+     "expected": [
+      -3,
+      -4,
+      -7,
+      5
+     ]
+    },
+    {
+     "args": [
+      [],
+      1
+     ],
+     "expected": []
+    }
+   ]
+  },
+  {
+   "name": "max_of",
+   "cat": "list",
+   "desc": "Return the largest element of the non-empty list xs.",
+   "header": "def max_of(xs: list[int]) -> int:\n    requires len(xs) > 0\n    ensures result in xs\n    ensures all(x <= result for x in xs)",
+   "py_signature": "def max_of(xs: list[int]) -> int:",
+   "contracts": [
+    "requires len(xs) > 0",
+    "ensures result in xs",
+    "ensures all(x <= result for x in xs)"
+   ],
+   "ref_py": "def max_of(xs: list[int]) -> int:\n    return max(xs)",
+   "ref_veri": "def max_of(xs: list[int]) -> int:\n    requires len(xs) > 0\n    ensures result in xs\n    ensures all(x <= result for x in xs)\n    let m: int = xs[0]\n    for x in xs:\n        if x > m:\n            m = x\n    return m",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       3,
+       9,
+       2
+      ]
+     ],
+     "expected": 9
+    },
+    {
+     "args": [
+      [
+       -5
+      ]
+     ],
+     "expected": -5
+    },
+    {
+     "args": [
+      [
+       -3,
+       -1,
+       -7
+      ]
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [
+       13
+      ]
+     ],
+     "expected": 13
+    },
+    {
+     "args": [
+      [
+       -8,
+       -13,
+       11,
+       5,
+       -4,
+       -7,
+       -18,
+       -7
+      ]
+     ],
+     "expected": 11
+    },
+    {
+     "args": [
+      [
+       -14,
+       -8,
+       9
+      ]
+     ],
+     "expected": 9
+    },
+    {
+     "args": [
+      [
+       3,
+       14,
+       -11,
+       -14,
+       18,
+       11,
+       -11
+      ]
+     ],
+     "expected": 18
+    },
+    {
+     "args": [
+      [
+       20,
+       7,
+       13,
+       11,
+       0,
+       11,
+       11
+      ]
+     ],
+     "expected": 20
+    },
+    {
+     "args": [
+      [
+       14,
+       19,
+       -6,
+       -20
+      ]
+     ],
+     "expected": 19
+    },
+    {
+     "args": [
+      [
+       0,
+       0,
+       -18,
+       13,
+       -11,
+       -4
+      ]
+     ],
+     "expected": 13
+    },
+    {
+     "args": [
+      [
+       4,
+       17,
+       -2
+      ]
+     ],
+     "expected": 17
+    }
+   ]
+  },
+  {
+   "name": "squares",
+   "cat": "list",
+   "desc": "Return the list [0*0, 1*1, ..., (n-1)*(n-1)].",
+   "header": "def squares(n: int) -> list[int]:\n    requires 0 <= n <= 100\n    ensures len(result) == n",
+   "py_signature": "def squares(n: int) -> list[int]:",
+   "contracts": [
+    "requires 0 <= n <= 100",
+    "ensures len(result) == n"
+   ],
+   "ref_py": "def squares(n: int) -> list[int]:\n    return [i * i for i in range(n)]",
+   "ref_veri": "def squares(n: int) -> list[int]:\n    requires 0 <= n <= 100\n    ensures len(result) == n\n    return [i * i for i in range(n)]",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      0
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      4
+     ],
+     "expected": [
+      0,
+      1,
+      4,
+      9
+     ]
+    },
+    {
+     "args": [
+      2
+     ],
+     "expected": [
+      0,
+      1
+     ]
+    },
+    {
+     "args": [
+      8
+     ],
+     "expected": [
+      0,
+      1,
+      4,
+      9,
+      16,
+      25,
+      36,
+      49
+     ]
+    },
+    {
+     "args": [
+      3
+     ],
+     "expected": [
+      0,
+      1,
+      4
+     ]
+    },
+    {
+     "args": [
+      11
+     ],
+     "expected": [
+      0,
+      1,
+      4,
+      9,
+      16,
+      25,
+      36,
+      49,
+      64,
+      81,
+      100
+     ]
+    },
+    {
+     "args": [
+      6
+     ],
+     "expected": [
+      0,
+      1,
+      4,
+      9,
+      16,
+      25
+     ]
+    },
+    {
+     "args": [
+      12
+     ],
+     "expected": [
+      0,
+      1,
+      4,
+      9,
+      16,
+      25,
+      36,
+      49,
+      64,
+      81,
+      100,
+      121
+     ]
+    },
+    {
+     "args": [
+      9
+     ],
+     "expected": [
+      0,
+      1,
+      4,
+      9,
+      16,
+      25,
+      36,
+      49,
+      64
+     ]
+    },
+    {
+     "args": [
+      10
+     ],
+     "expected": [
+      0,
+      1,
+      4,
+      9,
+      16,
+      25,
+      36,
+      49,
+      64,
+      81
+     ]
+    }
+   ]
+  },
+  {
+   "name": "count_greater",
+   "cat": "list",
+   "desc": "Return how many elements of xs are strictly greater than t.",
+   "header": "def count_greater(xs: list[int], t: int) -> int:\n    ensures 0 <= result <= len(xs)",
+   "py_signature": "def count_greater(xs: list[int], t: int) -> int:",
+   "contracts": [
+    "ensures 0 <= result <= len(xs)"
+   ],
+   "ref_py": "def count_greater(xs: list[int], t: int) -> int:\n    return sum(1 for x in xs if x > t)",
+   "ref_veri": "def count_greater(xs: list[int], t: int) -> int:\n    ensures 0 <= result <= len(xs)\n    let c: int = 0\n    for x in xs:\n        if x > t:\n            c = c + 1\n    return c",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       5,
+       3
+      ],
+      2
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [],
+      0
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       2,
+       2
+      ],
+      2
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       4,
+       -4,
+       10,
+       2,
+       -5,
+       -18,
+       -1,
+       15
+      ],
+      -16
+     ],
+     "expected": 7
+    },
+    {
+     "args": [
+      [],
+      9
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       8,
+       -17,
+       6,
+       11,
+       9,
+       8,
+       -13
+      ],
+      -15
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      [
+       -5
+      ],
+      -14
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       6,
+       -7
+      ],
+      8
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       7
+      ],
+      15
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       -18,
+       -9,
+       -5,
+       11,
+       -6,
+       -12
+      ],
+      -3
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       0,
+       7,
+       -14,
+       15,
+       -2
+      ],
+      19
+     ],
+     "expected": 0
+    }
+   ]
+  },
+  {
+   "name": "take_while_positive",
+   "cat": "list",
+   "desc": "Return the longest prefix of xs whose elements are all strictly positive.",
+   "header": "def take_while_positive(xs: list[int]) -> list[int]:\n    ensures len(result) <= len(xs)\n    ensures all(x > 0 for x in result)",
+   "py_signature": "def take_while_positive(xs: list[int]) -> list[int]:",
+   "contracts": [
+    "ensures len(result) <= len(xs)",
+    "ensures all(x > 0 for x in result)"
+   ],
+   "ref_py": "def take_while_positive(xs: list[int]) -> list[int]:\n    out = []\n    for x in xs:\n        if x <= 0:\n            break\n        out.append(x)\n    return out",
+   "ref_veri": "def take_while_positive(xs: list[int]) -> list[int]:\n    ensures len(result) <= len(xs)\n    ensures all(x > 0 for x in result)\n    let n: int = 0\n    while n < len(xs) and xs[n] > 0:\n        n = n + 1\n    return xs[:n]",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       3,
+       1,
+       -2,
+       5
+      ]
+     ],
+     "expected": [
+      3,
+      1
+     ]
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       -1,
+       2
+      ]
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       10
+      ]
+     ],
+     "expected": [
+      10
+     ]
+    },
+    {
+     "args": [
+      [
+       -13,
+       8,
+       -11,
+       2
+      ]
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       -9,
+       1,
+       11
+      ]
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       -13,
+       4,
+       4
+      ]
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       12,
+       9,
+       16,
+       19,
+       -6,
+       5,
+       12
+      ]
+     ],
+     "expected": [
+      12,
+      9,
+      16,
+      19
+     ]
+    },
+    {
+     "args": [
+      [
+       11,
+       -6,
+       0,
+       13
+      ]
+     ],
+     "expected": [
+      11
+     ]
+    },
+    {
+     "args": [
+      [
+       5,
+       -6,
+       7,
+       -17,
+       16
+      ]
+     ],
+     "expected": [
+      5
+     ]
+    },
+    {
+     "args": [
+      [
+       -15,
+       -4,
+       -8,
+       0,
+       -9,
+       -13
+      ]
+     ],
+     "expected": []
+    }
+   ]
+  },
+  {
+   "name": "sum_list",
+   "cat": "list",
+   "desc": "Return the sum of the elements of xs (0 for an empty list).",
+   "header": "def sum_list(xs: list[int]) -> int:",
+   "py_signature": "def sum_list(xs: list[int]) -> int:",
+   "contracts": [],
+   "ref_py": "def sum_list(xs: list[int]) -> int:\n    return sum(xs)",
+   "ref_veri": "def sum_list(xs: list[int]) -> int:\n    let s: int = 0\n    for x in xs:\n        s = s + x\n    return s",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       -4,
+       4,
+       5
+      ]
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      [
+       -11,
+       -10,
+       20,
+       16,
+       4
+      ]
+     ],
+     "expected": 19
+    },
+    {
+     "args": [
+      [
+       -16
+      ]
+     ],
+     "expected": -16
+    },
+    {
+     "args": [
+      [
+       -8
+      ]
+     ],
+     "expected": -8
+    },
+    {
+     "args": [
+      [
+       -17,
+       4,
+       -20
+      ]
+     ],
+     "expected": -33
+    },
+    {
+     "args": [
+      [
+       5
+      ]
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      [
+       13,
+       -2,
+       8,
+       11,
+       17,
+       -7,
+       7,
+       -15
+      ]
+     ],
+     "expected": 32
+    },
+    {
+     "args": [
+      [
+       -6,
+       -4,
+       17,
+       -10,
+       7
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "args": [
+      [
+       2,
+       -13,
+       -16
+      ]
+     ],
+     "expected": -27
+    }
+   ]
+  },
+  {
+   "name": "count_peaks",
+   "cat": "list",
+   "desc": "Return how many interior elements are strictly greater than both of their neighbours.",
+   "header": "def count_peaks(xs: list[int]) -> int:\n    ensures result >= 0",
+   "py_signature": "def count_peaks(xs: list[int]) -> int:",
+   "contracts": [
+    "ensures result >= 0"
+   ],
+   "ref_py": "def count_peaks(xs: list[int]) -> int:\n    return sum(1 for i in range(1, len(xs) - 1) if xs[i - 1] < xs[i] > xs[i + 1])",
+   "ref_veri": "def count_peaks(xs: list[int]) -> int:\n    ensures result >= 0\n    let c: int = 0\n    for i in range(1, len(xs) - 1):\n        if xs[i] > xs[i - 1] and xs[i] > xs[i + 1]:\n            c = c + 1\n    return c",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       3,
+       2,
+       4,
+       1
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       1,
+       2
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       2,
+       2,
+       2
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       1,
+       1,
+       4,
+       1
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       2
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       1,
+       2,
+       4,
+       0,
+       0
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       1,
+       2,
+       3,
+       2,
+       5
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       3,
+       4,
+       4,
+       0,
+       0,
+       2,
+       3
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       3,
+       4,
+       3,
+       4,
+       3,
+       4
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       1
+      ]
+     ],
+     "expected": 0
+    }
+   ]
+  },
+  {
+   "name": "last_index_of",
+   "cat": "list",
+   "desc": "Return the index of the last occurrence of v in xs, or -1 if v is not in xs.",
+   "header": "def last_index_of(xs: list[int], v: int) -> int:\n    ensures -1 <= result < len(xs)\n    ensures result == -1 or xs[result] == v",
+   "py_signature": "def last_index_of(xs: list[int], v: int) -> int:",
+   "contracts": [
+    "ensures -1 <= result < len(xs)",
+    "ensures result == -1 or xs[result] == v"
+   ],
+   "ref_py": "def last_index_of(xs: list[int], v: int) -> int:\n    for i in range(len(xs) - 1, -1, -1):\n        if xs[i] == v:\n            return i\n    return -1",
+   "ref_veri": "def last_index_of(xs: list[int], v: int) -> int:\n    ensures -1 <= result < len(xs)\n    ensures result == -1 or xs[result] == v\n    let i: int = len(xs) - 1\n    while i >= 0:\n        if xs[i] == v:\n            return i\n        i = i - 1\n    return -1",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       5,
+       3,
+       5
+      ],
+      5
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       1,
+       2
+      ],
+      9
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [],
+      0
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [
+       0,
+       4,
+       1,
+       4,
+       1,
+       1
+      ],
+      3
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [
+       1
+      ],
+      0
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [
+       1,
+       4,
+       1,
+       4,
+       4,
+       4,
+       5,
+       4
+      ],
+      3
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [
+       5,
+       2,
+       5,
+       3,
+       5,
+       5
+      ],
+      4
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [],
+      2
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [
+       1,
+       5,
+       5,
+       0,
+       1
+      ],
+      3
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [
+       4,
+       5,
+       1
+      ],
+      0
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [
+       1,
+       3
+      ],
+      3
+     ],
+     "expected": 1
+    }
+   ]
+  }
+ ],
+ "test": [
+  {
+   "name": "sum_to",
+   "cat": "arith",
+   "desc": "Return the sum 1 + 2 + ... + n (0 when n is 0).",
+   "header": "def sum_to(n: int) -> int:\n    requires n >= 0\n    ensures result == n * (n + 1) // 2",
+   "py_signature": "def sum_to(n: int) -> int:",
+   "contracts": [
+    "requires n >= 0",
+    "ensures result == n * (n + 1) // 2"
+   ],
+   "ref_py": "def sum_to(n: int) -> int:\n    return n * (n + 1) // 2",
+   "ref_veri": "def sum_to(n: int) -> int:\n    requires n >= 0\n    ensures result == n * (n + 1) // 2\n    let s: int = 0\n    for i in range(1, n + 1):\n        s = s + i\n    return s",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      0
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      4
+     ],
+     "expected": 10
+    },
+    {
+     "args": [
+      100
+     ],
+     "expected": 5050
+    },
+    {
+     "args": [
+      99
+     ],
+     "expected": 4950
+    },
+    {
+     "args": [
+      492
+     ],
+     "expected": 121278
+    },
+    {
+     "args": [
+      496
+     ],
+     "expected": 123256
+    },
+    {
+     "args": [
+      94
+     ],
+     "expected": 4465
+    },
+    {
+     "args": [
+      367
+     ],
+     "expected": 67528
+    },
+    {
+     "args": [
+      63
+     ],
+     "expected": 2016
+    },
+    {
+     "args": [
+      245
+     ],
+     "expected": 30135
+    },
+    {
+     "args": [
+      107
+     ],
+     "expected": 5778
+    }
+   ]
+  },
+  {
+   "name": "gcd",
+   "cat": "arith",
+   "desc": "Return the greatest common divisor of a and b.",
+   "header": "def gcd(a: int, b: int) -> int:\n    requires a >= 0 and b >= 0 and a + b > 0\n    ensures result > 0 and a % result == 0 and b % result == 0",
+   "py_signature": "def gcd(a: int, b: int) -> int:",
+   "contracts": [
+    "requires a >= 0 and b >= 0 and a + b > 0",
+    "ensures result > 0 and a % result == 0 and b % result == 0"
+   ],
+   "ref_py": "def gcd(a: int, b: int) -> int:\n    while b != 0:\n        a, b = b, a % b\n    return a",
+   "ref_veri": "def gcd(a: int, b: int) -> int:\n    requires a >= 0 and b >= 0 and a + b > 0\n    ensures result > 0 and a % result == 0 and b % result == 0\n    while b != 0:\n        let t: int = a % b\n        a = b\n        b = t\n    return a",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      12,
+      18
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      7,
+      0
+     ],
+     "expected": 7
+    },
+    {
+     "args": [
+      17,
+      5
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      54,
+      13
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      57,
+      43
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      37,
+      52
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      60,
+      26
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      37,
+      17
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      28,
+      31
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      42,
+      41
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      44,
+      58
+     ],
+     "expected": 2
+    }
+   ]
+  },
+  {
+   "name": "sum_of_squares",
+   "cat": "arith",
+   "desc": "Return 1*1 + 2*2 + ... + n*n (0 when n is 0).",
+   "header": "def sum_of_squares(n: int) -> int:\n    requires 0 <= n <= 1000\n    ensures result >= 0",
+   "py_signature": "def sum_of_squares(n: int) -> int:",
+   "contracts": [
+    "requires 0 <= n <= 1000",
+    "ensures result >= 0"
+   ],
+   "ref_py": "def sum_of_squares(n: int) -> int:\n    return sum(i * i for i in range(1, n + 1))",
+   "ref_veri": "def sum_of_squares(n: int) -> int:\n    requires 0 <= n <= 1000\n    ensures result >= 0\n    let s: int = 0\n    for i in range(1, n + 1):\n        s = s + i * i\n    return s",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      0
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      3
+     ],
+     "expected": 14
+    },
+    {
+     "args": [
+      10
+     ],
+     "expected": 385
+    },
+    {
+     "args": [
+      79
+     ],
+     "expected": 167480
+    },
+    {
+     "args": [
+      166
+     ],
+     "expected": 1538571
+    },
+    {
+     "args": [
+      91
+     ],
+     "expected": 255346
+    },
+    {
+     "args": [
+      99
+     ],
+     "expected": 328350
+    },
+    {
+     "args": [
+      168
+     ],
+     "expected": 1594684
+    },
+    {
+     "args": [
+      64
+     ],
+     "expected": 89440
+    },
+    {
+     "args": [
+      39
+     ],
+     "expected": 20540
+    },
+    {
+     "args": [
+      143
+     ],
+     "expected": 984984
+    }
+   ]
+  },
+  {
+   "name": "is_perfect",
+   "cat": "arith",
+   "desc": "Return True if n equals the sum of its proper divisors (divisors smaller than n), e.g. 6 = 1 + 2 + 3.",
+   "header": "def is_perfect(n: int) -> bool:\n    requires n >= 1",
+   "py_signature": "def is_perfect(n: int) -> bool:",
+   "contracts": [
+    "requires n >= 1"
+   ],
+   "ref_py": "def is_perfect(n: int) -> bool:\n    return sum(d for d in range(1, n) if n % d == 0) == n",
+   "ref_veri": "def is_perfect(n: int) -> bool:\n    requires n >= 1\n    let s: int = 0\n    for d in range(1, n):\n        if n % d == 0:\n            s = s + d\n    return s == n",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      6
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      28
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      12
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      1
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      123
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      391
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      489
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      247
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      181
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      313
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      148
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      345
+     ],
+     "expected": false
+    }
+   ]
+  },
+  {
+   "name": "is_prime",
+   "cat": "arith",
+   "desc": "Return True if n is a prime number, False otherwise.",
+   "header": "def is_prime(n: int) -> bool:\n    requires n >= 0",
+   "py_signature": "def is_prime(n: int) -> bool:",
+   "contracts": [
+    "requires n >= 0"
+   ],
+   "ref_py": "def is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True",
+   "ref_veri": "def is_prime(n: int) -> bool:\n    requires n >= 0\n    if n < 2:\n        return False\n    let d: int = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d = d + 1\n    return True",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      1
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      2
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      15
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      97
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      174
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      18
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      6
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      31
+     ],
+     "expected": true
+    },
+    {
+     "args": [
+      162
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      48
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      155
+     ],
+     "expected": false
+    },
+    {
+     "args": [
+      147
+     ],
+     "expected": false
+    }
+   ]
+  },
+  {
+   "name": "abs_diff",
+   "cat": "arith",
+   "desc": "Return the absolute difference between a and b.",
+   "header": "def abs_diff(a: int, b: int) -> int:\n    ensures result >= 0",
+   "py_signature": "def abs_diff(a: int, b: int) -> int:",
+   "contracts": [
+    "ensures result >= 0"
+   ],
+   "ref_py": "def abs_diff(a: int, b: int) -> int:\n    return abs(a - b)",
+   "ref_veri": "def abs_diff(a: int, b: int) -> int:\n    ensures result >= 0\n    if a > b:\n        return a - b\n    return b - a",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      3,
+      8
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      -2,
+      -7
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      5,
+      5
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      4,
+      6
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      -18,
+      -4
+     ],
+     "expected": 14
+    },
+    {
+     "args": [
+      12,
+      11
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      5,
+      -1
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      10,
+      2
+     ],
+     "expected": 8
+    },
+    {
+     "args": [
+      17,
+      -7
+     ],
+     "expected": 24
+    },
+    {
+     "args": [
+      12,
+      -12
+     ],
+     "expected": 24
+    },
+    {
+     "args": [
+      -2,
+      -12
+     ],
+     "expected": 10
+    }
+   ]
+  },
+  {
+   "name": "count_divisors",
+   "cat": "arith",
+   "desc": "Return the number of positive divisors of n.",
+   "header": "def count_divisors(n: int) -> int:\n    requires n >= 1\n    ensures 1 <= result <= n",
+   "py_signature": "def count_divisors(n: int) -> int:",
+   "contracts": [
+    "requires n >= 1",
+    "ensures 1 <= result <= n"
+   ],
+   "ref_py": "def count_divisors(n: int) -> int:\n    return sum(1 for d in range(1, n + 1) if n % d == 0)",
+   "ref_veri": "def count_divisors(n: int) -> int:\n    requires n >= 1\n    ensures 1 <= result <= n\n    let c: int = 0\n    for d in range(1, n + 1):\n        if n % d == 0:\n            c = c + 1\n    return c",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      1
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      12
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      13
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      61
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      227
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      90
+     ],
+     "expected": 12
+    },
+    {
+     "args": [
+      7
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      242
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      210
+     ],
+     "expected": 16
+    },
+    {
+     "args": [
+      292
+     ],
+     "expected": 6
+    },
+    {
+     "args": [
+      261
+     ],
+     "expected": 6
+    }
+   ]
+  },
+  {
+   "name": "fizzbuzz_code",
+   "cat": "cond",
+   "desc": "Return 3 if n is divisible by both 3 and 5, 2 if only by 5, 1 if only by 3, and 0 otherwise.",
+   "header": "def fizzbuzz_code(n: int) -> int:\n    requires n >= 1\n    ensures 0 <= result <= 3",
+   "py_signature": "def fizzbuzz_code(n: int) -> int:",
+   "contracts": [
+    "requires n >= 1",
+    "ensures 0 <= result <= 3"
+   ],
+   "ref_py": "def fizzbuzz_code(n: int) -> int:\n    if n % 15 == 0:\n        return 3\n    if n % 5 == 0:\n        return 2\n    if n % 3 == 0:\n        return 1\n    return 0",
+   "ref_veri": "def fizzbuzz_code(n: int) -> int:\n    requires n >= 1\n    ensures 0 <= result <= 3\n    if n % 15 == 0:\n        return 3\n    if n % 5 == 0:\n        return 2\n    if n % 3 == 0:\n        return 1\n    return 0",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      15
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      10
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      9
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      7
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      96
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      54
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      84
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      11
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      1
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      77
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      25
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      90
+     ],
+     "expected": 3
+    }
+   ]
+  },
+  {
+   "name": "triangle_kind",
+   "cat": "cond",
+   "desc": "Given three side lengths, return 0 if they cannot form a triangle (some side >= sum of the other two), 3 if all sides are equal, 2 if exactly two are equal, 1 otherwise.",
+   "header": "def triangle_kind(a: int, b: int, c: int) -> int:\n    requires a > 0 and b > 0 and c > 0\n    ensures 0 <= result <= 3",
+   "py_signature": "def triangle_kind(a: int, b: int, c: int) -> int:",
+   "contracts": [
+    "requires a > 0 and b > 0 and c > 0",
+    "ensures 0 <= result <= 3"
+   ],
+   "ref_py": "def triangle_kind(a: int, b: int, c: int) -> int:\n    if a >= b + c or b >= a + c or c >= a + b:\n        return 0\n    if a == b == c:\n        return 3\n    if a == b or b == c or a == c:\n        return 2\n    return 1",
+   "ref_veri": "def triangle_kind(a: int, b: int, c: int) -> int:\n    requires a > 0 and b > 0 and c > 0\n    ensures 0 <= result <= 3\n    if a >= b + c or b >= a + c or c >= a + b:\n        return 0\n    if a == b and b == c:\n        return 3\n    if a == b or b == c or a == c:\n        return 2\n    return 1",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      3,
+      3,
+      3
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      3,
+      3,
+      5
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      3,
+      4,
+      5
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      1,
+      2,
+      3
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      6,
+      2,
+      3
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      5,
+      1,
+      1
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      1,
+      4,
+      5
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      6,
+      6,
+      1
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      8,
+      8,
+      7
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      6,
+      3,
+      4
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      7,
+      5,
+      1
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      6,
+      6,
+      6
+     ],
+     "expected": 3
+    }
+   ]
+  },
+  {
+   "name": "ticket_price",
+   "cat": "cond",
+   "desc": "Return a ticket price: 0 for age < 3, 5 for age < 12, 12 for age >= 65, 10 otherwise; students (student = True) aged 12 to 25 inclusive pay 7.",
+   "header": "def ticket_price(age: int, student: bool) -> int:\n    requires 0 <= age <= 120\n    ensures 0 <= result <= 12",
+   "py_signature": "def ticket_price(age: int, student: bool) -> int:",
+   "contracts": [
+    "requires 0 <= age <= 120",
+    "ensures 0 <= result <= 12"
+   ],
+   "ref_py": "def ticket_price(age: int, student: bool) -> int:\n    if age < 3:\n        return 0\n    if age < 12:\n        return 5\n    if student and age <= 25:\n        return 7\n    if age >= 65:\n        return 12\n    return 10",
+   "ref_veri": "def ticket_price(age: int, student: bool) -> int:\n    requires 0 <= age <= 120\n    ensures 0 <= result <= 12\n    if age < 3:\n        return 0\n    if age < 12:\n        return 5\n    if student and age <= 25:\n        return 7\n    if age >= 65:\n        return 12\n    return 10",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      2,
+      false
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      8,
+      true
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      20,
+      true
+     ],
+     "expected": 7
+    },
+    {
+     "args": [
+      20,
+      false
+     ],
+     "expected": 10
+    },
+    {
+     "args": [
+      70,
+      false
+     ],
+     "expected": 12
+    },
+    {
+     "args": [
+      106,
+      true
+     ],
+     "expected": 12
+    },
+    {
+     "args": [
+      53,
+      true
+     ],
+     "expected": 10
+    },
+    {
+     "args": [
+      71,
+      false
+     ],
+     "expected": 12
+    },
+    {
+     "args": [
+      60,
+      true
+     ],
+     "expected": 10
+    },
+    {
+     "args": [
+      102,
+      false
+     ],
+     "expected": 12
+    },
+    {
+     "args": [
+      43,
+      true
+     ],
+     "expected": 10
+    },
+    {
+     "args": [
+      14,
+      false
+     ],
+     "expected": 10
+    },
+    {
+     "args": [
+      54,
+      true
+     ],
+     "expected": 10
+    }
+   ]
+  },
+  {
+   "name": "binary_search",
+   "cat": "list",
+   "desc": "xs is sorted in non-decreasing order. Return an index i such that xs[i] == v, or -1 if v is not in xs.",
+   "header": "def binary_search(xs: list[int], v: int) -> int:\n    requires all(xs[i] <= xs[i + 1] for i in range(len(xs) - 1))\n    ensures -1 <= result < len(xs)\n    ensures result == -1 or xs[result] == v\n    ensures result != -1 or v not in xs",
+   "py_signature": "def binary_search(xs: list[int], v: int) -> int:",
+   "contracts": [
+    "requires all(xs[i] <= xs[i + 1] for i in range(len(xs) - 1))",
+    "ensures -1 <= result < len(xs)",
+    "ensures result == -1 or xs[result] == v",
+    "ensures result != -1 or v not in xs"
+   ],
+   "ref_py": "def binary_search(xs: list[int], v: int) -> int:\n    lo, hi = 0, len(xs) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if xs[mid] == v:\n            return mid\n        if xs[mid] < v:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1",
+   "ref_veri": "def binary_search(xs: list[int], v: int) -> int:\n    requires all(xs[i] <= xs[i + 1] for i in range(len(xs) - 1))\n    ensures -1 <= result < len(xs)\n    ensures result == -1 or xs[result] == v\n    ensures result != -1 or v not in xs\n    let lo: int = 0\n    let hi: int = len(xs) - 1\n    while lo <= hi:\n        let mid: int = (lo + hi) // 2\n        if xs[mid] == v:\n            return mid\n        if xs[mid] < v:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       3,
+       5,
+       7
+      ],
+      5
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       1,
+       3
+      ],
+      2
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [],
+      4
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [],
+      6
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [
+       3,
+       4,
+       4,
+       5,
+       8,
+       9
+      ],
+      7
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [
+       0,
+       1,
+       2,
+       3,
+       5,
+       6,
+       8
+      ],
+      7
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [
+       0,
+       1,
+       1,
+       2,
+       3,
+       4
+      ],
+      2
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      [
+       0,
+       1,
+       3,
+       5,
+       6,
+       8,
+       8
+      ],
+      7
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [
+       4,
+       6,
+       6,
+       7
+      ],
+      0
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [
+       5,
+       8
+      ],
+      3
+     ],
+     "expected": -1
+    },
+    {
+     "args": [
+      [
+       2,
+       3,
+       4
+      ],
+      2
+     ],
+     "expected": 0
+    }
+   ]
+  },
+  {
+   "name": "nth_smallest",
+   "cat": "list",
+   "desc": "Return the k-th smallest element of xs, counting from 0 and counting duplicates.",
+   "header": "def nth_smallest(xs: list[int], k: int) -> int:\n    requires 0 <= k < len(xs)\n    ensures result in xs",
+   "py_signature": "def nth_smallest(xs: list[int], k: int) -> int:",
+   "contracts": [
+    "requires 0 <= k < len(xs)",
+    "ensures result in xs"
+   ],
+   "ref_py": "def nth_smallest(xs: list[int], k: int) -> int:\n    return sorted(xs)[k]",
+   "ref_veri": "def nth_smallest(xs: list[int], k: int) -> int:\n    requires 0 <= k < len(xs)\n    ensures result in xs\n    return sorted(xs)[k]",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       5,
+       1,
+       4
+      ],
+      0
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       5,
+       1,
+       4
+      ],
+      2
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      [
+       2,
+       2,
+       1
+      ],
+      1
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       5,
+       12,
+       0
+      ],
+      2
+     ],
+     "expected": 12
+    },
+    {
+     "args": [
+      [
+       -11,
+       -11
+      ],
+      0
+     ],
+     "expected": -11
+    },
+    {
+     "args": [
+      [
+       16,
+       -13,
+       -16,
+       13,
+       -3,
+       16,
+       -1
+      ],
+      5
+     ],
+     "expected": 16
+    },
+    {
+     "args": [
+      [
+       5,
+       17,
+       0,
+       19,
+       9,
+       12,
+       2,
+       -6
+      ],
+      0
+     ],
+     "expected": -6
+    },
+    {
+     "args": [
+      [
+       -10,
+       -18,
+       10,
+       13,
+       -10,
+       4
+      ],
+      4
+     ],
+     "expected": 10
+    },
+    {
+     "args": [
+      [
+       -7,
+       -19,
+       9,
+       19,
+       18,
+       -9,
+       19,
+       8
+      ],
+      5
+     ],
+     "expected": 18
+    },
+    {
+     "args": [
+      [
+       3,
+       4,
+       -2,
+       -5
+      ],
+      3
+     ],
+     "expected": 4
+    },
+    {
+     "args": [
+      [
+       -5,
+       14,
+       17,
+       3,
+       9
+      ],
+      3
+     ],
+     "expected": 14
+    }
+   ]
+  },
+  {
+   "name": "longest_increasing_run",
+   "cat": "list",
+   "desc": "Return the length of the longest contiguous strictly increasing run in xs (0 for an empty list).",
+   "header": "def longest_increasing_run(xs: list[int]) -> int:\n    ensures 0 <= result <= len(xs)\n    ensures len(xs) == 0 or result >= 1",
+   "py_signature": "def longest_increasing_run(xs: list[int]) -> int:",
+   "contracts": [
+    "ensures 0 <= result <= len(xs)",
+    "ensures len(xs) == 0 or result >= 1"
+   ],
+   "ref_py": "def longest_increasing_run(xs: list[int]) -> int:\n    if not xs:\n        return 0\n    best = cur = 1\n    for i in range(1, len(xs)):\n        cur = cur + 1 if xs[i] > xs[i - 1] else 1\n        best = max(best, cur)\n    return best",
+   "ref_veri": "def longest_increasing_run(xs: list[int]) -> int:\n    ensures 0 <= result <= len(xs)\n    ensures len(xs) == 0 or result >= 1\n    if len(xs) == 0:\n        return 0\n    let best: int = 1\n    let cur: int = 1\n    for i in range(1, len(xs)):\n        if xs[i] > xs[i - 1]:\n            cur = cur + 1\n        else:\n            cur = 1\n        best = max(best, cur)\n    return best",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       0,
+       3,
+       4,
+       5
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       3,
+       3
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       2,
+       5
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       2,
+       4,
+       5,
+       1,
+       3,
+       5,
+       5,
+       4
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      [
+       1,
+       3,
+       2,
+       3
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       4,
+       2,
+       3,
+       3,
+       6,
+       0,
+       5
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       1,
+       0
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       0,
+       5,
+       6,
+       5,
+       5,
+       1,
+       4,
+       5
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      [
+       0,
+       2,
+       5,
+       5,
+       4,
+       1,
+       3,
+       0
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      [
+       2
+      ]
+     ],
+     "expected": 1
+    }
+   ]
+  },
+  {
+   "name": "interleave",
+   "cat": "list",
+   "desc": "Interleave two lists of the same length: [xs[0], ys[0], xs[1], ys[1], ...].",
+   "header": "def interleave(xs: list[int], ys: list[int]) -> list[int]:\n    requires len(xs) == len(ys)\n    ensures len(result) == 2 * len(xs)",
+   "py_signature": "def interleave(xs: list[int], ys: list[int]) -> list[int]:",
+   "contracts": [
+    "requires len(xs) == len(ys)",
+    "ensures len(result) == 2 * len(xs)"
+   ],
+   "ref_py": "def interleave(xs: list[int], ys: list[int]) -> list[int]:\n    out = []\n    for a, b in zip(xs, ys):\n        out += [a, b]\n    return out",
+   "ref_veri": "def interleave(xs: list[int], ys: list[int]) -> list[int]:\n    requires len(xs) == len(ys)\n    ensures len(result) == 2 * len(xs)\n    let out: list[int] = []\n    for i in range(len(xs)):\n        out.append(xs[i])\n        out.append(ys[i])\n    return out",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2
+      ],
+      [
+       8,
+       9
+      ]
+     ],
+     "expected": [
+      1,
+      8,
+      2,
+      9
+     ]
+    },
+    {
+     "args": [
+      [],
+      []
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       -13,
+       12,
+       8
+      ],
+      [
+       -9,
+       9,
+       15
+      ]
+     ],
+     "expected": [
+      -13,
+      -9,
+      12,
+      9,
+      8,
+      15
+     ]
+    },
+    {
+     "args": [
+      [
+       -12,
+       6
+      ],
+      [
+       4,
+       -15
+      ]
+     ],
+     "expected": [
+      -12,
+      4,
+      6,
+      -15
+     ]
+    },
+    {
+     "args": [
+      [
+       10,
+       -11,
+       -6
+      ],
+      [
+       -2,
+       3,
+       11
+      ]
+     ],
+     "expected": [
+      10,
+      -2,
+      -11,
+      3,
+      -6,
+      11
+     ]
+    },
+    {
+     "args": [
+      [
+       13,
+       -8
+      ],
+      [
+       -9,
+       13
+      ]
+     ],
+     "expected": [
+      13,
+      -9,
+      -8,
+      13
+     ]
+    },
+    {
+     "args": [
+      [
+       18,
+       17,
+       7,
+       -11
+      ],
+      [
+       11,
+       16,
+       -7,
+       18
+      ]
+     ],
+     "expected": [
+      18,
+      11,
+      17,
+      16,
+      7,
+      -7,
+      -11,
+      18
+     ]
+    },
+    {
+     "args": [
+      [
+       -9
+      ],
+      [
+       5
+      ]
+     ],
+     "expected": [
+      -9,
+      5
+     ]
+    },
+    {
+     "args": [
+      [
+       14,
+       6,
+       -13,
+       -15
+      ],
+      [
+       9,
+       0,
+       -9,
+       -2
+      ]
+     ],
+     "expected": [
+      14,
+      9,
+      6,
+      0,
+      -13,
+      -9,
+      -15,
+      -2
+     ]
+    },
+    {
+     "args": [
+      [
+       13
+      ],
+      [
+       -4
+      ]
+     ],
+     "expected": [
+      13,
+      -4
+     ]
+    }
+   ]
+  },
+  {
+   "name": "reverse_list",
+   "cat": "list",
+   "desc": "Return a new list with the elements of xs in reverse order.",
+   "header": "def reverse_list(xs: list[int]) -> list[int]:\n    ensures len(result) == len(xs)",
+   "py_signature": "def reverse_list(xs: list[int]) -> list[int]:",
+   "contracts": [
+    "ensures len(result) == len(xs)"
+   ],
+   "ref_py": "def reverse_list(xs: list[int]) -> list[int]:\n    return xs[::-1]",
+   "ref_veri": "def reverse_list(xs: list[int]) -> list[int]:\n    ensures len(result) == len(xs)\n    let r: list[int] = []\n    let i: int = len(xs) - 1\n    while i >= 0:\n        r.append(xs[i])\n        i = i - 1\n    return r",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "expected": [
+      3,
+      2,
+      1
+     ]
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       5
+      ]
+     ],
+     "expected": [
+      5
+     ]
+    },
+    {
+     "args": [
+      [
+       -19,
+       13,
+       16,
+       16
+      ]
+     ],
+     "expected": [
+      16,
+      16,
+      13,
+      -19
+     ]
+    },
+    {
+     "args": [
+      [
+       -6,
+       -15,
+       20
+      ]
+     ],
+     "expected": [
+      20,
+      -15,
+      -6
+     ]
+    },
+    {
+     "args": [
+      [
+       13,
+       6,
+       12,
+       -1,
+       -13,
+       -11,
+       7,
+       16
+      ]
+     ],
+     "expected": [
+      16,
+      7,
+      -11,
+      -13,
+      -1,
+      12,
+      6,
+      13
+     ]
+    },
+    {
+     "args": [
+      [
+       -15,
+       -14,
+       6,
+       -16,
+       -14,
+       6
+      ]
+     ],
+     "expected": [
+      6,
+      -14,
+      -16,
+      6,
+      -14,
+      -15
+     ]
+    },
+    {
+     "args": [
+      [
+       -19,
+       8
+      ]
+     ],
+     "expected": [
+      8,
+      -19
+     ]
+    },
+    {
+     "args": [
+      [
+       6,
+       -19,
+       11,
+       0,
+       -4,
+       -15
+      ]
+     ],
+     "expected": [
+      -15,
+      -4,
+      0,
+      11,
+      -19,
+      6
+     ]
+    },
+    {
+     "args": [
+      [
+       -16,
+       -13,
+       2,
+       -19,
+       2
+      ]
+     ],
+     "expected": [
+      2,
+      -19,
+      2,
+      -13,
+      -16
+     ]
+    },
+    {
+     "args": [
+      [
+       -9,
+       -20,
+       -6,
+       3,
+       -16
+      ]
+     ],
+     "expected": [
+      -16,
+      3,
+      -6,
+      -20,
+      -9
+     ]
+    }
+   ]
+  },
+  {
+   "name": "merge_sorted",
+   "cat": "list",
+   "desc": "Merge two lists that are each sorted in non-decreasing order into one sorted list.",
+   "header": "def merge_sorted(xs: list[int], ys: list[int]) -> list[int]:\n    requires all(xs[i] <= xs[i + 1] for i in range(len(xs) - 1))\n    requires all(ys[i] <= ys[i + 1] for i in range(len(ys) - 1))\n    ensures len(result) == len(xs) + len(ys)\n    ensures all(result[i] <= result[i + 1] for i in range(len(result) - 1))",
+   "py_signature": "def merge_sorted(xs: list[int], ys: list[int]) -> list[int]:",
+   "contracts": [
+    "requires all(xs[i] <= xs[i + 1] for i in range(len(xs) - 1))",
+    "requires all(ys[i] <= ys[i + 1] for i in range(len(ys) - 1))",
+    "ensures len(result) == len(xs) + len(ys)",
+    "ensures all(result[i] <= result[i + 1] for i in range(len(result) - 1))"
+   ],
+   "ref_py": "def merge_sorted(xs: list[int], ys: list[int]) -> list[int]:\n    i = j = 0\n    out = []\n    while i < len(xs) and j < len(ys):\n        if xs[i] <= ys[j]:\n            out.append(xs[i]); i += 1\n        else:\n            out.append(ys[j]); j += 1\n    return out + xs[i:] + ys[j:]",
+   "ref_veri": "def merge_sorted(xs: list[int], ys: list[int]) -> list[int]:\n    requires all(xs[i] <= xs[i + 1] for i in range(len(xs) - 1))\n    requires all(ys[i] <= ys[i + 1] for i in range(len(ys) - 1))\n    ensures len(result) == len(xs) + len(ys)\n    ensures all(result[i] <= result[i + 1] for i in range(len(result) - 1))\n    let i: int = 0\n    let j: int = 0\n    let out: list[int] = []\n    while i < len(xs) and j < len(ys):\n        if xs[i] <= ys[j]:\n            out.append(xs[i])\n            i = i + 1\n        else:\n            out.append(ys[j])\n            j = j + 1\n    return out + xs[i:] + ys[j:]",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       4,
+       6
+      ],
+      [
+       2,
+       3,
+       7
+      ]
+     ],
+     "expected": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "args": [
+      [],
+      [
+       1,
+       2
+      ]
+     ],
+     "expected": [
+      1,
+      2
+     ]
+    },
+    {
+     "args": [
+      [
+       5
+      ],
+      []
+     ],
+     "expected": [
+      5
+     ]
+    },
+    {
+     "args": [
+      [
+       10,
+       11
+      ],
+      [
+       -15,
+       -12,
+       -8,
+       -4,
+       0,
+       0,
+       5,
+       18
+      ]
+     ],
+     "expected": [
+      -15,
+      -12,
+      -8,
+      -4,
+      0,
+      0,
+      5,
+      10,
+      11,
+      18
+     ]
+    },
+    {
+     "args": [
+      [
+       -18,
+       -17,
+       -7,
+       4
+      ],
+      [
+       -6,
+       -5,
+       -4,
+       1,
+       8
+      ]
+     ],
+     "expected": [
+      -18,
+      -17,
+      -7,
+      -6,
+      -5,
+      -4,
+      1,
+      4,
+      8
+     ]
+    },
+    {
+     "args": [
+      [
+       -19,
+       -10,
+       -1,
+       2,
+       16
+      ],
+      [
+       -19,
+       -17,
+       -17,
+       -11,
+       2,
+       11,
+       20,
+       20
+      ]
+     ],
+     "expected": [
+      -19,
+      -19,
+      -17,
+      -17,
+      -11,
+      -10,
+      -1,
+      2,
+      2,
+      11,
+      16,
+      20,
+      20
+     ]
+    },
+    {
+     "args": [
+      [],
+      [
+       -20,
+       -18,
+       -6
+      ]
+     ],
+     "expected": [
+      -20,
+      -18,
+      -6
+     ]
+    },
+    {
+     "args": [
+      [
+       -17,
+       -16,
+       -12,
+       2,
+       7
+      ],
+      [
+       -11,
+       7,
+       8
+      ]
+     ],
+     "expected": [
+      -17,
+      -16,
+      -12,
+      -11,
+      2,
+      7,
+      7,
+      8
+     ]
+    },
+    {
+     "args": [
+      [
+       -9,
+       -1,
+       1,
+       4,
+       6
+      ],
+      []
+     ],
+     "expected": [
+      -9,
+      -1,
+      1,
+      4,
+      6
+     ]
+    },
+    {
+     "args": [
+      [
+       -18,
+       -4,
+       9,
+       14,
+       14,
+       16
+      ],
+      [
+       6
+      ]
+     ],
+     "expected": [
+      -18,
+      -4,
+      6,
+      9,
+      14,
+      14,
+      16
+     ]
+    },
+    {
+     "args": [
+      [
+       -20,
+       -12,
+       -10,
+       12,
+       12,
+       19
+      ],
+      [
+       -15,
+       1
+      ]
+     ],
+     "expected": [
+      -20,
+      -15,
+      -12,
+      -10,
+      1,
+      12,
+      12,
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "name": "min_index",
+   "cat": "list",
+   "desc": "Return the index of the smallest element of the non-empty list xs (the first one if there are ties).",
+   "header": "def min_index(xs: list[int]) -> int:\n    requires len(xs) > 0\n    ensures 0 <= result < len(xs)\n    ensures all(xs[result] <= x for x in xs)",
+   "py_signature": "def min_index(xs: list[int]) -> int:",
+   "contracts": [
+    "requires len(xs) > 0",
+    "ensures 0 <= result < len(xs)",
+    "ensures all(xs[result] <= x for x in xs)"
+   ],
+   "ref_py": "def min_index(xs: list[int]) -> int:\n    return xs.index(min(xs))",
+   "ref_veri": "def min_index(xs: list[int]) -> int:\n    requires len(xs) > 0\n    ensures 0 <= result < len(xs)\n    ensures all(xs[result] <= x for x in xs)\n    let best: int = 0\n    for i in range(1, len(xs)):\n        if xs[i] < xs[best]:\n            best = i\n    return best",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       4,
+       2,
+       7,
+       2
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       5
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       9,
+       8,
+       7
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       -16,
+       -15,
+       13,
+       -18,
+       -16,
+       -6,
+       -12,
+       -18
+      ]
+     ],
+     "expected": 3
+    },
+    {
+     "args": [
+      [
+       -20,
+       8,
+       1,
+       -10,
+       -11
+      ]
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       3,
+       12,
+       4,
+       13,
+       12,
+       -18,
+       16,
+       -15
+      ]
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      [
+       7,
+       -7
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       14,
+       18,
+       6,
+       10,
+       4
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "args": [
+      [
+       -19,
+       -20,
+       -9,
+       -1
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       1,
+       -16,
+       11,
+       -4,
+       -1
+      ]
+     ],
+     "expected": 1
+    },
+    {
+     "args": [
+      [
+       4,
+       4,
+       -17,
+       -10,
+       -12,
+       -5,
+       -2
+      ]
+     ],
+     "expected": 2
+    }
+   ]
+  },
+  {
+   "name": "rotate_left",
+   "cat": "list",
+   "desc": "Rotate xs to the left by k positions (k may be larger than the length), e.g. [1,2,3,4] with k=1 gives [2,3,4,1].",
+   "header": "def rotate_left(xs: list[int], k: int) -> list[int]:\n    requires k >= 0\n    ensures len(result) == len(xs)",
+   "py_signature": "def rotate_left(xs: list[int], k: int) -> list[int]:",
+   "contracts": [
+    "requires k >= 0",
+    "ensures len(result) == len(xs)"
+   ],
+   "ref_py": "def rotate_left(xs: list[int], k: int) -> list[int]:\n    if not xs:\n        return []\n    k %= len(xs)\n    return xs[k:] + xs[:k]",
+   "ref_veri": "def rotate_left(xs: list[int], k: int) -> list[int]:\n    requires k >= 0\n    ensures len(result) == len(xs)\n    if len(xs) == 0:\n        return []\n    let s: int = k % len(xs)\n    return xs[s:] + xs[:s]",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      1
+     ],
+     "expected": [
+      2,
+      3,
+      4,
+      1
+     ]
+    },
+    {
+     "args": [
+      [
+       1,
+       2,
+       3
+      ],
+      5
+     ],
+     "expected": [
+      3,
+      1,
+      2
+     ]
+    },
+    {
+     "args": [
+      [],
+      2
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       -2,
+       17,
+       -10,
+       -12,
+       -20,
+       15,
+       12
+      ],
+      5
+     ],
+     "expected": [
+      15,
+      12,
+      -2,
+      17,
+      -10,
+      -12,
+      -20
+     ]
+    },
+    {
+     "args": [
+      [
+       17,
+       20,
+       -19,
+       -12,
+       5
+      ],
+      2
+     ],
+     "expected": [
+      -19,
+      -12,
+      5,
+      17,
+      20
+     ]
+    },
+    {
+     "args": [
+      [
+       12,
+       -16
+      ],
+      2
+     ],
+     "expected": [
+      12,
+      -16
+     ]
+    },
+    {
+     "args": [
+      [
+       11,
+       16,
+       -7
+      ],
+      3
+     ],
+     "expected": [
+      11,
+      16,
+      -7
+     ]
+    },
+    {
+     "args": [
+      [
+       -6,
+       4
+      ],
+      5
+     ],
+     "expected": [
+      4,
+      -6
+     ]
+    },
+    {
+     "args": [
+      [
+       20,
+       11
+      ],
+      1
+     ],
+     "expected": [
+      11,
+      20
+     ]
+    },
+    {
+     "args": [
+      [],
+      8
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       11,
+       9,
+       -1,
+       -20,
+       -6
+      ],
+      8
+     ],
+     "expected": [
+      -20,
+      -6,
+      11,
+      9,
+      -1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "second_largest",
+   "cat": "list",
+   "desc": "Return the second largest element of xs, counting duplicates (for [5, 5, 1] the answer is 5).",
+   "header": "def second_largest(xs: list[int]) -> int:\n    requires len(xs) >= 2\n    ensures result in xs",
+   "py_signature": "def second_largest(xs: list[int]) -> int:",
+   "contracts": [
+    "requires len(xs) >= 2",
+    "ensures result in xs"
+   ],
+   "ref_py": "def second_largest(xs: list[int]) -> int:\n    return sorted(xs)[-2]",
+   "ref_veri": "def second_largest(xs: list[int]) -> int:\n    requires len(xs) >= 2\n    ensures result in xs\n    let s: list[int] = sorted(xs)\n    return s[len(s) - 2]",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       3,
+       2
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      [
+       5,
+       5,
+       1
+      ]
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      [
+       -1,
+       -2
+      ]
+     ],
+     "expected": -2
+    },
+    {
+     "args": [
+      [
+       -15,
+       5,
+       -20,
+       3,
+       -18,
+       -13,
+       19
+      ]
+     ],
+     "expected": 5
+    },
+    {
+     "args": [
+      [
+       -3,
+       20
+      ]
+     ],
+     "expected": -3
+    },
+    {
+     "args": [
+      [
+       -2,
+       -6,
+       -11,
+       16,
+       -2,
+       -8,
+       -14
+      ]
+     ],
+     "expected": -2
+    },
+    {
+     "args": [
+      [
+       9,
+       1,
+       4,
+       -10,
+       1
+      ]
+     ],
+     "expected": 4
+    },
+    {
+     "args": [
+      [
+       7,
+       -11,
+       8,
+       -11,
+       13
+      ]
+     ],
+     "expected": 8
+    },
+    {
+     "args": [
+      [
+       -12,
+       -7,
+       -9,
+       8
+      ]
+     ],
+     "expected": -7
+    },
+    {
+     "args": [
+      [
+       4,
+       7,
+       11,
+       4
+      ]
+     ],
+     "expected": 7
+    },
+    {
+     "args": [
+      [
+       -6,
+       -8,
+       8,
+       -7,
+       17,
+       -17,
+       4
+      ]
+     ],
+     "expected": 8
+    }
+   ]
+  },
+  {
+   "name": "sort_desc",
+   "cat": "list",
+   "desc": "Return the elements of xs sorted from largest to smallest.",
+   "header": "def sort_desc(xs: list[int]) -> list[int]:\n    ensures len(result) == len(xs)\n    ensures all(result[i] >= result[i + 1] for i in range(len(result) - 1))",
+   "py_signature": "def sort_desc(xs: list[int]) -> list[int]:",
+   "contracts": [
+    "ensures len(result) == len(xs)",
+    "ensures all(result[i] >= result[i + 1] for i in range(len(result) - 1))"
+   ],
+   "ref_py": "def sort_desc(xs: list[int]) -> list[int]:\n    return sorted(xs, reverse=True)",
+   "ref_veri": "def sort_desc(xs: list[int]) -> list[int]:\n    ensures len(result) == len(xs)\n    ensures all(result[i] >= result[i + 1] for i in range(len(result) - 1))\n    return reversed(sorted(xs))",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       3,
+       1,
+       2
+      ]
+     ],
+     "expected": [
+      3,
+      2,
+      1
+     ]
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       5,
+       5,
+       -1
+      ]
+     ],
+     "expected": [
+      5,
+      5,
+      -1
+     ]
+    },
+    {
+     "args": [
+      [
+       -9,
+       17,
+       -15,
+       -14,
+       14
+      ]
+     ],
+     "expected": [
+      17,
+      14,
+      -9,
+      -14,
+      -15
+     ]
+    },
+    {
+     "args": [
+      [
+       -10,
+       4,
+       -11,
+       -12
+      ]
+     ],
+     "expected": [
+      4,
+      -10,
+      -11,
+      -12
+     ]
+    },
+    {
+     "args": [
+      [
+       0,
+       12,
+       -5
+      ]
+     ],
+     "expected": [
+      12,
+      0,
+      -5
+     ]
+    },
+    {
+     "args": [
+      [
+       -9,
+       -2,
+       3
+      ]
+     ],
+     "expected": [
+      3,
+      -2,
+      -9
+     ]
+    },
+    {
+     "args": [
+      [
+       -18,
+       -12,
+       18,
+       -19,
+       5,
+       -16
+      ]
+     ],
+     "expected": [
+      18,
+      5,
+      -12,
+      -16,
+      -18,
+      -19
+     ]
+    },
+    {
+     "args": [
+      [
+       -12
+      ]
+     ],
+     "expected": [
+      -12
+     ]
+    },
+    {
+     "args": [
+      [
+       -1,
+       15,
+       6,
+       -11,
+       17,
+       7
+      ]
+     ],
+     "expected": [
+      17,
+      15,
+      7,
+      6,
+      -1,
+      -11
+     ]
+    },
+    {
+     "args": [
+      [
+       20,
+       2,
+       -15,
+       -5
+      ]
+     ],
+     "expected": [
+      20,
+      2,
+      -5,
+      -15
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cumulative_sum",
+   "cat": "list",
+   "desc": "Return the list of prefix sums: result[i] = xs[0] + ... + xs[i].",
+   "header": "def cumulative_sum(xs: list[int]) -> list[int]:\n    ensures len(result) == len(xs)",
+   "py_signature": "def cumulative_sum(xs: list[int]) -> list[int]:",
+   "contracts": [
+    "ensures len(result) == len(xs)"
+   ],
+   "ref_py": "def cumulative_sum(xs: list[int]) -> list[int]:\n    out, s = [], 0\n    for x in xs:\n        s += x\n        out.append(s)\n    return out",
+   "ref_veri": "def cumulative_sum(xs: list[int]) -> list[int]:\n    ensures len(result) == len(xs)\n    let out: list[int] = []\n    let s: int = 0\n    for x in xs:\n        s = s + x\n        out.append(s)\n    return out",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "expected": [
+      1,
+      3,
+      6
+     ]
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       5,
+       -5,
+       2
+      ]
+     ],
+     "expected": [
+      5,
+      0,
+      2
+     ]
+    },
+    {
+     "args": [
+      [
+       -6,
+       14,
+       5,
+       -3,
+       20,
+       -19,
+       -13
+      ]
+     ],
+     "expected": [
+      -6,
+      8,
+      13,
+      10,
+      30,
+      11,
+      -2
+     ]
+    },
+    {
+     "args": [
+      [
+       -18,
+       -20,
+       -4,
+       5
+      ]
+     ],
+     "expected": [
+      -18,
+      -38,
+      -42,
+      -37
+     ]
+    },
+    {
+     "args": [
+      [
+       17,
+       5,
+       8,
+       -14,
+       -4,
+       2,
+       -2,
+       -8
+      ]
+     ],
+     "expected": [
+      17,
+      22,
+      30,
+      16,
+      12,
+      14,
+      12,
+      4
+     ]
+    },
+    {
+     "args": [
+      [
+       -18
+      ]
+     ],
+     "expected": [
+      -18
+     ]
+    },
+    {
+     "args": [
+      [
+       -4
+      ]
+     ],
+     "expected": [
+      -4
+     ]
+    },
+    {
+     "args": [
+      [
+       14,
+       1,
+       -13,
+       13
+      ]
+     ],
+     "expected": [
+      14,
+      15,
+      2,
+      15
+     ]
+    },
+    {
+     "args": [
+      [
+       -10,
+       -16,
+       6
+      ]
+     ],
+     "expected": [
+      -10,
+      -26,
+      -20
+     ]
+    },
+    {
+     "args": [
+      [
+       -2,
+       13,
+       -12,
+       16
+      ]
+     ],
+     "expected": [
+      -2,
+      11,
+      -1,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "name": "filter_positive",
+   "cat": "list",
+   "desc": "Return the strictly positive elements of xs, in order.",
+   "header": "def filter_positive(xs: list[int]) -> list[int]:\n    ensures all(x > 0 for x in result)",
+   "py_signature": "def filter_positive(xs: list[int]) -> list[int]:",
+   "contracts": [
+    "ensures all(x > 0 for x in result)"
+   ],
+   "ref_py": "def filter_positive(xs: list[int]) -> list[int]:\n    return [x for x in xs if x > 0]",
+   "ref_veri": "def filter_positive(xs: list[int]) -> list[int]:\n    ensures all(x > 0 for x in result)\n    return [x for x in xs if x > 0]",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       -2,
+       0,
+       3
+      ]
+     ],
+     "expected": [
+      1,
+      3
+     ]
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       -1
+      ]
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       -20,
+       -12,
+       -16,
+       7
+      ]
+     ],
+     "expected": [
+      7
+     ]
+    },
+    {
+     "args": [
+      [
+       18,
+       5,
+       15
+      ]
+     ],
+     "expected": [
+      18,
+      5,
+      15
+     ]
+    },
+    {
+     "args": [
+      [
+       9,
+       -8,
+       1
+      ]
+     ],
+     "expected": [
+      9,
+      1
+     ]
+    },
+    {
+     "args": [
+      [
+       18
+      ]
+     ],
+     "expected": [
+      18
+     ]
+    },
+    {
+     "args": [
+      [
+       0
+      ]
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       14,
+       9,
+       0,
+       -4,
+       -19
+      ]
+     ],
+     "expected": [
+      14,
+      9
+     ]
+    },
+    {
+     "args": [
+      [
+       -18,
+       -8,
+       3,
+       -15,
+       -7,
+       13,
+       2,
+       -8
+      ]
+     ],
+     "expected": [
+      3,
+      13,
+      2
+     ]
+    },
+    {
+     "args": [
+      [
+       -4,
+       -1,
+       -1
+      ]
+     ],
+     "expected": []
+    }
+   ]
+  },
+  {
+   "name": "alternating_sum",
+   "cat": "list",
+   "desc": "Return xs[0] - xs[1] + xs[2] - xs[3] + ... (0 for an empty list).",
+   "header": "def alternating_sum(xs: list[int]) -> int:",
+   "py_signature": "def alternating_sum(xs: list[int]) -> int:",
+   "contracts": [],
+   "ref_py": "def alternating_sum(xs: list[int]) -> int:\n    return sum(x if i % 2 == 0 else -x for i, x in enumerate(xs))",
+   "ref_veri": "def alternating_sum(xs: list[int]) -> int:\n    let s: int = 0\n    for i in range(len(xs)):\n        if i % 2 == 0:\n            s = s + xs[i]\n        else:\n            s = s - xs[i]\n    return s",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "expected": 2
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": 0
+    },
+    {
+     "args": [
+      [
+       5,
+       10
+      ]
+     ],
+     "expected": -5
+    },
+    {
+     "args": [
+      [
+       15,
+       2,
+       1,
+       -14,
+       -20,
+       -5,
+       -6
+      ]
+     ],
+     "expected": 7
+    },
+    {
+     "args": [
+      [
+       -1,
+       -3,
+       -6,
+       -20,
+       11,
+       2,
+       12
+      ]
+     ],
+     "expected": 37
+    },
+    {
+     "args": [
+      [
+       -15,
+       -16,
+       -1,
+       16,
+       7
+      ]
+     ],
+     "expected": -9
+    },
+    {
+     "args": [
+      [
+       3,
+       4,
+       -11
+      ]
+     ],
+     "expected": -12
+    },
+    {
+     "args": [
+      [
+       -2,
+       -8,
+       10
+      ]
+     ],
+     "expected": 16
+    },
+    {
+     "args": [
+      [
+       -2,
+       4,
+       19,
+       -12,
+       -13
+      ]
+     ],
+     "expected": 12
+    },
+    {
+     "args": [
+      [
+       2,
+       12,
+       10,
+       -6,
+       3,
+       20
+      ]
+     ],
+     "expected": -11
+    },
+    {
+     "args": [
+      [
+       7,
+       -3,
+       2,
+       5,
+       -2
+      ]
+     ],
+     "expected": 5
+    }
+   ]
+  },
+  {
+   "name": "running_max",
+   "cat": "list",
+   "desc": "Return the list of running maxima: result[i] = max(xs[0], ..., xs[i]).",
+   "header": "def running_max(xs: list[int]) -> list[int]:\n    ensures len(result) == len(xs)",
+   "py_signature": "def running_max(xs: list[int]) -> list[int]:",
+   "contracts": [
+    "ensures len(result) == len(xs)"
+   ],
+   "ref_py": "def running_max(xs: list[int]) -> list[int]:\n    out = []\n    for x in xs:\n        out.append(x if not out or x > out[-1] else out[-1])\n    return out",
+   "ref_veri": "def running_max(xs: list[int]) -> list[int]:\n    ensures len(result) == len(xs)\n    let out: list[int] = []\n    for i in range(len(xs)):\n        if i == 0 or xs[i] > out[i - 1]:\n            out.append(xs[i])\n        else:\n            out.append(out[i - 1])\n    return out",
+   "n_examples": 2,
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       3,
+       2,
+       5
+      ]
+     ],
+     "expected": [
+      1,
+      3,
+      3,
+      5
+     ]
+    },
+    {
+     "args": [
+      []
+     ],
+     "expected": []
+    },
+    {
+     "args": [
+      [
+       -2,
+       -5
+      ]
+     ],
+     "expected": [
+      -2,
+      -2
+     ]
+    },
+    {
+     "args": [
+      [
+       15,
+       7,
+       -18,
+       6
+      ]
+     ],
+     "expected": [
+      15,
+      15,
+      15,
+      15
+     ]
+    },
+    {
+     "args": [
+      [
+       4,
+       -7,
+       2,
+       -12
+      ]
+     ],
+     "expected": [
+      4,
+      4,
+      4,
+      4
+     ]
+    },
+    {
+     "args": [
+      [
+       -13,
+       19
+      ]
+     ],
+     "expected": [
+      -13,
+      19
+     ]
+    },
+    {
+     "args": [
+      [
+       -10,
+       -19,
+       7,
+       16,
+       5
+      ]
+     ],
+     "expected": [
+      -10,
+      -10,
+      7,
+      16,
+      16
+     ]
+    },
+    {
+     "args": [
+      [
+       -16,
+       -16,
+       7,
+       14,
+       15,
+       -12,
+       -10
+      ]
+     ],
+     "expected": [
+      -16,
+      -16,
+      7,
+      14,
+      15,
+      15,
+      15
+     ]
+    },
+    {
+     "args": [
+      [
+       -7,
+       -10
+      ]
+     ],
+     "expected": [
+      -7,
+      -7
+     ]
+    },
+    {
+     "args": [
+      [
+       -19,
+       13,
+       -12
+      ]
+     ],
+     "expected": [
+      -19,
+      13,
+      13
+     ]
+    },
+    {
+     "args": [
+      [
+       2,
+       19,
+       -2,
+       1,
+       -13,
+       6,
+       -4
+      ]
+     ],
+     "expected": [
+      2,
+      19,
+      19,
+      19,
+      19,
+      19,
+      19
+     ]
+    }
+   ]
+  }
+ ]
+}

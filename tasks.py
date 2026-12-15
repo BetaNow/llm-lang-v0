@@ -13,9 +13,13 @@ import veri
 TASKS = []
 
 
-def T(name, cat, desc, header, py, body, examples, gen=None):
+def T(name, cat, desc, header, py, body, examples, gen=None, spec=None):
+    """spec: the author's intent for the specification contracts, "strong" (they pin down the result)
+    or "weak" (some wrong results pass them). None for the 72 v0 tasks; the measured strength of every
+    task comes from the wrong-output bank (mutants.py)."""
     TASKS.append(dict(name=name, cat=cat, desc=desc, header=header.strip("\n"), py=py.strip("\n"),
-                      veri=header.strip("\n") + "\n" + body.strip("\n"), examples=examples, gen=gen or {}))
+                      veri=header.strip("\n") + "\n" + body.strip("\n"), examples=examples, gen=gen or {},
+                      spec=spec))
 
 
 # ============================ arithmetic ====================================
@@ -1210,6 +1214,14 @@ def last_index_of(xs: list[int], v: int) -> int:
     return -1
 """, [([5, 3, 5], 5), ([1, 2], 9), ([], 0)], {"xs": L(0, 8, 0, 5), "v": ("int", 0, 5)})
 
+# ============================ v1 additions ==================================
+# New tasks are appended AFTER the 72 v0 tasks: test inputs come from one seeded random stream, so the
+# v0 tasks keep exactly the same tests.
+import tasks_v1_arith, tasks_v1_cond, tasks_v1_list  # noqa: E402
+
+for _mod in (tasks_v1_arith, tasks_v1_cond, tasks_v1_list):
+    TASKS.extend(_mod.TASKS)
+
 # ---------------------------------------------------------------------------
 
 
@@ -1277,11 +1289,26 @@ def build(n_random: int = 8, seed: int = 0) -> list[dict]:
             tests.append({"args": args, "expected": exp_py})
         out.append(dict(name=t["name"], cat=t["cat"], desc=t["desc"], header=t["header"],
                         py_signature=py_signature(t["header"]), contracts=contracts(t["header"]),
-                        ref_py=t["py"], ref_veri=t["veri"], n_examples=min(2, len(t["examples"])), tests=tests))
+                        ref_py=t["py"], ref_veri=t["veri"], n_examples=min(2, len(t["examples"])), tests=tests,
+                        spec_intent=t.get("spec"), version="v0" if t.get("spec") is None else "v1"))
     return out
 
 
 def split(tasks: list[dict], seed: int = 1, test_frac: float = 1 / 3):
+    """v0 tasks keep their v0 split (data/split_v0.json), so the released adapters were never trained on a
+    test task. New tasks are split stratified by category (seed 1, 1/3 test)."""
+    with open("data/split_v0.json") as fh:
+        v0 = json.load(fh)
+    by = {t["name"]: t for t in tasks}
+    train = [by[n] for n in v0["train"]]
+    test = [by[n] for n in v0["test"]]
+    rest = [t for t in tasks if t["version"] == "v1"]
+    assert len(train) + len(test) + len(rest) == len(tasks)
+    t2, t3 = split_new(rest, seed, test_frac)
+    return train + t2, test + t3
+
+
+def split_new(tasks: list[dict], seed: int, test_frac: float):
     """Split stratified by category."""
     rng = random.Random(seed)
     train, test = [], []

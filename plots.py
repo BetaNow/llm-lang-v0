@@ -47,18 +47,23 @@ def reward_curve(run="runs/grpo", out="figures/reward_curve.png", check_w=0.2, t
     if wr:
         ax.plot([k for k, _ in wr], rolling([v for _, v in wr]), color=TEAL, lw=2,
                 label="Silent wrong outputs rejected by own contracts")
-    rc = [(h["step"], h["result_clause_share"]) for h in hist if h.get("result_clause_share") is not None]
-    if rc:
-        ax.plot([k for k, _ in rc], rolling([v for _, v in rc]), color=LIGHTTEAL, lw=1.5, ls=":",
-                label="Programs with a clause on `result`")
     oc = [(h["step"], h["own_contracts_per_program"]) for h in hist if h.get("own_contracts_per_program") is not None]
     if oc:
         ax.plot([k for k, _ in oc], rolling([min(v, 1.0) for _, v in oc]), color=GRAY, lw=1.5, ls="--",
                 label="Own contracts per program (capped at 1)")
+    # drawn after the dashed line: the two nearly coincide in run 3 (almost every own clause mentions `result`)
+    rc = [(h["step"], h["result_clause_share"]) for h in hist if h.get("result_clause_share") is not None]
+    if rc:
+        ax.plot([k for k, _ in rc], rolling([v for _, v in rc]), color=LIGHTTEAL, lw=3, alpha=0.8, zorder=1,
+                label="Programs with a clause on `result`")
     ax.set_xlabel("GRPO step (32 completions per step)")
     ax.set_ylim(0, 1.02)
     ax.set_title(f"{title}: Veri training tasks (rolling mean over 10 steps)", fontsize=10, color=INK, loc="left")
-    ax.legend(frameon=False, loc="lower right", fontsize=8.5)
+    if kr or wr:  # many series: keep the legend off the curves
+        fig.set_size_inches(7.5, 5.4)
+        ax.legend(frameon=False, fontsize=8.5, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.14))
+    else:
+        ax.legend(frameon=False, loc="lower right", fontsize=8.5)
     fig.tight_layout()
     fig.savefig(out)
 

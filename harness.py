@@ -322,17 +322,18 @@ def load_wrong_outputs() -> dict:
 
 
 def make_stub(task, contract_lines, extra_contracts=(), helpers=None):
-    """A copy of the task's function whose body only returns an extra argument `zz_out`.
+    """A copy of the task's function, renamed zz_stub, whose body only returns an extra argument `zz_out`.
 
     Calling it with (args..., v) checks the given contracts as if the function had returned v, without running
     any implementation. contract_lines are source lines (e.g. the specification's), extra_contracts are parsed
-    Contract nodes (e.g. the model's own clauses)."""
+    Contract nodes (e.g. the model's own clauses). helpers may include the model's own function under the task's
+    name, so that a contract calling it runs the model's code (not the stub, which has one more parameter)."""
     sig = task["header"].split("\n")[0]
-    head, ret = sig.rsplit(")", 1)
+    head, ret = sig.replace(f"def {task['name']}(", "def zz_stub(", 1).rsplit(")", 1)
     ret_t = ret.split("->")[1].strip().rstrip(":").strip()
     lines = [f"{head}, zz_out: {ret_t}){ret}"] + ["    " + c for c in contract_lines] + ["    return zz_out"]
     p = veri.parse("\n".join(lines))
-    f = p.funcs[task["name"]]
+    f = p.funcs["zz_stub"]
     f.contracts = f.contracts + list(extra_contracts)
     for n, h in (helpers or {}).items():
         p.funcs.setdefault(n, h)
@@ -341,7 +342,7 @@ def make_stub(task, contract_lines, extra_contracts=(), helpers=None):
 
 def stub_accepts(stub, task, args, value) -> bool:
     try:
-        veri.call(stub, task["name"], veri.copyv(args) + [veri.copyv(value)], fuel=20_000)
+        veri.call(stub, "zz_stub", veri.copyv(args) + [veri.copyv(value)], fuel=50_000)
         return True
     except (veri.VeriError, RecursionError):
         return False
@@ -426,7 +427,7 @@ def grade_contracts(text: str, task) -> dict:
             if rclauses and bank:
                 spec_req = [c for c in task["contracts"] if c.startswith("requires")]
                 try:
-                    stub = make_stub(task, spec_req, rclauses, helpers)
+                    stub = make_stub(task, spec_req, rclauses, {**helpers, task["name"]: f})
                     rej = sum(not stub_accepts(stub, task, task["tests"][w["test"]]["args"], w["value"]) for w in bank)
                 except (veri.VeriError, RecursionError):
                     rej = 0

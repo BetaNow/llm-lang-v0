@@ -1,6 +1,6 @@
 # Veri v0: feasibility report
 
-**Date:** 2026-12-14. Code: `~/llm-lang-v0` on alphanow (local git repo, no remote). All numbers below
+**Date:** 2026-12-14, updated 2026-12-15 with run 3. Code: `~/llm-lang-v0` on alphanow (local git repo, no remote). All numbers below
 are measured; nothing is projected.
 
 **Results in brief:**
@@ -15,6 +15,14 @@ are measured; nothing is projected.
    costs nothing elsewhere, which is **reward hacking**. Test pass@1 after run 2 is 62.5% greedy (63.5% sampled).
    53% of its wrong runs are flagged, against 32% for Python, but every flag comes from the task's own
    specification contracts, not from the model's.
+3. **Run 3: real contracts, but few of them.** A reward that only pays for rejecting concrete wrong
+   outputs, plus a 12-step supervised warm-up on hand-written contracts, removed the hack: after GRPO
+   the model's own clauses are genuine postconditions such as
+   `ensures all(result[i] == xs[len(xs) - 1 - i] for i in range(len(xs)))`. On the test tasks they reject
+   **19% of the silent wrong outputs** (0% in run 2), and they flag **49 genuine bug runs that the
+   specification missed** (0 in run 2). Test pass@1 is unchanged (62.5% / 63.5%). The limits: only **28%**
+   of test programs carry such a clause (86% right after the warm-up), 31% of those are too strict
+   (81 false alarms), and overall the share of genuine bugs flagged is 46%, below run 2's 53%.
 
 ## 1. Idea in one paragraph
 
@@ -248,6 +256,128 @@ share falls from 44% at step 0 to 0 by step 50.
 
 ![VRAM and time run 2](figures/vram_time_v2.png)
 
+### Run 3: a reward that cannot be met with restated inputs, and a warm-up
+
+**What changed, and why.** Run 2 showed two problems: the contract reward could be earned by vacuous
+clauses, and the base model almost never wrote a contract strong enough to be rewarded, so GRPO had no
+signal. Run 3 addresses both.
+
+- **Wrong-output bank** (`mutants.py`, `data/wrong_outputs.json`): for each task, a set of
+  (test input, wrong output) pairs that **the specification contracts accept**. They come from the
+  outputs of the surviving mutants and from small perturbations of the expected outputs (±1, a swapped,
+  dropped or changed list element, …), at most 16 of each kind per task. 44/48 training tasks have pairs
+  (986 pairs); 22/24 test tasks (416 pairs). Each pair is a bug the specification would let through.
+- **Contract score v3** (`harness.grade_contracts`, `score_v3`): only the model's own `ensures` clauses
+  that **mention `result`** count. Score = share of the bank's pairs that these clauses reject. It is 0 if
+  the clauses are unsound (the reference solution must still pass every test), if no clause mentions
+  `result`, or if the task's bank is empty. A clause such as `ensures n >= 0` now scores 0 everywhere,
+  and the score is graded (partial credit) instead of "kill a whole mutant or nothing". The pairs are
+  checked by running the clauses on a stub that returns the wrong value, so contracts that call helpers
+  or the task function itself are scored correctly.
+- **Reward v3** = 0.1 parse + 0.1 check + 0.6 × test fraction + 0.2 × score v3 (same weights as v2).
+- **Prompt v3** adds three short examples of strong postconditions (on functions that are not in the task
+  bank) and the rule "each of your `ensures` clauses must mention `result`".
+
+**A probe first: the prompt alone is not enough.** Before any training, prompt v3 on the base model
+gives 29.2% / 11.5% pass@1 on the test tasks; only 20% of sampled programs have a clause on `result`,
+and a non-zero score v3 occurs in about 1% of test completions (0% on train). On the run 1 adapter, the
+model ignores the request and writes no contract at all. With groups of 8 completions, GRPO would
+almost never see a difference in contract score, so it would have nothing to learn from.
+
+**Supervised warm-up** (`sft_contracts.py`, `sft_warmup.py`).
+
+- I wrote one strong postcondition per training task by hand (48 tasks). Checked automatically: with
+  them, every reference solution passes all its tests, every clause mentions `result`, and they reject
+  95.5% of the wrong-output bank on average (weakest: `collatz_steps`, 1/26 pairs).
+- The warm-up uses **only half of the training tasks** (24, every second one), with prompt v3; the
+  target is the reference Veri solution with these contracts. 2 epochs = 12 optimiser steps, LoRA r32,
+  lr 5e-5, completion-only loss. 0.3 min, 6.3 GB peak; final loss 0.067.
+- Honest note: this is about 50 supervised examples written by the task author. The "no training data"
+  claim of runs 1–2 does not hold for run 3. The warm-up teaches the *form* of a strong contract; GRPO
+  then decides when to write one.
+- After the warm-up (tag `sft_p3`), on the **test** tasks: 33.3% greedy / 21.9% sampled pass@1;
+  80% of sampled programs have a clause on `result`, but only 43% of those are sound; they reject 23%
+  of the silent wrong outputs. The warm-up made the model write contracts, many of them wrong, and it
+  costs accuracy, which GRPO has to recover.
+
+**GRPO run 3** starts from the warm-up adapter, with reward v3 and prompt v3 (same hyper-parameters as
+runs 1–2; 100-minute time limit).
+
+![reward curve run 3](figures/reward_curve_v3.png)
+
+| | value |
+|---|---|
+| duration | **100.1 min** (time limit), 361 steps; mean 16.6 s per step |
+| peak VRAM (PyTorch) | **8.66 GB reserved** (8.28 GB allocated), same 12 GB cap; no incident |
+| mean reward (max 1.0) | 0.56 over the first 20 steps → 0.86 over the last 20 |
+| programs passing all tests | 55% → 91% |
+| contract score v3 per completion | **0.16 → 0.38** (run 2: flat at 0.2) |
+| share of completions with a non-zero contract score | 17% → 38% |
+
+The curve shows what happened. In the first ~20 steps the share of programs with their own contracts
+falls from about 0.8 to 0.3: unsound contracts make tests fail, and the test term (0.6) outweighs the
+contract term (0.2). Then the contract score climbs back slowly, and nearly every surviving contract
+earns it: the mutant-kill and wrong-output curves track the "own contracts" curve. So the reward was not
+hacked this time; GRPO learned to keep the contracts it can get right and drop the others.
+
+![VRAM and time run 3](figures/vram_time_v3.png)
+
+**Results (test tasks, never seen in training).**
+
+| | greedy pass@1 | sampled pass@1 | programs with own contracts | of which sound | mutants killed | silent wrong outputs rejected | genuine bugs flagged | of which by the model's own clauses | false alarms |
+|---|---|---|---|---|---|---|---|---|---|
+| Python | 91.7% | 78.6% | – | – | – | – | 32% (62/191) | – | – |
+| Veri after run 1 (reward v1) | 75.0% | 74.5% | 0% | – | 0% | 0% | 13% (29/225) | 0 | 0 |
+| Veri after run 2 (reward v2) | 62.5% | 63.5% | 71% | 100% | 0% | 0% | 53% (122/229) | 0 | 0 |
+| Veri prompt v3, base model | 29.2% | 11.5% | 31% | 50% | 0.6% | 4% | 49% (50/102) | – | 3 |
+| Veri after warm-up (prompt v3) | 33.3% | 21.9% | 86% | 43% | 30% | 23% | 69% (166/242) | 50 | 236 |
+| **Veri after run 3 (reward v3)** | **62.5%** (15/24) | **63.5%** | **28%** | **69%** | **18%** | **19%** | 46% (156/343) | **49** | 81 |
+
+(Contract columns: sampled programs. "Of which by the model's own clauses": genuine bug runs stopped by
+an `ensures_violation` that disappears when only the specification contracts are kept. On the training
+tasks after run 3: 91.7% / 91.4% pass@1, own contracts in 37% of programs, 94% of them sound,
+33% of the silent wrong outputs rejected.)
+
+![contracts](figures/contracts.png)
+
+**What the contracts look like.** On the test tasks (greedy), six programs carry their own clause:
+
+| task | clause written by the model | verdict |
+|---|---|---|
+| `reverse_list` | `ensures all(result[i] == xs[len(xs) - 1 - i] for i in range(len(xs)))` | full specification; sound |
+| `cumulative_sum` | `ensures all(result[i] == sum(xs[:i + 1]) for i in range(len(xs)))` | full specification; sound |
+| `is_prime` | `ensures result == (n > 1 and all(n % i != 0 for i in range(2, n)))` | full specification; sound |
+| `rotate_left` | `ensures all(result[i] == xs[(i + k) % len(xs)] for i in range(len(xs)))` | sound; **the program is wrong and this clause flags it** |
+| `interleave` | `ensures all(result[i] == xs[i] or result[i] == ys[i] for i in range(len(result)))` | too strict (false alarm) |
+| `alternating_sum` | `ensures result == sum([xs[i] - xs[i + 1] for i in range(len(xs) - 1)])` | wrong formula (false alarm) |
+
+`reverse_list` and `rotate_left` are exactly the tasks whose weak specification let run 1's bugs through
+silently (section "Verifiability"). On the training tasks the clauses are of the same kind
+(`ensures result == sum(xs)`, `ensures result == len([x for x in xs if x > t])`, …). One vacuous clause
+remains, `ensures result == True or result == False` on `two_sum_exists`; it scores 0, so it is not a
+reward hack, just noise. The model tends to write the *whole* function again as a postcondition: a
+strong check, but one that shares mistakes with the code when the model misunderstands the task
+(`alternating_sum`).
+
+**Reading the numbers.**
+
+- **The hack is gone, and the model's contracts now catch real bugs.** In run 2 every flagged bug came
+  from the specification; in run 3, 49 of the 156 flagged genuine-bug runs on the test tasks are caught
+  only by a clause the model wrote. On these unseen tasks, the model rejects 19% of the wrong outputs
+  that the specification accepts.
+- **But contracts are rare and sometimes wrong.** 28% of programs carry one, against 86% after the
+  warm-up: GRPO dropped the risky ones. Of those kept on the test tasks, 31% are unsound, causing 81
+  false alarms (correct programs failing a test because of their own contract). On the training tasks the
+  kept contracts are 94% sound, so part of this is over-fitting to the tasks seen in training. Contracts
+  are also more frequent on the 24 warm-up tasks (45% of sampled programs) than on the other 24 training
+  tasks (29%) or the test tasks (26%).
+- **More bugs overall.** Pass@1 equals run 2's, but the mean fraction of tests passed is lower (70% vs
+  80% sampled), so there are more failing runs (343 vs 229 genuine-bug runs). 46% of them are flagged,
+  against 53% in run 2 and 32% in Python. Here too, which tasks fail matters more than the average.
+- **Caveats:** one seed per run, 24 test tasks, and runs 2 and 3 differ in several ways at once (start
+  adapter, prompt, reward). The comparison shows what each recipe produced, not the effect of each
+  change alone.
+
 ## 6. Problems encountered
 
 1. **No C compiler on alphanow:** Triton cannot JIT-compile, and two libraries use Triton by default:
@@ -263,18 +393,24 @@ share falls from 44% at step 0 to 0 by step 50.
    GPU still reached 15.9 GB at times. Avoid gaming on the PC during runs.
 3. The machine was unreachable for the night after the crash, so the run moved to the next morning.
 4. Minor: a shell `cd` lost in a background subshell, and a waiting loop whose `pgrep` matched itself.
+5. Run 3 preparation: the first launch of the prompt-v3 probe never started (`nvidia-smi` is not on the
+   PATH under WSL2, `/usr/lib/wsl/lib/nvidia-smi` is, and the failing command stopped the `&&` chain).
+   The warm-up then hit the same Triton log-prob kernel as GRPO and needed the same fallback. Both were
+   caught by checking that each job had really started; long jobs are now watched by a process-id check.
 
 ## 7. Honest next steps
 
-1. **Fix the contract reward (tried in run 2, hacked).** Concretely:
-   - give no contract reward on tasks without mutants (or generate mutants for every task);
-   - only count `ensures` clauses that mention `result`;
-   - make the signal denser. Score a contract on many (input, wrong output) pairs, the outputs of every
-     mutant on every test, instead of a whole-mutant kill. Partial credit then exists even when no mutant
-     is fully rejected.
-   - Seed the behaviour before RL so that GRPO groups contain good contracts at all. Options: a few
-     in-prompt examples of strong postconditions, or a short supervised warm-up on reference contracts.
-   This remains the most important change for the thesis.
+1. **Make the model keep its contracts (run 3 fixed the hack, not the coverage).** Run 3's reward
+   produces genuine contracts, but GRPO keeps them in only 28% of test programs. Options to try, one at a
+   time and with several seeds:
+   - a reward term that does not punish a correct program twice: today an over-strict contract makes
+     tests fail (−0.6 × share of tests) *and* scores 0; scoring tests on the program without the
+     model's own contracts, and penalising unsoundness only once, would make trying a contract cheaper;
+   - a larger warm-up (all 48 training tasks, or contracts generated and filtered automatically by the
+     wrong-output bank) so that the starting contracts are sound more often than 43%;
+   - a higher contract weight, or a KL term (β > 0) towards the warm-up model to slow the early drop.
+   The headline number to track is "genuine bugs flagged by the model's own clauses", not the overall
+   flagged share, which depends on which tasks fail.
 2. **Write stronger specification contracts** (e.g. `reverse_list` should check every element), and
    measure how much of the bug detection comes from the task author versus the model.
 3. **Stop earlier, or use more tasks.** The reward saturates around step 100 and the training tasks get
@@ -283,6 +419,9 @@ share falls from 44% at step 0 to 0 by step 50.
 4. **Fairer comparison:** Python with the same contracts as `assert`s, several seeds, and a larger
    model (3B or 7B fits with LoRA and the same memory cap).
 5. Add `**` (or a clearer error message) to Veri: it explains one of the six remaining failures.
+6. Decide how to present the warm-up: the "no training data" claim is cleaner without it. One option is
+   to generate the warm-up contracts with the model itself (sample many, keep those the wrong-output
+   bank validates), which keeps a human out of the loop.
 
 ## 8. Reproduce
 
@@ -301,4 +440,16 @@ python evaluate.py --langs veri --split test --tag base_p2 --ask_contracts
 python train_grpo.py --reward v2 --ask_contracts --out runs/grpo_v2 --max_steps 400 --time_limit_min 100
 python evaluate.py --langs veri --split test --adapter runs/grpo_v2/final --tag rl2 --ask_contracts
 python analysis.py base_veri_test rl_veri_test base_p2_veri_test rl2_veri_test base_py_test && python plots.py
+# run 3 (wrong-output bank, reward v3, warm-up); run3.sh chains the steps below
+python mutants.py                          # also writes data/wrong_outputs.json
+python sft_contracts.py                    # checks the 48 hand-written contracts
+python evaluate.py --langs veri --split test --tag base_p3 --ask_contracts v3
+python sft_warmup.py                       # -> runs/sft_warmup/final
+python evaluate.py --langs veri --split test --adapter runs/sft_warmup/final --tag sft_p3 --ask_contracts v3
+python train_grpo.py --reward v3 --ask_contracts v3 --init_adapter runs/sft_warmup/final \
+       --out runs/grpo_v3 --max_steps 400 --time_limit_min 100
+python evaluate.py --langs veri --split test --adapter runs/grpo_v3/final --tag rl3 --ask_contracts v3
+python analysis.py base_veri_test rl_veri_test base_p2_veri_test rl2_veri_test base_p3_veri_test \
+       sft_p3_veri_test rl3_veri_test base_py_test && python plots.py
+python inspect_contracts.py rl3            # own clauses per task, and who flagged each bug
 ```

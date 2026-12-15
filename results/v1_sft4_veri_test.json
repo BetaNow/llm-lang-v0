@@ -1,0 +1,79 @@
+{
+ "greedy": {
+  "pass@1": 0.2727272727272727,
+  "tasks_solved_any": 15,
+  "n_samples": 55,
+  "parse_rate": 0.7636363636363637,
+  "mean_test_frac": 0.3952066115702479,
+  "outcomes": {
+   "ok": 244,
+   "recursion_limit": 12,
+   "zero_division": 1,
+   "ensures_violation": 104,
+   "wrong_answer": 4,
+   "index_error": 20,
+   "timeout": 15
+  },
+  "check_rate": 0.6545454545454545,
+  "first_error_kinds": {
+   "recursion_limit": 2,
+   "parse_error": 13,
+   "ensures_violation": 16,
+   "name_error": 2,
+   "index_error": 2,
+   "type_error": 4
+  },
+  "mean_reward": 0.48391735537190084,
+  "contracts": {
+   "own_contracts_per_program": 1.0476190476190477,
+   "share_with_own_contracts": 0.8571428571428571,
+   "sound_share_of_those": 0.4444444444444444,
+   "mutant_kill_rate": 0.25203252032520324,
+   "share_with_result_clause": 0.8571428571428571,
+   "wrong_output_rejection": 0.22761904761904764
+  }
+ },
+ "sampled": {
+  "pass@1": 0.12727272727272726,
+  "tasks_solved_any": 23,
+  "n_samples": 440,
+  "parse_rate": 0.41363636363636364,
+  "mean_test_frac": 0.18875547432365614,
+  "outcomes": {
+   "ok": 921,
+   "recursion_limit": 6,
+   "ensures_violation": 336,
+   "zero_division": 1,
+   "wrong_answer": 105,
+   "index_error": 79,
+   "timeout": 62,
+   "requires_violation": 1
+  },
+  "check_rate": 0.31136363636363634,
+  "first_error_kinds": {
+   "parse_error": 255,
+   "recursion_limit": 1,
+   "ensures_violation": 55,
+   "name_error": 28,
+   "type_error": 19,
+   "timeout": 5,
+   "index_error": 9,
+   "signature_mismatch": 1
+  },
+  "mean_reward": 0.23576519566292295,
+  "contracts": {
+   "own_contracts_per_program": 0.9723756906077348,
+   "share_with_own_contracts": 0.6850828729281768,
+   "sound_share_of_those": 0.3709677419354839,
+   "mutant_kill_rate": 0.16046966731898238,
+   "share_with_result_clause": 0.6629834254143646,
+   "wrong_output_rejection": 0.1391993796646312
+  }
+ },
+ "n_tasks": 55,
+ "lang": "veri",
+ "split": "test",
+ "tag": "v1_sft4",
+ "adapter": "runs/sft_warmup_v4/final",
+ "seconds": 169.0
+}

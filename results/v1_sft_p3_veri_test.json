@@ -1,0 +1,85 @@
+{
+ "greedy": {
+  "pass@1": 0.2727272727272727,
+  "tasks_solved_any": 15,
+  "n_samples": 55,
+  "parse_rate": 0.8181818181818182,
+  "mean_test_frac": 0.3685766758494031,
+  "outcomes": {
+   "ok": 225,
+   "zero_division": 13,
+   "index_error": 39,
+   "ensures_violation": 76,
+   "wrong_answer": 15,
+   "timeout": 15,
+   "recursion_limit": 2
+  },
+  "check_rate": 0.6363636363636364,
+  "first_error_kinds": {
+   "zero_division": 1,
+   "parse_error": 10,
+   "type_error": 7,
+   "index_error": 4,
+   "name_error": 2,
+   "ensures_violation": 10,
+   "timeout": 1,
+   "recursion_limit": 1,
+   "missing_return": 1
+  },
+  "mean_reward": 0.4670945821854913,
+  "contracts": {
+   "own_contracts_per_program": 1.0,
+   "share_with_own_contracts": 0.8,
+   "sound_share_of_those": 0.5,
+   "mutant_kill_rate": 0.23703703703703705,
+   "share_with_result_clause": 0.8,
+   "wrong_output_rejection": 0.1984093567251462
+  }
+ },
+ "sampled": {
+  "pass@1": 0.15454545454545454,
+  "tasks_solved_any": 29,
+  "n_samples": 440,
+  "parse_rate": 0.5727272727272728,
+  "mean_test_frac": 0.2505037260719079,
+  "outcomes": {
+   "ok": 1222,
+   "recursion_limit": 25,
+   "ensures_violation": 566,
+   "requires_violation": 23,
+   "wrong_answer": 101,
+   "index_error": 142,
+   "timeout": 29,
+   "zero_division": 22,
+   "runtime_error": 8
+  },
+  "check_rate": 0.4409090909090909,
+  "first_error_kinds": {
+   "type_error": 29,
+   "recursion_limit": 3,
+   "parse_error": 188,
+   "ensures_violation": 89,
+   "name_error": 28,
+   "requires_violation": 5,
+   "index_error": 15,
+   "timeout": 2,
+   "zero_division": 2,
+   "missing_return": 1
+  },
+  "mean_reward": 0.320807153704881,
+  "contracts": {
+   "own_contracts_per_program": 1.1428571428571428,
+   "share_with_own_contracts": 0.7896825396825397,
+   "sound_share_of_those": 0.39195979899497485,
+   "mutant_kill_rate": 0.20771513353115728,
+   "share_with_result_clause": 0.7420634920634921,
+   "wrong_output_rejection": 0.14077821605782131
+  }
+ },
+ "n_tasks": 55,
+ "lang": "veri",
+ "split": "test",
+ "tag": "v1_sft_p3",
+ "adapter": "runs/sft_warmup/final",
+ "seconds": 135.6
+}

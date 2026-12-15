@@ -1,0 +1,4 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 51/338 [00:00<00:00, 491.47it/s]Loading weights:  53%|█████▎    | 178/338 [00:00<00:00, 939.75it/s]Loading weights:  90%|████████▉ | 304/338 [00:00<00:00, 1081.27it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1040.39it/s]
+bodies: 62/77 tasks, 145s
+contract samples done, 312s
+warm-up set: 19 tasks kept (of 109 training tasks, 77 with a non-empty bank, 62 with a passing body); mean score_v3 of kept 0.85; 313s

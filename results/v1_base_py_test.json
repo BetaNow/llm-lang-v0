@@ -1,0 +1,41 @@
+{
+ "greedy": {
+  "pass@1": 0.7090909090909091,
+  "tasks_solved_any": 39,
+  "n_samples": 55,
+  "parse_rate": 1.0,
+  "mean_test_frac": 0.8446280991735537,
+  "outcomes": {
+   "ok": 514,
+   "exception:ZeroDivisionError": 2,
+   "wrong_answer": 57,
+   "exception:NameError": 11,
+   "timeout": 7,
+   "exception:ValueError": 6
+  }
+ },
+ "sampled": {
+  "pass@1": 0.6863636363636364,
+  "tasks_solved_any": 53,
+  "n_samples": 440,
+  "parse_rate": 0.9931818181818182,
+  "mean_test_frac": 0.8056309599491417,
+  "outcomes": {
+   "ok": 3919,
+   "wrong_answer": 632,
+   "exception:TypeError": 36,
+   "exception:UnboundLocalError": 3,
+   "exception:NameError": 85,
+   "exception:ZeroDivisionError": 9,
+   "exception:ValueError": 6,
+   "exception:IndexError": 9,
+   "timeout": 11
+  }
+ },
+ "n_tasks": 55,
+ "lang": "py",
+ "split": "test",
+ "tag": "v1_base",
+ "adapter": null,
+ "seconds": 181.1
+}

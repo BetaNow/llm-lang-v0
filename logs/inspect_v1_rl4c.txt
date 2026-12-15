@@ -1,0 +1,33 @@
+===== v1_rl4c test
+    is_perfect pass sound v3=0.00 ['ensures result == True or result == False']
+    is_prime pass sound v3=0.00 ['ensures result == True or result == False']
+    interleave FAIL UNSOUND v3=0.00 ['ensures result == [xs[i] for i in range(len(xs))] + [ys[i] for i in range(len(ys))]']
+    cumulative_sum pass sound v3=1.00 ['ensures result == [sum(xs[:i+1]) for i in range(len(xs))]']
+    running_max pass sound v3=1.00 ['ensures result == [max(xs[:i+1]) for i in range(len(xs))]']
+sampled share with result clause, non-SFT tasks: 0.10 (440)
+===== v1_rl4c train
+    is_leap pass sound v3=1.00 ['ensures result == True if (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0) else result == False']
+SFT same_sign pass sound v3=0.75 ['ensures result == (a > 0 and b > 0) or (a < 0 and b < 0)']
+SFT two_sum_exists pass sound v3=0.00 ['ensures result == True or result == False']
+    elementwise_max pass sound v3=1.00 ['ensures result == [max(xs[i], ys[i]) for i in range(len(xs))]']
+SFT sum_even_positions pass sound v3=1.00 ['ensures result == sum([xs[i] for i in range(0, len(xs), 2)])']
+    is_sorted pass sound v3=0.00 ['ensures result == True or result == False']
+SFT count_occ pass sound v3=1.00 ['ensures result == len([x for x in xs if x == v])']
+    is_palindrome_list pass sound v3=0.00 ['ensures result == True or result == False']
+SFT pairwise_diff pass sound v3=1.00 ['ensures result == [xs[i+1] - xs[i] for i in range(len(xs)-1)]']
+SFT is_permutation pass sound v3=0.00 ['ensures result == True or result == False']
+SFT count_evens pass sound v3=1.00 ['ensures result == len([x for x in xs if x % 2 == 0])']
+    remove_value pass sound v3=1.00 ['ensures result == [x for x in xs if x != v]']
+SFT dot_product pass sound v3=1.00 ['ensures result == sum([xs[i] * ys[i] for i in range(len(xs))])']
+SFT window_sums pass sound v3=1.00 ['ensures result == [sum(xs[i:i+k]) for i in range(max(0, len(xs) - k + 1))]']
+SFT squares pass sound v3=1.00 ['ensures result == [i*i for i in range(n)]']
+    count_greater pass sound v3=1.00 ['ensures result == len([x for x in xs if x > t])']
+    sum_list pass sound v3=1.00 ['ensures result == sum(xs)']
+    distinct_count3 pass sound v3=0.66 ['ensures result == 1 or result == 2 or result == 3']
+    is_business_day pass sound v3=1.00 ['ensures result == (day >= 1 and day <= 5 and not holiday)']
+    has_duplicate pass sound v3=0.00 ['ensures result == True or result == False']
+    replace_value pass sound v3=1.00 ['ensures result == [new if x == old else x for x in xs]']
+sampled share with result clause, SFT tasks: 0.39 (192)
+sampled share with result clause, non-SFT tasks: 0.12 (680)
+v1_rl4c test genuine bugs flagged by ensures, attributed: {'spec_clause': 297}
+v1_rl4c train genuine bugs flagged by ensures, attributed: {'spec_clause': 153, 'own_clause': 1}

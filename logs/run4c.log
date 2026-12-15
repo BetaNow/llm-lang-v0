@@ -1,0 +1,7 @@
+GRPO_STARTED
+GRPO_DONE
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  24%|██▎       | 80/338 [00:00<00:00, 797.61it/s]Loading weights:  62%|██████▏   | 209/338 [00:00<00:00, 1085.90it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1149.28it/s]
+{"tag": "v1_rl4c", "lang": "veri", "split": "test", "seconds": 96.4} greedy pass@1=0.636 sampled pass@1=0.625
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 76/338 [00:00<00:00, 751.64it/s]Loading weights:  58%|█████▊    | 195/338 [00:00<00:00, 993.74it/s]Loading weights:  94%|█████████▍| 317/338 [00:00<00:00, 1087.52it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1065.98it/s]
+{"tag": "v1_rl4c", "lang": "veri", "split": "train", "seconds": 217.4} greedy pass@1=0.862 sampled pass@1=0.838
+AFTER_GRPO_DONE

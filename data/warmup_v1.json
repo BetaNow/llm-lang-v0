@@ -1,0 +1,595 @@
+{
+ "rows": [
+  {
+   "task": "lcm",
+   "completion": "```veri\ndef lcm(a: int, b: int) -> int:\n    requires a > 0 and b > 0\n    ensures result > 0 and result % a == 0 and result % b == 0\n    ensures 1 <= result <= a * b\n    let result: int = a\n    while result % b != 0:\n        result = result + a\n    return result\n\n```",
+   "score_v3": 0.545
+  },
+  {
+   "task": "is_leap",
+   "completion": "```veri\ndef is_leap(year: int) -> bool:\n    requires year > 0\n    ensures result == (year % 4 == 0 and (year % 100 != 0 or year % 400 == 0))\n    if year % 4 == 0:\n        if year % 100 == 0:\n            if year % 400 == 0:\n                return True\n            else:\n                return False\n        else:\n            return True\n    else:\n        return False\n\n```",
+   "score_v3": 1.0
+  },
+  {
+   "task": "same_sign",
+   "completion": "```veri\ndef same_sign(a: int, b: int) -> bool:\n    ensures result == (a > 0 and b > 0) or (a < 0 and b < 0)\n    if a > 0 and b > 0:\n        return True\n    elif a < 0 and b < 0:\n        return True\n    else:\n        return False\n\n```",
+   "score_v3": 0.75
+  },
+  {
+   "task": "median3",
+   "completion": "```veri\ndef median3(a: int, b: int, c: int) -> int:\n    ensures result == a or result == b or result == c\n    ensures result == sorted([a,b,c])[1]\n    if a <= b:\n        if b <= c:\n            return b\n        elif a <= c:\n            return c\n        else:\n            return a\n    else:\n        if a <= c:\n            return a\n        elif b <= c:\n            return c\n        else:\n            return b\n\n```",
+   "score_v3": 1.0
+  },
+  {
+   "task": "elementwise_max",
+   "completion": "```veri\ndef elementwise_max(xs: list[int], ys: list[int]) -> list[int]:\n    requires len(xs) == len(ys)\n    ensures len(result) == len(xs)\n    ensures result == [max(xs[i], ys[i]) for i in range(len(xs))]\n    let result: list[int] = []\n    for i in range(len(xs)):\n        if xs[i] > ys[i]:\n            result.append(xs[i])\n        else:\n            result.append(ys[i])\n    return result\n\n```",
+   "score_v3": 1.0
+  },
+  {
+   "task": "count_occ",
+   "completion": "```veri\ndef count_occ(xs: list[int], v: int) -> int:\n    ensures 0 <= result <= len(xs)\n    ensures result == len([x for x in xs if x == v])\n    let total: int = 0\n    for x in xs:\n        if x == v:\n            total += 1\n    return total\n\n```",
+   "score_v3": 1.0
+  },
+  {
+   "task": "pairwise_diff",
+   "completion": "```veri\ndef pairwise_diff(xs: list[int]) -> list[int]:\n    ensures len(result) == max(len(xs) - 1, 0)\n    ensures result == [xs[i+1]-xs[i] for i in range(len(xs)-1)]\n    let result: list[int] = []\n    for i in range(len(xs) - 1):\n        result.append(xs[i + 1] - xs[i])\n    return result\n\n```",
+   "score_v3": 1.0
+  },
+  {
+   "task": "count_evens",
+   "completion": "```veri\ndef count_evens(xs: list[int]) -> int:\n    ensures 0 <= result <= len(xs)\n    ensures result == len([x for x in xs if x % 2 == 0])\n    let count: int = 0\n    for x in xs:\n        if x % 2 == 0:\n            count += 1\n    return count\n\n```",
+   "score_v3": 1.0
+  },
+  {
+   "task": "dedupe",
+   "completion": "```veri\ndef dedupe(xs: list[int]) -> list[int]:\n    ensures len(result) <= len(xs)\n    ensures all(x in result for x in xs)\n    ensures all(result[i] in xs[i:] for i in range(len(result)))\n    let result: list[int] = []\n    for x in xs:\n        if x not in result:\n            result.append(x)\n    return result\n\n```",
+   "score_v3": 0.5
+  },
+  {
+   "task": "remove_value",
+   "completion": "```veri\ndef remove_value(xs: list[int], v: int) -> list[int]:\n    ensures v not in result\n    ensures len(result) <= len(xs)\n    ensures len(result) == len([v for x in xs if x != v])\n    ensures all(x in xs for x in result)\n    let result: list[int] = []\n    for x in xs:\n        if x != v:\n            result.append(x)\n    return result\n\n```",
+   "score_v3": 0.611
+  },
+  {
+   "task": "dot_product",
+   "completion": "```veri\ndef dot_product(xs: list[int], ys: list[int]) -> int:\n    requires len(xs) == len(ys)\n    ensures result == sum([xs[i] * ys[i] for i in range(len(xs))])\n    let total: int = 0\n    for i in range(len(xs)):\n        total = total + xs[i] * ys[i]\n    return total\n\n```",
+   "score_v3": 1.0
+  },
+  {
+   "task": "index_of",
+   "completion": "```veri\ndef index_of(xs: list[int], v: int) -> int:\n    ensures -1 <= result < len(xs)\n    ensures result == -1 or xs[result] == v\n    ensures all(xs[i] < v for i in range(result)[:])\n    for i in range(len(xs)):\n        if xs[i] == v:\n            return i\n    return -1\n\n```",
+   "score_v3": 0.5
+  },
+  {
+   "task": "squares",
+   "completion": "```veri\ndef squares(n: int) -> list[int]:\n    requires 0 <= n <= 100\n    ensures len(result) == n\n    ensures all(result[i] == i*i for i in range(n))\n    let result: list[int] = []\n    for i in range(n):\n        result.append(i * i)\n    return result\n\n```",
+   "score_v3": 1.0
+  },
+  {
+   "task": "count_greater",
+   "completion": "```veri\ndef count_greater(xs: list[int], t: int) -> int:\n    ensures 0 <= result <= len(xs)\n    ensures result == sum(1 for x in xs if x > t)\n    let count: int = 0\n    for x in xs:\n        if x > t:\n            count += 1\n    return count\n\n```",
+   "score_v3": 1.0
+  },
+  {
+   "task": "sum_list",
+   "completion": "```veri\ndef sum_list(xs: list[int]) -> int:\n    ensures result == sum(xs)\n    let total: int = 0\n    for x in xs:\n        total = total + x\n    return total\n\n```",
+   "score_v3": 1.0
+  },
+  {
+   "task": "last_index_of",
+   "completion": "```veri\ndef last_index_of(xs: list[int], v: int) -> int:\n    ensures -1 <= result < len(xs)\n    ensures result == -1 or xs[result] == v\n    ensures result == -1 or (1 <= result < len(xs)) and (xs[result] == v)\n    let i: int = len(xs) - 1\n    while i >= 0:\n        if xs[i] == v:\n            return i\n        i = i - 1\n    return -1\n\n```",
+   "score_v3": 0.5
+  },
+  {
+   "task": "count_primes_upto",
+   "completion": "```veri\ndef count_primes_upto(n: int) -> int:\n    requires 0 <= n <= 300\n    ensures 0 <= result <= n // 2 + 1\n    ensures n < 2 or result >= 1\n    ensures result == sum(1 for x in range(2, n + 1) if is_prime(x))\n    let count: int = 0\n    for i in range(2, n + 1):\n        if is_prime(i):\n            count += 1\n    return count\n\ndef is_prime(num: int) -> bool:\n    if num <= 1:\n        return False\n    for i in range(2, num // 2 + 1):\n        if num % i == 0:\n            return False\n    return True\n\n```",
+   "score_v3": 1.0
+  },
+  {
+   "task": "distinct_count3",
+   "completion": "```veri\ndef distinct_count3(a: int, b: int, c: int) -> int:\n    ensures 1 <= result <= 3\n    if a == b:\n        if b == c:\n            return 1\n        else:\n            return 2\n    elif a == c:\n        return 2\n    elif b == c:\n        return 2\n    else:\n        return 3\n\n```",
+   "score_v3": 0.656
+  },
+  {
+   "task": "replace_value",
+   "completion": "```veri\ndef replace_value(xs: list[int], old: int, new: int) -> list[int]:\n    ensures len(result) == len(xs)\n    ensures old == new or old not in result\n    ensures result == [(x if x != old else new) for x in xs]\n    let result: list[int] = []\n    for x in xs:\n        if x == old:\n            result.append(new)\n        else:\n            result.append(x)\n    return result\n\n```",
+   "score_v3": 1.0
+  }
+ ],
+ "stats": [
+  {
+   "task": "sign",
+   "candidates": 47,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "power",
+   "candidates": 45,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "reverse_number",
+   "candidates": 47,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "lcm",
+   "candidates": 35,
+   "sound_and_useful": 1,
+   "score_v3": 0.545,
+   "kept": [
+    "1 <= result <= a * b"
+   ]
+  },
+  {
+   "task": "collatz_steps",
+   "candidates": 46,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "digit_sum",
+   "candidates": 35,
+   "sound_and_useful": 1,
+   "score_v3": 0.062,
+   "kept": [
+    "0 <= result <= n"
+   ]
+  },
+  {
+   "task": "factorial",
+   "candidates": 51,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "count_digits",
+   "candidates": 37,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "clamp",
+   "candidates": 43,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "binary_ones",
+   "candidates": 57,
+   "sound_and_useful": 2,
+   "score_v3": 0.062,
+   "kept": [
+    "result <= n"
+   ]
+  },
+  {
+   "task": "fib",
+   "candidates": 39,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "grade",
+   "candidates": 46,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "days_in_month",
+   "candidates": 46,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "is_leap",
+   "candidates": 31,
+   "sound_and_useful": 1,
+   "score_v3": 1.0,
+   "kept": [
+    "result == (year % 4 == 0 and (year % 100 != 0 or year % 400 == 0))"
+   ]
+  },
+  {
+   "task": "same_sign",
+   "candidates": 47,
+   "sound_and_useful": 1,
+   "score_v3": 0.75,
+   "kept": [
+    "result == (a > 0 and b > 0) or (a < 0 and b < 0)"
+   ]
+  },
+  {
+   "task": "median3",
+   "candidates": 37,
+   "sound_and_useful": 2,
+   "score_v3": 1.0,
+   "kept": [
+    "result == sorted([a,b,c])[1]"
+   ]
+  },
+  {
+   "task": "quadrant",
+   "candidates": 33,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "two_sum_exists",
+   "candidates": 37,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "elementwise_max",
+   "candidates": 35,
+   "sound_and_useful": 3,
+   "score_v3": 1.0,
+   "kept": [
+    "result == [max(xs[i], ys[i]) for i in range(len(xs))]"
+   ]
+  },
+  {
+   "task": "sum_even_positions",
+   "candidates": 35,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "is_sorted",
+   "candidates": 30,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "count_occ",
+   "candidates": 23,
+   "sound_and_useful": 1,
+   "score_v3": 1.0,
+   "kept": [
+    "result == len([x for x in xs if x == v])"
+   ]
+  },
+  {
+   "task": "is_palindrome_list",
+   "candidates": 51,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "clamp_all",
+   "candidates": 35,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "pairwise_diff",
+   "candidates": 37,
+   "sound_and_useful": 4,
+   "score_v3": 1.0,
+   "kept": [
+    "result == [xs[i+1]-xs[i] for i in range(len(xs)-1)]"
+   ]
+  },
+  {
+   "task": "max_profit",
+   "candidates": 31,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "is_permutation",
+   "candidates": 33,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "count_evens",
+   "candidates": 42,
+   "sound_and_useful": 2,
+   "score_v3": 1.0,
+   "kept": [
+    "result == len([x for x in xs if x % 2 == 0])"
+   ]
+  },
+  {
+   "task": "max_subarray_sum",
+   "candidates": 46,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "dedupe",
+   "candidates": 47,
+   "sound_and_useful": 2,
+   "score_v3": 0.5,
+   "kept": [
+    "all(result[i] in xs[i:] for i in range(len(result)))"
+   ]
+  },
+  {
+   "task": "remove_value",
+   "candidates": 34,
+   "sound_and_useful": 2,
+   "score_v3": 0.611,
+   "kept": [
+    "len(result) == len([v for x in xs if x != v])",
+    "all(x in xs for x in result)"
+   ]
+  },
+  {
+   "task": "dot_product",
+   "candidates": 36,
+   "sound_and_useful": 1,
+   "score_v3": 1.0,
+   "kept": [
+    "result == sum([xs[i] * ys[i] for i in range(len(xs))])"
+   ]
+  },
+  {
+   "task": "max_frequency",
+   "candidates": 47,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "count_inversions",
+   "candidates": 32,
+   "sound_and_useful": 1,
+   "score_v3": 0.032,
+   "kept": [
+    "0 <= result <= len(xs) * (len(xs) + 1) // 2"
+   ]
+  },
+  {
+   "task": "index_of",
+   "candidates": 42,
+   "sound_and_useful": 1,
+   "score_v3": 0.5,
+   "kept": [
+    "all(xs[i] < v for i in range(result)[:])"
+   ]
+  },
+  {
+   "task": "window_sums",
+   "candidates": 41,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "squares",
+   "candidates": 27,
+   "sound_and_useful": 1,
+   "score_v3": 1.0,
+   "kept": [
+    "all(result[i] == i*i for i in range(n))"
+   ]
+  },
+  {
+   "task": "count_greater",
+   "candidates": 17,
+   "sound_and_useful": 2,
+   "score_v3": 1.0,
+   "kept": [
+    "result == sum(1 for x in xs if x > t)"
+   ]
+  },
+  {
+   "task": "take_while_positive",
+   "candidates": 37,
+   "sound_and_useful": 1,
+   "score_v3": 0.294,
+   "kept": [
+    "all(result[i] >= xs[i] for i in range(len(result)))"
+   ]
+  },
+  {
+   "task": "sum_list",
+   "candidates": 34,
+   "sound_and_useful": 1,
+   "score_v3": 1.0,
+   "kept": [
+    "result == sum(xs)"
+   ]
+  },
+  {
+   "task": "count_peaks",
+   "candidates": 32,
+   "sound_and_useful": 3,
+   "score_v3": 0.167,
+   "kept": [
+    "0 <= result <= len(xs)"
+   ]
+  },
+  {
+   "task": "last_index_of",
+   "candidates": 38,
+   "sound_and_useful": 1,
+   "score_v3": 0.5,
+   "kept": [
+    "result == -1 or (1 <= result < len(xs)) and (xs[result] == v)"
+   ]
+  },
+  {
+   "task": "bit_length",
+   "candidates": 41,
+   "sound_and_useful": 1,
+   "score_v3": 0.038,
+   "kept": [
+    "-1 <= result < 32"
+   ]
+  },
+  {
+   "task": "count_primes_upto",
+   "candidates": 27,
+   "sound_and_useful": 2,
+   "score_v3": 1.0,
+   "kept": [
+    "result == sum(1 for x in range(2, n + 1) if is_prime(x))"
+   ]
+  },
+  {
+   "task": "is_palindrome_number",
+   "candidates": 31,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "lcm_upto",
+   "candidates": 39,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "max_digit",
+   "candidates": 39,
+   "sound_and_useful": 2,
+   "score_v3": 0.08,
+   "kept": [
+    "result <= n"
+   ]
+  },
+  {
+   "task": "strip_factor",
+   "candidates": 29,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "binomial",
+   "candidates": 37,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "trick_winner",
+   "candidates": 34,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "valid_date",
+   "candidates": 54,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "ordinal_suffix",
+   "candidates": 59,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "distinct_count3",
+   "candidates": 45,
+   "sound_and_useful": 5,
+   "score_v3": 0.656,
+   "kept": [
+    "1 <= result <= 3"
+   ]
+  },
+  {
+   "task": "is_business_day",
+   "candidates": 37,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "discount_price",
+   "candidates": 42,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "water_state",
+   "candidates": 27,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "next_day",
+   "candidates": 34,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "drop_while_less",
+   "candidates": 39,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "run_lengths",
+   "candidates": 44,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "has_duplicate",
+   "candidates": 29,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  },
+  {
+   "task": "replace_value",
+   "candidates": 20,
+   "sound_and_useful": 2,
+   "score_v3": 1.0,
+   "kept": [
+    "result == [(x if x != old else new) for x in xs]"
+   ]
+  },
+  {
+   "task": "chunk_sums",
+   "candidates": 46,
+   "sound_and_useful": 0,
+   "score_v3": 0.0,
+   "kept": []
+  }
+ ],
+ "args": {
+  "body_adapter": "runs/grpo/final",
+  "n_bodies": 8,
+  "n_contracts": 16,
+  "min_score": 0.5,
+  "out": "data/warmup_v1.json"
+ }
+}

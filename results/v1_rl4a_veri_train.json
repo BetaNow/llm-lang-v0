@@ -1,0 +1,68 @@
+{
+ "greedy": {
+  "pass@1": 0.8165137614678899,
+  "tasks_solved_any": 89,
+  "n_samples": 109,
+  "parse_rate": 0.9724770642201835,
+  "mean_test_frac": 0.912705031971087,
+  "outcomes": {
+   "ok": 1096,
+   "ensures_violation": 26,
+   "wrong_answer": 30,
+   "timeout": 5
+  },
+  "check_rate": 0.963302752293578,
+  "first_error_kinds": {
+   "ensures_violation": 10,
+   "name_error": 1,
+   "parse_error": 3,
+   "timeout": 1
+  },
+  "mean_reward": 0.9288017792604948,
+  "contracts": {
+   "own_contracts_per_program": 0.14150943396226415,
+   "share_with_own_contracts": 0.14150943396226415,
+   "sound_share_of_those": 0.8,
+   "mutant_kill_rate": 0.12203389830508475,
+   "share_with_result_clause": 0.14150943396226415,
+   "wrong_output_rejection": 0.07930424528301887
+  }
+ },
+ "sampled": {
+  "pass@1": 0.8176605504587156,
+  "tasks_solved_any": 95,
+  "n_samples": 872,
+  "parse_rate": 0.9747706422018348,
+  "mean_test_frac": 0.9065540728384764,
+  "outcomes": {
+   "ok": 8709,
+   "ensures_violation": 240,
+   "wrong_answer": 245,
+   "timeout": 40
+  },
+  "check_rate": 0.9610091743119266,
+  "first_error_kinds": {
+   "ensures_violation": 83,
+   "parse_error": 22,
+   "name_error": 8,
+   "type_error": 3,
+   "missing_return": 1,
+   "timeout": 8
+  },
+  "mean_reward": 0.9242667500695024,
+  "contracts": {
+   "own_contracts_per_program": 0.1423529411764706,
+   "share_with_own_contracts": 0.1411764705882353,
+   "sound_share_of_those": 0.8,
+   "mutant_kill_rate": 0.12713310580204779,
+   "share_with_result_clause": 0.1411764705882353,
+   "wrong_output_rejection": 0.0830514705882353
+  }
+ },
+ "n_tasks": 109,
+ "lang": "veri",
+ "split": "train",
+ "tag": "v1_rl4a",
+ "adapter": "runs/grpo_4a/final",
+ "seconds": 181.6
+}

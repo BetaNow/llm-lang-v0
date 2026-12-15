@@ -1,0 +1,7 @@
+GEN_DONE
+SFT_DONE
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 64/338 [00:00<00:00, 637.92it/s]Loading weights:  54%|█████▍    | 183/338 [00:00<00:00, 960.98it/s]Loading weights:  91%|█████████▏| 309/338 [00:00<00:00, 1093.35it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1049.92it/s]
+{"tag": "v1_sft4", "lang": "veri", "split": "test", "seconds": 169.0} greedy pass@1=0.273 sampled pass@1=0.127
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 76/338 [00:00<00:00, 727.11it/s]Loading weights:  60%|█████▉    | 202/338 [00:00<00:00, 1034.00it/s]Loading weights:  97%|█████████▋| 329/338 [00:00<00:00, 1130.72it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1094.46it/s]
+{"tag": "v1_sft4", "lang": "veri", "split": "train", "seconds": 498.9} greedy pass@1=0.321 sampled pass@1=0.167
+WARMUP_ALL_DONE

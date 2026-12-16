@@ -81,3 +81,4 @@ typing-extensions==4.16.0
 typing-inspection==0.4.5
 tzdata==2026.6
 xxhash==4.1.0
+z3-solver==5.5.0.0

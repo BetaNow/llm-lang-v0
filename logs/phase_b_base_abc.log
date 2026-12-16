@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 77/338 [00:00<00:00, 760.76it/s]Loading weights:  62%|██████▏   | 208/338 [00:00<00:00, 1064.76it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1134.33it/s]
+{"arm": "a", "seconds": 153.2, "pass_rate_all_programs": 0.063}
+{"arm": "b", "seconds": 164.2, "pass_rate_all_programs": 0.111}
+{"arm": "c", "seconds": 162.5, "pass_rate_all_programs": 0.115}
+PHASE_B_KILLED gpu at 15666 MiB
+PHASE_B_EXIT 143

@@ -1,0 +1,16 @@
+d2d3dae9676b84f829eeb2ca9b5cd1473768ab63765041d458d77a1d4109ef09  veri-run4-training-logs.tar.gz
+2d52df6d259782101f656390f47f04aab6d29680d5a2e1f73f929ae61b800259  veri-run4a-grpo-lora.tar.gz
+9ee00b8827bbfc1c29b6323cdf38078324590d5dad5773743975c639b0605e67  veri-run4b-grpo-lora.tar.gz
+b3ab28a75beb21e53ebc6740edb2f22b427abf9ccf476443ee8fb8b320e6fd98  veri-run4c-grpo-lora.tar.gz
+c1af3b83638ca9a3520d095cd52cff3dffe73280814d200f7bffa8f3b70d46a4  veri-v1-warmup-lora.tar.gz
+total 541308
+drwxr-xr-x  3 alphanow betanow      4096 Dec 15 22:33 .
+drwxr-xr-x 12 alphanow betanow      4096 Dec 15 22:33 ..
+-rw-r--r--  1 alphanow betanow       472 Dec 15 22:33 SHA256SUMS
+drwxr-xr-x  7 alphanow betanow      4096 Dec 15 22:33 stage
+-rw-r--r--  1 alphanow betanow    221750 Dec 15 22:33 veri-run4-training-logs.tar.gz
+-rw-r--r--  1 alphanow betanow 138847053 Dec 15 22:33 veri-run4a-grpo-lora.tar.gz
+-rw-r--r--  1 alphanow betanow 138839141 Dec 15 22:33 veri-run4b-grpo-lora.tar.gz
+-rw-r--r--  1 alphanow betanow 138817770 Dec 15 22:33 veri-run4c-grpo-lora.tar.gz
+-rw-r--r--  1 alphanow betanow 137540281 Dec 15 22:33 veri-v1-warmup-lora.tar.gz
+PACK_DONE

@@ -1,0 +1,1266 @@
+{
+ "tags": {
+  "v1_base_veri_test": {
+   "programs": 495,
+   "compiled": 103,
+   "analysed": 103,
+   "not_analysed": {
+    "unsupported": 0,
+    "budget": 0,
+    "crash": 0
+   },
+   "all": {
+    "wrong_programs": 39,
+    "correct_programs": 64,
+    "wrong_caught_statically": {
+     "share": 0.641,
+     "lo": 0.4359,
+     "hi": 0.8205,
+     "k": 25,
+     "n": 39
+    },
+    "wrong_refuted": {
+     "share": 0.3077,
+     "lo": 0.1522,
+     "hi": 0.5,
+     "k": 12,
+     "n": 39
+    },
+    "wrong_confirmed_error": {
+     "share": 0.4359,
+     "lo": 0.25,
+     "hi": 0.6154,
+     "k": 17,
+     "n": 39
+    },
+    "wrong_warned": {
+     "share": 0.641,
+     "lo": 0.4359,
+     "hi": 0.8148,
+     "k": 25,
+     "n": 39
+    },
+    "wrong_flagged_at_run_time": {
+     "share": 0.7179,
+     "lo": 0.5278,
+     "hi": 0.881,
+     "k": 28,
+     "n": 39
+    },
+    "wrong_caught_statically_or_flagged": {
+     "share": 0.7436,
+     "lo": 0.5526,
+     "hi": 0.9,
+     "k": 29,
+     "n": 39
+    },
+    "silent_wrong_caught_statically": {
+     "share": 0.0909,
+     "lo": 0.0,
+     "hi": 0.3333,
+     "k": 1,
+     "n": 11
+    },
+    "wrong_proved": {
+     "share": 0.2051,
+     "lo": 0.0571,
+     "hi": 0.3889,
+     "k": 8,
+     "n": 39
+    },
+    "correct_proved": {
+     "share": 0.4219,
+     "lo": 0.2,
+     "hi": 0.6351,
+     "k": 27,
+     "n": 64
+    },
+    "correct_unknown": {
+     "share": 0.5625,
+     "lo": 0.3538,
+     "hi": 0.7808,
+     "k": 36,
+     "n": 64
+    },
+    "correct_refuted": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 64
+    },
+    "correct_no_ensures": {
+     "share": 0.0156,
+     "lo": 0.0,
+     "hi": 0.0556,
+     "k": 1,
+     "n": 64
+    },
+    "correct_warned": {
+     "share": 0.0938,
+     "lo": 0.0,
+     "hi": 0.2059,
+     "k": 6,
+     "n": 64
+    },
+    "correct_confirmed_error": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 64
+    }
+   },
+   "strong": {
+    "wrong_programs": 12,
+    "correct_programs": 17,
+    "wrong_caught_statically": {
+     "share": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "k": 12,
+     "n": 12
+    },
+    "wrong_refuted": {
+     "share": 0.4167,
+     "lo": 0.0909,
+     "hi": 0.9,
+     "k": 5,
+     "n": 12
+    },
+    "wrong_confirmed_error": {
+     "share": 0.6667,
+     "lo": 0.2222,
+     "hi": 0.9167,
+     "k": 8,
+     "n": 12
+    },
+    "wrong_warned": {
+     "share": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "k": 12,
+     "n": 12
+    },
+    "wrong_flagged_at_run_time": {
+     "share": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "k": 12,
+     "n": 12
+    },
+    "wrong_caught_statically_or_flagged": {
+     "share": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "k": 12,
+     "n": 12
+    },
+    "silent_wrong_caught_statically": {
+     "share": null,
+     "n": 0
+    },
+    "wrong_proved": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 12
+    },
+    "correct_proved": {
+     "share": 0.1765,
+     "lo": 0.0,
+     "hi": 0.5,
+     "k": 3,
+     "n": 17
+    },
+    "correct_unknown": {
+     "share": 0.8235,
+     "lo": 0.5,
+     "hi": 1.0,
+     "k": 14,
+     "n": 17
+    },
+    "correct_refuted": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 17
+    },
+    "correct_no_ensures": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 17
+    },
+    "correct_warned": {
+     "share": 0.1176,
+     "lo": 0.0,
+     "hi": 0.3077,
+     "k": 2,
+     "n": 17
+    },
+    "correct_confirmed_error": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 17
+    }
+   },
+   "weak": {
+    "wrong_programs": 27,
+    "correct_programs": 47,
+    "wrong_caught_statically": {
+     "share": 0.4815,
+     "lo": 0.2727,
+     "hi": 0.6923,
+     "k": 13,
+     "n": 27
+    },
+    "wrong_refuted": {
+     "share": 0.2593,
+     "lo": 0.0968,
+     "hi": 0.4483,
+     "k": 7,
+     "n": 27
+    },
+    "wrong_confirmed_error": {
+     "share": 0.3333,
+     "lo": 0.1739,
+     "hi": 0.5,
+     "k": 9,
+     "n": 27
+    },
+    "wrong_warned": {
+     "share": 0.4815,
+     "lo": 0.2727,
+     "hi": 0.7037,
+     "k": 13,
+     "n": 27
+    },
+    "wrong_flagged_at_run_time": {
+     "share": 0.5926,
+     "lo": 0.3636,
+     "hi": 0.8077,
+     "k": 16,
+     "n": 27
+    },
+    "wrong_caught_statically_or_flagged": {
+     "share": 0.6296,
+     "lo": 0.4074,
+     "hi": 0.84,
+     "k": 17,
+     "n": 27
+    },
+    "silent_wrong_caught_statically": {
+     "share": 0.0909,
+     "lo": 0.0,
+     "hi": 0.3333,
+     "k": 1,
+     "n": 11
+    },
+    "wrong_proved": {
+     "share": 0.2963,
+     "lo": 0.087,
+     "hi": 0.5172,
+     "k": 8,
+     "n": 27
+    },
+    "correct_proved": {
+     "share": 0.5106,
+     "lo": 0.2391,
+     "hi": 0.7347,
+     "k": 24,
+     "n": 47
+    },
+    "correct_unknown": {
+     "share": 0.4681,
+     "lo": 0.2459,
+     "hi": 0.7368,
+     "k": 22,
+     "n": 47
+    },
+    "correct_refuted": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 47
+    },
+    "correct_no_ensures": {
+     "share": 0.0213,
+     "lo": 0.0,
+     "hi": 0.0789,
+     "k": 1,
+     "n": 47
+    },
+    "correct_warned": {
+     "share": 0.0851,
+     "lo": 0.0,
+     "hi": 0.2273,
+     "k": 4,
+     "n": 47
+    },
+    "correct_confirmed_error": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 47
+    }
+   }
+  },
+  "v1_rl_veri_test": {
+   "programs": 495,
+   "compiled": 458,
+   "analysed": 458,
+   "not_analysed": {
+    "unsupported": 0,
+    "budget": 0,
+    "crash": 0
+   },
+   "all": {
+    "wrong_programs": 131,
+    "correct_programs": 327,
+    "wrong_caught_statically": {
+     "share": 0.458,
+     "lo": 0.237,
+     "hi": 0.6794,
+     "k": 60,
+     "n": 131
+    },
+    "wrong_refuted": {
+     "share": 0.4198,
+     "lo": 0.1988,
+     "hi": 0.6522,
+     "k": 55,
+     "n": 131
+    },
+    "wrong_confirmed_error": {
+     "share": 0.1145,
+     "lo": 0.0,
+     "hi": 0.2555,
+     "k": 15,
+     "n": 131
+    },
+    "wrong_warned": {
+     "share": 0.4885,
+     "lo": 0.2556,
+     "hi": 0.7117,
+     "k": 64,
+     "n": 131
+    },
+    "wrong_flagged_at_run_time": {
+     "share": 0.5191,
+     "lo": 0.2755,
+     "hi": 0.7536,
+     "k": 68,
+     "n": 131
+    },
+    "wrong_caught_statically_or_flagged": {
+     "share": 0.5191,
+     "lo": 0.2847,
+     "hi": 0.7568,
+     "k": 68,
+     "n": 131
+    },
+    "silent_wrong_caught_statically": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 63
+    },
+    "wrong_proved": {
+     "share": 0.3282,
+     "lo": 0.1053,
+     "hi": 0.5631,
+     "k": 43,
+     "n": 131
+    },
+    "correct_proved": {
+     "share": 0.4465,
+     "lo": 0.2936,
+     "hi": 0.5974,
+     "k": 146,
+     "n": 327
+    },
+    "correct_unknown": {
+     "share": 0.4985,
+     "lo": 0.3459,
+     "hi": 0.6574,
+     "k": 163,
+     "n": 327
+    },
+    "correct_refuted": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 327
+    },
+    "correct_no_ensures": {
+     "share": 0.055,
+     "lo": 0.0,
+     "hi": 0.138,
+     "k": 18,
+     "n": 327
+    },
+    "correct_warned": {
+     "share": 0.0122,
+     "lo": 0.0,
+     "hi": 0.0304,
+     "k": 4,
+     "n": 327
+    },
+    "correct_confirmed_error": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 327
+    }
+   },
+   "strong": {
+    "wrong_programs": 33,
+    "correct_programs": 111,
+    "wrong_caught_statically": {
+     "share": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "k": 33,
+     "n": 33
+    },
+    "wrong_refuted": {
+     "share": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "k": 33,
+     "n": 33
+    },
+    "wrong_confirmed_error": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 33
+    },
+    "wrong_warned": {
+     "share": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "k": 33,
+     "n": 33
+    },
+    "wrong_flagged_at_run_time": {
+     "share": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "k": 33,
+     "n": 33
+    },
+    "wrong_caught_statically_or_flagged": {
+     "share": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "k": 33,
+     "n": 33
+    },
+    "silent_wrong_caught_statically": {
+     "share": null,
+     "n": 0
+    },
+    "wrong_proved": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 33
+    },
+    "correct_proved": {
+     "share": 0.3964,
+     "lo": 0.1466,
+     "hi": 0.6667,
+     "k": 44,
+     "n": 111
+    },
+    "correct_unknown": {
+     "share": 0.6036,
+     "lo": 0.3302,
+     "hi": 0.8571,
+     "k": 67,
+     "n": 111
+    },
+    "correct_refuted": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 111
+    },
+    "correct_no_ensures": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 111
+    },
+    "correct_warned": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 111
+    },
+    "correct_confirmed_error": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 111
+    }
+   },
+   "weak": {
+    "wrong_programs": 98,
+    "correct_programs": 216,
+    "wrong_caught_statically": {
+     "share": 0.2755,
+     "lo": 0.07,
+     "hi": 0.5152,
+     "k": 27,
+     "n": 98
+    },
+    "wrong_refuted": {
+     "share": 0.2245,
+     "lo": 0.0192,
+     "hi": 0.4568,
+     "k": 22,
+     "n": 98
+    },
+    "wrong_confirmed_error": {
+     "share": 0.1531,
+     "lo": 0.0,
+     "hi": 0.3365,
+     "k": 15,
+     "n": 98
+    },
+    "wrong_warned": {
+     "share": 0.3163,
+     "lo": 0.0854,
+     "hi": 0.5714,
+     "k": 31,
+     "n": 98
+    },
+    "wrong_flagged_at_run_time": {
+     "share": 0.3571,
+     "lo": 0.1134,
+     "hi": 0.6316,
+     "k": 35,
+     "n": 98
+    },
+    "wrong_caught_statically_or_flagged": {
+     "share": 0.3571,
+     "lo": 0.1064,
+     "hi": 0.6273,
+     "k": 35,
+     "n": 98
+    },
+    "silent_wrong_caught_statically": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 63
+    },
+    "wrong_proved": {
+     "share": 0.4388,
+     "lo": 0.1644,
+     "hi": 0.7103,
+     "k": 43,
+     "n": 98
+    },
+    "correct_proved": {
+     "share": 0.4722,
+     "lo": 0.2765,
+     "hi": 0.659,
+     "k": 102,
+     "n": 216
+    },
+    "correct_unknown": {
+     "share": 0.4444,
+     "lo": 0.2615,
+     "hi": 0.6413,
+     "k": 96,
+     "n": 216
+    },
+    "correct_refuted": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 216
+    },
+    "correct_no_ensures": {
+     "share": 0.0833,
+     "lo": 0.0,
+     "hi": 0.2083,
+     "k": 18,
+     "n": 216
+    },
+    "correct_warned": {
+     "share": 0.0185,
+     "lo": 0.0,
+     "hi": 0.0462,
+     "k": 4,
+     "n": 216
+    },
+    "correct_confirmed_error": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 216
+    }
+   }
+  },
+  "v1_rl3_veri_test": {
+   "programs": 495,
+   "compiled": 437,
+   "analysed": 437,
+   "not_analysed": {
+    "unsupported": 0,
+    "budget": 0,
+    "crash": 0
+   },
+   "all": {
+    "wrong_programs": 176,
+    "correct_programs": 261,
+    "wrong_caught_statically": {
+     "share": 0.5568,
+     "lo": 0.3743,
+     "hi": 0.7394,
+     "k": 98,
+     "n": 176
+    },
+    "wrong_refuted": {
+     "share": 0.5568,
+     "lo": 0.3744,
+     "hi": 0.7337,
+     "k": 98,
+     "n": 176
+    },
+    "wrong_confirmed_error": {
+     "share": 0.0511,
+     "lo": 0.0,
+     "hi": 0.1646,
+     "k": 9,
+     "n": 176
+    },
+    "wrong_warned": {
+     "share": 0.5568,
+     "lo": 0.3716,
+     "hi": 0.7325,
+     "k": 98,
+     "n": 176
+    },
+    "wrong_flagged_at_run_time": {
+     "share": 0.6989,
+     "lo": 0.5206,
+     "hi": 0.8667,
+     "k": 123,
+     "n": 176
+    },
+    "wrong_caught_statically_or_flagged": {
+     "share": 0.6989,
+     "lo": 0.5165,
+     "hi": 0.8662,
+     "k": 123,
+     "n": 176
+    },
+    "silent_wrong_caught_statically": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 53
+    },
+    "wrong_proved": {
+     "share": 0.125,
+     "lo": 0.0225,
+     "hi": 0.2609,
+     "k": 22,
+     "n": 176
+    },
+    "correct_proved": {
+     "share": 0.5517,
+     "lo": 0.3722,
+     "hi": 0.7199,
+     "k": 144,
+     "n": 261
+    },
+    "correct_unknown": {
+     "share": 0.41,
+     "lo": 0.2452,
+     "hi": 0.5842,
+     "k": 107,
+     "n": 261
+    },
+    "correct_refuted": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 261
+    },
+    "correct_no_ensures": {
+     "share": 0.0383,
+     "lo": 0.0,
+     "hi": 0.1124,
+     "k": 10,
+     "n": 261
+    },
+    "correct_warned": {
+     "share": 0.0268,
+     "lo": 0.0,
+     "hi": 0.0738,
+     "k": 7,
+     "n": 261
+    },
+    "correct_confirmed_error": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 261
+    }
+   },
+   "strong": {
+    "wrong_programs": 55,
+    "correct_programs": 85,
+    "wrong_caught_statically": {
+     "share": 0.9455,
+     "lo": 0.8302,
+     "hi": 1.0,
+     "k": 52,
+     "n": 55
+    },
+    "wrong_refuted": {
+     "share": 0.9455,
+     "lo": 0.8333,
+     "hi": 1.0,
+     "k": 52,
+     "n": 55
+    },
+    "wrong_confirmed_error": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 55
+    },
+    "wrong_warned": {
+     "share": 0.9455,
+     "lo": 0.8293,
+     "hi": 1.0,
+     "k": 52,
+     "n": 55
+    },
+    "wrong_flagged_at_run_time": {
+     "share": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "k": 55,
+     "n": 55
+    },
+    "wrong_caught_statically_or_flagged": {
+     "share": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "k": 55,
+     "n": 55
+    },
+    "silent_wrong_caught_statically": {
+     "share": null,
+     "n": 0
+    },
+    "wrong_proved": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 55
+    },
+    "correct_proved": {
+     "share": 0.5412,
+     "lo": 0.2394,
+     "hi": 0.8295,
+     "k": 46,
+     "n": 85
+    },
+    "correct_unknown": {
+     "share": 0.4588,
+     "lo": 0.1705,
+     "hi": 0.7703,
+     "k": 39,
+     "n": 85
+    },
+    "correct_refuted": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 85
+    },
+    "correct_no_ensures": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 85
+    },
+    "correct_warned": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 85
+    },
+    "correct_confirmed_error": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 85
+    }
+   },
+   "weak": {
+    "wrong_programs": 121,
+    "correct_programs": 176,
+    "wrong_caught_statically": {
+     "share": 0.3802,
+     "lo": 0.1885,
+     "hi": 0.5917,
+     "k": 46,
+     "n": 121
+    },
+    "wrong_refuted": {
+     "share": 0.3802,
+     "lo": 0.1802,
+     "hi": 0.5905,
+     "k": 46,
+     "n": 121
+    },
+    "wrong_confirmed_error": {
+     "share": 0.0744,
+     "lo": 0.0,
+     "hi": 0.2338,
+     "k": 9,
+     "n": 121
+    },
+    "wrong_warned": {
+     "share": 0.3802,
+     "lo": 0.1818,
+     "hi": 0.5917,
+     "k": 46,
+     "n": 121
+    },
+    "wrong_flagged_at_run_time": {
+     "share": 0.562,
+     "lo": 0.3333,
+     "hi": 0.7805,
+     "k": 68,
+     "n": 121
+    },
+    "wrong_caught_statically_or_flagged": {
+     "share": 0.562,
+     "lo": 0.3304,
+     "hi": 0.7829,
+     "k": 68,
+     "n": 121
+    },
+    "silent_wrong_caught_statically": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 53
+    },
+    "wrong_proved": {
+     "share": 0.1818,
+     "lo": 0.0336,
+     "hi": 0.3729,
+     "k": 22,
+     "n": 121
+    },
+    "correct_proved": {
+     "share": 0.5568,
+     "lo": 0.3395,
+     "hi": 0.759,
+     "k": 98,
+     "n": 176
+    },
+    "correct_unknown": {
+     "share": 0.3864,
+     "lo": 0.1895,
+     "hi": 0.5948,
+     "k": 68,
+     "n": 176
+    },
+    "correct_refuted": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 176
+    },
+    "correct_no_ensures": {
+     "share": 0.0568,
+     "lo": 0.0,
+     "hi": 0.1641,
+     "k": 10,
+     "n": 176
+    },
+    "correct_warned": {
+     "share": 0.0398,
+     "lo": 0.0,
+     "hi": 0.1067,
+     "k": 7,
+     "n": 176
+    },
+    "correct_confirmed_error": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 176
+    }
+   }
+  },
+  "v1_rl4c_veri_test": {
+   "programs": 495,
+   "compiled": 434,
+   "analysed": 434,
+   "not_analysed": {
+    "unsupported": 0,
+    "budget": 0,
+    "crash": 0
+   },
+   "all": {
+    "wrong_programs": 124,
+    "correct_programs": 310,
+    "wrong_caught_statically": {
+     "share": 0.5081,
+     "lo": 0.2961,
+     "hi": 0.7302,
+     "k": 63,
+     "n": 124
+    },
+    "wrong_refuted": {
+     "share": 0.4194,
+     "lo": 0.2185,
+     "hi": 0.6299,
+     "k": 52,
+     "n": 124
+    },
+    "wrong_confirmed_error": {
+     "share": 0.0887,
+     "lo": 0.0,
+     "hi": 0.2344,
+     "k": 11,
+     "n": 124
+    },
+    "wrong_warned": {
+     "share": 0.5806,
+     "lo": 0.3653,
+     "hi": 0.7841,
+     "k": 72,
+     "n": 124
+    },
+    "wrong_flagged_at_run_time": {
+     "share": 0.6855,
+     "lo": 0.4783,
+     "hi": 0.8673,
+     "k": 85,
+     "n": 124
+    },
+    "wrong_caught_statically_or_flagged": {
+     "share": 0.6855,
+     "lo": 0.4839,
+     "hi": 0.8712,
+     "k": 85,
+     "n": 124
+    },
+    "silent_wrong_caught_statically": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 39
+    },
+    "wrong_proved": {
+     "share": 0.2097,
+     "lo": 0.0388,
+     "hi": 0.4032,
+     "k": 26,
+     "n": 124
+    },
+    "correct_proved": {
+     "share": 0.4903,
+     "lo": 0.331,
+     "hi": 0.6474,
+     "k": 152,
+     "n": 310
+    },
+    "correct_unknown": {
+     "share": 0.4613,
+     "lo": 0.3098,
+     "hi": 0.6202,
+     "k": 143,
+     "n": 310
+    },
+    "correct_refuted": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 310
+    },
+    "correct_no_ensures": {
+     "share": 0.0484,
+     "lo": 0.0,
+     "hi": 0.1238,
+     "k": 15,
+     "n": 310
+    },
+    "correct_warned": {
+     "share": 0.0774,
+     "lo": 0.0065,
+     "hi": 0.1692,
+     "k": 24,
+     "n": 310
+    },
+    "correct_confirmed_error": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 310
+    }
+   },
+   "strong": {
+    "wrong_programs": 34,
+    "correct_programs": 102,
+    "wrong_caught_statically": {
+     "share": 0.7353,
+     "lo": 0.303,
+     "hi": 1.0,
+     "k": 25,
+     "n": 34
+    },
+    "wrong_refuted": {
+     "share": 0.7353,
+     "lo": 0.303,
+     "hi": 1.0,
+     "k": 25,
+     "n": 34
+    },
+    "wrong_confirmed_error": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 34
+    },
+    "wrong_warned": {
+     "share": 0.9706,
+     "lo": 0.875,
+     "hi": 1.0,
+     "k": 33,
+     "n": 34
+    },
+    "wrong_flagged_at_run_time": {
+     "share": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "k": 34,
+     "n": 34
+    },
+    "wrong_caught_statically_or_flagged": {
+     "share": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "k": 34,
+     "n": 34
+    },
+    "silent_wrong_caught_statically": {
+     "share": null,
+     "n": 0
+    },
+    "wrong_proved": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 34
+    },
+    "correct_proved": {
+     "share": 0.5294,
+     "lo": 0.2527,
+     "hi": 0.7927,
+     "k": 54,
+     "n": 102
+    },
+    "correct_unknown": {
+     "share": 0.4706,
+     "lo": 0.2019,
+     "hi": 0.7573,
+     "k": 48,
+     "n": 102
+    },
+    "correct_refuted": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 102
+    },
+    "correct_no_ensures": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 102
+    },
+    "correct_warned": {
+     "share": 0.0098,
+     "lo": 0.0,
+     "hi": 0.033,
+     "k": 1,
+     "n": 102
+    },
+    "correct_confirmed_error": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 102
+    }
+   },
+   "weak": {
+    "wrong_programs": 90,
+    "correct_programs": 208,
+    "wrong_caught_statically": {
+     "share": 0.4222,
+     "lo": 0.1957,
+     "hi": 0.6667,
+     "k": 38,
+     "n": 90
+    },
+    "wrong_refuted": {
+     "share": 0.3,
+     "lo": 0.1089,
+     "hi": 0.5227,
+     "k": 27,
+     "n": 90
+    },
+    "wrong_confirmed_error": {
+     "share": 0.1222,
+     "lo": 0.0,
+     "hi": 0.314,
+     "k": 11,
+     "n": 90
+    },
+    "wrong_warned": {
+     "share": 0.4333,
+     "lo": 0.2069,
+     "hi": 0.6899,
+     "k": 39,
+     "n": 90
+    },
+    "wrong_flagged_at_run_time": {
+     "share": 0.5667,
+     "lo": 0.3289,
+     "hi": 0.8039,
+     "k": 51,
+     "n": 90
+    },
+    "wrong_caught_statically_or_flagged": {
+     "share": 0.5667,
+     "lo": 0.33,
+     "hi": 0.8,
+     "k": 51,
+     "n": 90
+    },
+    "silent_wrong_caught_statically": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 39
+    },
+    "wrong_proved": {
+     "share": 0.2889,
+     "lo": 0.0571,
+     "hi": 0.52,
+     "k": 26,
+     "n": 90
+    },
+    "correct_proved": {
+     "share": 0.4712,
+     "lo": 0.2709,
+     "hi": 0.6597,
+     "k": 98,
+     "n": 208
+    },
+    "correct_unknown": {
+     "share": 0.4567,
+     "lo": 0.2678,
+     "hi": 0.6549,
+     "k": 95,
+     "n": 208
+    },
+    "correct_refuted": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 208
+    },
+    "correct_no_ensures": {
+     "share": 0.0721,
+     "lo": 0.0,
+     "hi": 0.1848,
+     "k": 15,
+     "n": 208
+    },
+    "correct_warned": {
+     "share": 0.1106,
+     "lo": 0.0049,
+     "hi": 0.245,
+     "k": 23,
+     "n": 208
+    },
+    "correct_confirmed_error": {
+     "share": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "k": 0,
+     "n": 208
+    }
+   }
+  }
+ },
+ "refs": {
+  "tasks": 55,
+  "verdicts": {
+   "PROVED": 25,
+   "UNKNOWN": 27,
+   "REFUTED": 0,
+   "NO_ENSURES": 3
+  },
+  "warned": 1
+ }
+}

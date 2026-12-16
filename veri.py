@@ -1315,7 +1315,11 @@ def analyze(src: str) -> dict:
 
 
 def main(argv):
-    """python veri.py file.veri [function arg1 arg2 ...]  (args as JSON)"""
+    """python veri.py file.veri [function arg1 arg2 ...]  (args as JSON)
+       python veri.py summarize file.veri [--json out.json]  (static summary of every function)"""
+    if len(argv) > 1 and argv[1] == "summarize":
+        import veri_summary  # imported lazily: needs z3
+        return veri_summary.main(argv[2:])
     src = open(argv[1]).read()
     res = analyze(src)
     if not res["ok"]:

@@ -1,0 +1,42 @@
+{
+ "v2": {
+  "b": {
+   "PROVED:fixed": 0,
+   "PROVED:n": 43,
+   "REFUTED:fixed": 0,
+   "REFUTED:n": 55,
+   "UNKNOWN:fixed": 0,
+   "UNKNOWN:n": 33
+  },
+  "c": {
+   "PROVED:fixed": 0,
+   "PROVED:n": 43,
+   "REFUTED:fixed": 0,
+   "REFUTED:n": 55,
+   "UNKNOWN:fixed": 0,
+   "UNKNOWN:n": 33
+  }
+ },
+ "v2base": {
+  "b": {
+   "NO_ENSURES:fixed": 0,
+   "NO_ENSURES:n": 2,
+   "PROVED:fixed": 0,
+   "PROVED:n": 8,
+   "REFUTED:fixed": 0,
+   "REFUTED:n": 12,
+   "UNKNOWN:fixed": 0,
+   "UNKNOWN:n": 17
+  },
+  "c": {
+   "NO_ENSURES:fixed": 0,
+   "NO_ENSURES:n": 2,
+   "PROVED:fixed": 0,
+   "PROVED:n": 8,
+   "REFUTED:fixed": 0,
+   "REFUTED:n": 12,
+   "UNKNOWN:fixed": 1,
+   "UNKNOWN:n": 17
+  }
+ }
+}

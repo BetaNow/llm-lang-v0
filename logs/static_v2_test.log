@@ -1,0 +1,32 @@
+2144 programs, 1327 distinct, 24 workers
+  50/1327 analysed, 10 s
+  100/1327 analysed, 34 s
+  150/1327 analysed, 66 s
+  200/1327 analysed, 66 s
+  250/1327 analysed, 66 s
+  300/1327 analysed, 66 s
+  350/1327 analysed, 66 s
+  400/1327 analysed, 66 s
+  450/1327 analysed, 66 s
+  500/1327 analysed, 66 s
+  550/1327 analysed, 66 s
+  600/1327 analysed, 66 s
+  650/1327 analysed, 66 s
+  700/1327 analysed, 66 s
+  750/1327 analysed, 66 s
+  800/1327 analysed, 66 s
+  850/1327 analysed, 71 s
+  900/1327 analysed, 71 s
+  950/1327 analysed, 90 s
+  1000/1327 analysed, 90 s
+  1050/1327 analysed, 96 s
+  1100/1327 analysed, 96 s
+  1150/1327 analysed, 105 s
+  1200/1327 analysed, 105 s
+  1250/1327 analysed, 105 s
+  1300/1327 analysed, 105 s
+  1327/1327 analysed, 117 s
+status: {'ok': 1596, 'invalid:check': 73, 'invalid:parse': 475}
+soundness: 17489 runs checked, 0 violations in 0 programs, 18 inconclusive
+spec verdicts: {'PROVED': 644, 'NO_ENSURES': 76, 'UNKNOWN': 659, 'REFUTED': 217}
+STATIC_TEST_DONE

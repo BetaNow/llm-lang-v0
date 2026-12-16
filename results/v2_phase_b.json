@@ -1,0 +1,90 @@
+{
+ "a_strict": {
+  "programs": 495,
+  "unchanged": 490,
+  "no_code_reply": 1,
+  "initially_wrong": 168,
+  "fixed": 1,
+  "changed_among_wrong": 4,
+  "initially_correct": 327,
+  "broken": 1,
+  "pass_rate": 0.6606
+ },
+ "a_keep": {
+  "programs": 495,
+  "unchanged": 491,
+  "no_code_reply": 1,
+  "initially_wrong": 168,
+  "fixed": 1,
+  "changed_among_wrong": 4,
+  "initially_correct": 327,
+  "broken": 0,
+  "pass_rate": 0.6626
+ },
+ "b_strict": {
+  "programs": 495,
+  "unchanged": 453,
+  "no_code_reply": 11,
+  "initially_wrong": 168,
+  "fixed": 2,
+  "changed_among_wrong": 40,
+  "initially_correct": 327,
+  "broken": 2,
+  "pass_rate": 0.6606
+ },
+ "b_keep": {
+  "programs": 495,
+  "unchanged": 464,
+  "no_code_reply": 11,
+  "initially_wrong": 168,
+  "fixed": 2,
+  "changed_among_wrong": 31,
+  "initially_correct": 327,
+  "broken": 0,
+  "pass_rate": 0.6646
+ },
+ "c_strict": {
+  "programs": 495,
+  "unchanged": 460,
+  "no_code_reply": 11,
+  "initially_wrong": 168,
+  "fixed": 2,
+  "changed_among_wrong": 24,
+  "initially_correct": 327,
+  "broken": 10,
+  "pass_rate": 0.6444
+ },
+ "c_keep": {
+  "programs": 495,
+  "unchanged": 471,
+  "no_code_reply": 11,
+  "initially_wrong": 168,
+  "fixed": 2,
+  "changed_among_wrong": 22,
+  "initially_correct": 327,
+  "broken": 1,
+  "pass_rate": 0.6626
+ },
+ "d_strict": {
+  "programs": 495,
+  "unchanged": 451,
+  "no_code_reply": 13,
+  "initially_wrong": 168,
+  "fixed": 2,
+  "changed_among_wrong": 31,
+  "initially_correct": 327,
+  "broken": 11,
+  "pass_rate": 0.6424
+ },
+ "d_keep": {
+  "programs": 495,
+  "unchanged": 464,
+  "no_code_reply": 13,
+  "initially_wrong": 168,
+  "fixed": 2,
+  "changed_among_wrong": 25,
+  "initially_correct": 327,
+  "broken": 4,
+  "pass_rate": 0.6566
+ }
+}

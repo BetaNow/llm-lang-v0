@@ -1,0 +1,24 @@
+{
+ "n_good": 5545,
+ "n_refs": 164,
+ "n_bad": 5599,
+ "n_good_chars": 1804741,
+ "false_rejections": [],
+ "power": {
+  "syntax": {
+   "rejected": 4497,
+   "rejected_before_end": 4282,
+   "median_position": 0.30268199233716475
+  },
+  "scope": {
+   "rejected": 5268,
+   "rejected_before_end": 4915,
+   "median_position": 0.33263598326359833
+  },
+  "types": {
+   "rejected": 5599,
+   "rejected_before_end": 5127,
+   "median_position": 0.3424657534246575
+  }
+ }
+}

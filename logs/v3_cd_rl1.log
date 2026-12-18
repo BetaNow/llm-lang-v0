@@ -1,0 +1,5 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 76/338 [00:00<00:00, 752.42it/s]Loading weights:  61%|██████    | 206/338 [00:00<00:00, 1044.15it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1108.26it/s]
+{"model": "rl1", "level": "none", "seconds": 71.7, "greedy": 0.636, "sampled": 0.659, "compile_sampled": 0.93, "dead_ends": 0}
+{"model": "rl1", "level": "syntax", "seconds": 79.1, "greedy": 0.636, "sampled": 0.648, "compile_sampled": 0.948, "dead_ends": 0}
+{"model": "rl1", "level": "scope", "seconds": 132.4, "greedy": 0.636, "sampled": 0.627, "compile_sampled": 0.939, "dead_ends": 0}
+{"model": "rl1", "level": "types", "seconds": 132.5, "greedy": 0.636, "sampled": 0.627, "compile_sampled": 0.939, "dead_ends": 0}

@@ -1,0 +1,51 @@
+{
+ "seconds": {
+  "greedy": 11.6,
+  "sampled": 60.0
+ },
+ "greedy": {
+  "pass@1": 0.6363636363636364,
+  "n": 55,
+  "compile_rate": 0.9454545454545454,
+  "first_error_kinds": {
+   "ok": 0.9454545454545454,
+   "parse_error": 0.05454545454545454
+  },
+  "tokens_mean": 70.38181818181818,
+  "off_top_steps_per_program": 0.0,
+  "share_tokens_off_top": 0.0,
+  "programs_with_any_intervention": 0.0,
+  "ended": {
+   "fence": 54,
+   "eos": 1
+  },
+  "check_s_per_program": 0.026585454545454544,
+  "wall_s_per_program": 0.2109090909090909
+ },
+ "sampled": {
+  "pass@1": 0.6590909090909091,
+  "n": 440,
+  "compile_rate": 0.9295454545454546,
+  "first_error_kinds": {
+   "ok": 0.9295454545454546,
+   "parse_error": 0.06363636363636363,
+   "missing_return": 0.0022727272727272726,
+   "name_error": 0.004545454545454545
+  },
+  "tokens_mean": 70.71136363636364,
+  "off_top_steps_per_program": 0.0,
+  "share_tokens_off_top": 0.0,
+  "programs_with_any_intervention": 0.0,
+  "ended": {
+   "fence": 428,
+   "eos": 12
+  },
+  "check_s_per_program": 0.03912613636363636,
+  "wall_s_per_program": 0.13636363636363635
+ },
+ "model": "rl1",
+ "adapter": "runs/grpo/final",
+ "level": "none",
+ "split": "test",
+ "n_tasks": 55
+}

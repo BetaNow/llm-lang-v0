@@ -1,0 +1,2535 @@
+{
+ "k_inputs": 16,
+ "n_inputs_per_task": {
+  "sum_to": 16,
+  "gcd": 16,
+  "sum_of_squares": 16,
+  "is_perfect": 16,
+  "is_prime": 16,
+  "abs_diff": 16,
+  "count_divisors": 16,
+  "fizzbuzz_code": 16,
+  "triangle_kind": 16,
+  "ticket_price": 16,
+  "binary_search": 16,
+  "nth_smallest": 16,
+  "longest_increasing_run": 16,
+  "interleave": 16,
+  "reverse_list": 16,
+  "merge_sorted": 16,
+  "min_index": 16,
+  "rotate_left": 16,
+  "second_largest": 16,
+  "sort_desc": 16,
+  "cumulative_sum": 16,
+  "filter_positive": 16,
+  "alternating_sum": 16,
+  "running_max": 16,
+  "josephus": 16,
+  "factorial_trailing_zeros": 16,
+  "triangular_index": 16,
+  "largest_pow2_divisor": 16,
+  "pow_mod": 16,
+  "ceil_div": 16,
+  "next_prime": 16,
+  "is_sum_of_two_squares": 16,
+  "is_power_of_two": 16,
+  "coin_change_ways": 16,
+  "day_of_year": 16,
+  "overtime_pay": 16,
+  "speeding_fine": 16,
+  "intervals_overlap": 16,
+  "blackjack_best": 16,
+  "in_range_count": 16,
+  "point_position": 16,
+  "tennis_state": 16,
+  "overlap_length": 16,
+  "rps_winner": 0,
+  "loyalty_tier": 16,
+  "knight_move": 16,
+  "evens_first": 16,
+  "common_prefix_len": 16,
+  "longest_window_at_most": 16,
+  "is_subsequence": 16,
+  "insert_sorted": 16,
+  "move_zeros_end": 16,
+  "suffix_sums": 16,
+  "max_pair_sum": 16,
+  "sign_changes": 16
+ },
+ "subset_sizes": {
+  "all": 55,
+  "strong": 16,
+  "weak": 39
+ },
+ "models": {
+  "Base, none": {
+   "random sample (pass@1)": {
+    "uses": "none",
+    "all": {
+     "mean": 0.1295,
+     "lo": 0.0886,
+     "hi": 0.175
+    },
+    "strong": {
+     "mean": 0.1406,
+     "lo": 0.0625,
+     "hi": 0.2422
+    },
+    "weak": {
+     "mean": 0.125,
+     "lo": 0.0769,
+     "hi": 0.1795
+    }
+   },
+   "static: rank by verdict": {
+    "uses": "static",
+    "all": {
+     "mean": 0.4667,
+     "lo": 0.3394,
+     "hi": 0.5939
+    },
+    "all_vs_random": {
+     "mean": 0.3371,
+     "lo": 0.2394,
+     "hi": 0.4326
+    },
+    "strong": {
+     "mean": 0.5,
+     "lo": 0.25,
+     "hi": 0.75
+    },
+    "strong_vs_random": {
+     "mean": 0.3594,
+     "lo": 0.1797,
+     "hi": 0.5469
+    },
+    "weak": {
+     "mean": 0.453,
+     "lo": 0.3077,
+     "hi": 0.6026
+    },
+    "weak_vs_random": {
+     "mean": 0.328,
+     "lo": 0.2169,
+     "hi": 0.4423
+    }
+   },
+   "static: drop invalid/REFUTED, random": {
+    "uses": "static",
+    "all": {
+     "mean": 0.4485,
+     "lo": 0.3242,
+     "hi": 0.5727
+    },
+    "all_vs_random": {
+     "mean": 0.3189,
+     "lo": 0.2258,
+     "hi": 0.4114
+    },
+    "strong": {
+     "mean": 0.4688,
+     "lo": 0.2188,
+     "hi": 0.6875
+    },
+    "strong_vs_random": {
+     "mean": 0.3281,
+     "lo": 0.1641,
+     "hi": 0.5078
+    },
+    "weak": {
+     "mean": 0.4402,
+     "lo": 0.2991,
+     "hi": 0.5897
+    },
+    "weak_vs_random": {
+     "mean": 0.3152,
+     "lo": 0.2062,
+     "hi": 0.4274
+    }
+   },
+   "generated: majority vote": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.4255,
+     "lo": 0.3073,
+     "hi": 0.5455
+    },
+    "all_vs_random": {
+     "mean": 0.2959,
+     "lo": 0.2073,
+     "hi": 0.3864
+    },
+    "strong": {
+     "mean": 0.4375,
+     "lo": 0.2188,
+     "hi": 0.6562
+    },
+    "strong_vs_random": {
+     "mean": 0.2969,
+     "lo": 0.1406,
+     "hi": 0.4609
+    },
+    "weak": {
+     "mean": 0.4205,
+     "lo": 0.2821,
+     "hi": 0.5641
+    },
+    "weak_vs_random": {
+     "mean": 0.2955,
+     "lo": 0.1923,
+     "hi": 0.4038
+    }
+   },
+   "generated: static filter + no run-time error, random": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.4788,
+     "lo": 0.3455,
+     "hi": 0.6061
+    },
+    "all_vs_random": {
+     "mean": 0.3492,
+     "lo": 0.2508,
+     "hi": 0.4485
+    },
+    "strong": {
+     "mean": 0.5,
+     "lo": 0.25,
+     "hi": 0.75
+    },
+    "strong_vs_random": {
+     "mean": 0.3594,
+     "lo": 0.1797,
+     "hi": 0.5469
+    },
+    "weak": {
+     "mean": 0.4701,
+     "lo": 0.3248,
+     "hi": 0.6239
+    },
+    "weak_vs_random": {
+     "mean": 0.3451,
+     "lo": 0.2286,
+     "hi": 0.4626
+    }
+   },
+   "generated: static filter + no error + vote": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.4848,
+     "lo": 0.3515,
+     "hi": 0.6182
+    },
+    "all_vs_random": {
+     "mean": 0.3553,
+     "lo": 0.2553,
+     "hi": 0.4553
+    },
+    "strong": {
+     "mean": 0.5,
+     "lo": 0.25,
+     "hi": 0.75
+    },
+    "strong_vs_random": {
+     "mean": 0.3594,
+     "lo": 0.1797,
+     "hi": 0.5469
+    },
+    "weak": {
+     "mean": 0.4786,
+     "lo": 0.3248,
+     "hi": 0.6325
+    },
+    "weak_vs_random": {
+     "mean": 0.3536,
+     "lo": 0.235,
+     "hi": 0.4722
+    }
+   },
+   "examples: pass visible examples, then rank by verdict": {
+    "uses": "examples",
+    "all": {
+     "mean": 0.4909,
+     "lo": 0.3636,
+     "hi": 0.6182
+    },
+    "all_vs_random": {
+     "mean": 0.3614,
+     "lo": 0.2614,
+     "hi": 0.4614
+    },
+    "strong": {
+     "mean": 0.5,
+     "lo": 0.25,
+     "hi": 0.75
+    },
+    "strong_vs_random": {
+     "mean": 0.3594,
+     "lo": 0.1797,
+     "hi": 0.5469
+    },
+    "weak": {
+     "mean": 0.4872,
+     "lo": 0.3333,
+     "hi": 0.641
+    },
+    "weak_vs_random": {
+     "mean": 0.3622,
+     "lo": 0.2404,
+     "hi": 0.4808
+    }
+   },
+   "oracle (pass@8)": {
+    "uses": "oracle",
+    "all": {
+     "mean": 0.4909,
+     "lo": 0.3636,
+     "hi": 0.6182
+    },
+    "all_vs_random": {
+     "mean": 0.3614,
+     "lo": 0.2614,
+     "hi": 0.4614
+    },
+    "strong": {
+     "mean": 0.5,
+     "lo": 0.25,
+     "hi": 0.75
+    },
+    "strong_vs_random": {
+     "mean": 0.3594,
+     "lo": 0.1797,
+     "hi": 0.5469
+    },
+    "weak": {
+     "mean": 0.4872,
+     "lo": 0.3333,
+     "hi": 0.641
+    },
+    "weak_vs_random": {
+     "mean": 0.3622,
+     "lo": 0.2404,
+     "hi": 0.4808
+    }
+   }
+  },
+  "Base, syntax": {
+   "random sample (pass@1)": {
+    "uses": "none",
+    "all": {
+     "mean": 0.2614,
+     "lo": 0.1955,
+     "hi": 0.3318
+    },
+    "strong": {
+     "mean": 0.2344,
+     "lo": 0.125,
+     "hi": 0.3516
+    },
+    "weak": {
+     "mean": 0.2724,
+     "lo": 0.1923,
+     "hi": 0.3622
+    }
+   },
+   "static: rank by verdict": {
+    "uses": "static",
+    "all": {
+     "mean": 0.6059,
+     "lo": 0.4938,
+     "hi": 0.7139
+    },
+    "all_vs_random": {
+     "mean": 0.3445,
+     "lo": 0.2614,
+     "hi": 0.4288
+    },
+    "strong": {
+     "mean": 0.6667,
+     "lo": 0.4375,
+     "hi": 0.875
+    },
+    "strong_vs_random": {
+     "mean": 0.4323,
+     "lo": 0.2656,
+     "hi": 0.5964
+    },
+    "weak": {
+     "mean": 0.581,
+     "lo": 0.453,
+     "hi": 0.7082
+    },
+    "weak_vs_random": {
+     "mean": 0.3085,
+     "lo": 0.217,
+     "hi": 0.4038
+    }
+   },
+   "static: drop invalid/REFUTED, random": {
+    "uses": "static",
+    "all": {
+     "mean": 0.6077,
+     "lo": 0.4985,
+     "hi": 0.7138
+    },
+    "all_vs_random": {
+     "mean": 0.3463,
+     "lo": 0.267,
+     "hi": 0.4256
+    },
+    "strong": {
+     "mean": 0.6667,
+     "lo": 0.4375,
+     "hi": 0.875
+    },
+    "strong_vs_random": {
+     "mean": 0.4323,
+     "lo": 0.2656,
+     "hi": 0.5964
+    },
+    "weak": {
+     "mean": 0.5835,
+     "lo": 0.4603,
+     "hi": 0.7062
+    },
+    "weak_vs_random": {
+     "mean": 0.3111,
+     "lo": 0.2265,
+     "hi": 0.3998
+    }
+   },
+   "generated: majority vote": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.5773,
+     "lo": 0.4636,
+     "hi": 0.6894
+    },
+    "all_vs_random": {
+     "mean": 0.3159,
+     "lo": 0.2402,
+     "hi": 0.3902
+    },
+    "strong": {
+     "mean": 0.6406,
+     "lo": 0.4219,
+     "hi": 0.8438
+    },
+    "strong_vs_random": {
+     "mean": 0.4062,
+     "lo": 0.25,
+     "hi": 0.5625
+    },
+    "weak": {
+     "mean": 0.5513,
+     "lo": 0.4188,
+     "hi": 0.6838
+    },
+    "weak_vs_random": {
+     "mean": 0.2788,
+     "lo": 0.2009,
+     "hi": 0.3643
+    }
+   },
+   "generated: static filter + no run-time error, random": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.6535,
+     "lo": 0.5394,
+     "hi": 0.7626
+    },
+    "all_vs_random": {
+     "mean": 0.3921,
+     "lo": 0.3068,
+     "hi": 0.4758
+    },
+    "strong": {
+     "mean": 0.6875,
+     "lo": 0.4375,
+     "hi": 0.875
+    },
+    "strong_vs_random": {
+     "mean": 0.4531,
+     "lo": 0.2812,
+     "hi": 0.6172
+    },
+    "weak": {
+     "mean": 0.6395,
+     "lo": 0.5092,
+     "hi": 0.7662
+    },
+    "weak_vs_random": {
+     "mean": 0.3671,
+     "lo": 0.2705,
+     "hi": 0.4664
+    }
+   },
+   "generated: static filter + no error + vote": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.6742,
+     "lo": 0.5576,
+     "hi": 0.7848
+    },
+    "all_vs_random": {
+     "mean": 0.4129,
+     "lo": 0.3265,
+     "hi": 0.4962
+    },
+    "strong": {
+     "mean": 0.6875,
+     "lo": 0.4375,
+     "hi": 0.875
+    },
+    "strong_vs_random": {
+     "mean": 0.4531,
+     "lo": 0.2812,
+     "hi": 0.6172
+    },
+    "weak": {
+     "mean": 0.6688,
+     "lo": 0.5363,
+     "hi": 0.7991
+    },
+    "weak_vs_random": {
+     "mean": 0.3964,
+     "lo": 0.2981,
+     "hi": 0.4957
+    }
+   },
+   "examples: pass visible examples, then rank by verdict": {
+    "uses": "examples",
+    "all": {
+     "mean": 0.6586,
+     "lo": 0.5407,
+     "hi": 0.7701
+    },
+    "all_vs_random": {
+     "mean": 0.3973,
+     "lo": 0.3089,
+     "hi": 0.4848
+    },
+    "strong": {
+     "mean": 0.6667,
+     "lo": 0.4375,
+     "hi": 0.875
+    },
+    "strong_vs_random": {
+     "mean": 0.4323,
+     "lo": 0.2656,
+     "hi": 0.5964
+    },
+    "weak": {
+     "mean": 0.6553,
+     "lo": 0.5197,
+     "hi": 0.7869
+    },
+    "weak_vs_random": {
+     "mean": 0.3829,
+     "lo": 0.2806,
+     "hi": 0.4844
+    }
+   },
+   "oracle (pass@8)": {
+    "uses": "oracle",
+    "all": {
+     "mean": 0.7455,
+     "lo": 0.6182,
+     "hi": 0.8545
+    },
+    "all_vs_random": {
+     "mean": 0.4841,
+     "lo": 0.3886,
+     "hi": 0.575
+    },
+    "strong": {
+     "mean": 0.6875,
+     "lo": 0.4375,
+     "hi": 0.875
+    },
+    "strong_vs_random": {
+     "mean": 0.4531,
+     "lo": 0.2812,
+     "hi": 0.6172
+    },
+    "weak": {
+     "mean": 0.7692,
+     "lo": 0.641,
+     "hi": 0.8974
+    },
+    "weak_vs_random": {
+     "mean": 0.4968,
+     "lo": 0.3846,
+     "hi": 0.6058
+    }
+   }
+  },
+  "Base, scope": {
+   "random sample (pass@1)": {
+    "uses": "none",
+    "all": {
+     "mean": 0.3545,
+     "lo": 0.275,
+     "hi": 0.4386
+    },
+    "strong": {
+     "mean": 0.3828,
+     "lo": 0.25,
+     "hi": 0.5234
+    },
+    "weak": {
+     "mean": 0.3429,
+     "lo": 0.2468,
+     "hi": 0.4487
+    }
+   },
+   "static: rank by verdict": {
+    "uses": "static",
+    "all": {
+     "mean": 0.6158,
+     "lo": 0.4994,
+     "hi": 0.7316
+    },
+    "all_vs_random": {
+     "mean": 0.2613,
+     "lo": 0.1831,
+     "hi": 0.3436
+    },
+    "strong": {
+     "mean": 0.8036,
+     "lo": 0.6161,
+     "hi": 0.9821
+    },
+    "strong_vs_random": {
+     "mean": 0.4208,
+     "lo": 0.2723,
+     "hi": 0.5625
+    },
+    "weak": {
+     "mean": 0.5388,
+     "lo": 0.4021,
+     "hi": 0.6708
+    },
+    "weak_vs_random": {
+     "mean": 0.1958,
+     "lo": 0.1109,
+     "hi": 0.2887
+    }
+   },
+   "static: drop invalid/REFUTED, random": {
+    "uses": "static",
+    "all": {
+     "mean": 0.632,
+     "lo": 0.5196,
+     "hi": 0.7457
+    },
+    "all_vs_random": {
+     "mean": 0.2775,
+     "lo": 0.2033,
+     "hi": 0.3557
+    },
+    "strong": {
+     "mean": 0.7958,
+     "lo": 0.6071,
+     "hi": 0.9743
+    },
+    "strong_vs_random": {
+     "mean": 0.4129,
+     "lo": 0.2578,
+     "hi": 0.5603
+    },
+    "weak": {
+     "mean": 0.5648,
+     "lo": 0.4313,
+     "hi": 0.6925
+    },
+    "weak_vs_random": {
+     "mean": 0.2219,
+     "lo": 0.1436,
+     "hi": 0.3091
+    }
+   },
+   "generated: majority vote": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.5687,
+     "lo": 0.4532,
+     "hi": 0.6845
+    },
+    "all_vs_random": {
+     "mean": 0.2142,
+     "lo": 0.1541,
+     "hi": 0.2752
+    },
+    "strong": {
+     "mean": 0.6802,
+     "lo": 0.4927,
+     "hi": 0.8521
+    },
+    "strong_vs_random": {
+     "mean": 0.2974,
+     "lo": 0.1854,
+     "hi": 0.4167
+    },
+    "weak": {
+     "mean": 0.523,
+     "lo": 0.3849,
+     "hi": 0.6615
+    },
+    "weak_vs_random": {
+     "mean": 0.18,
+     "lo": 0.1125,
+     "hi": 0.2524
+    }
+   },
+   "generated: static filter + no run-time error, random": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.6477,
+     "lo": 0.5333,
+     "hi": 0.7607
+    },
+    "all_vs_random": {
+     "mean": 0.2932,
+     "lo": 0.2204,
+     "hi": 0.3697
+    },
+    "strong": {
+     "mean": 0.8125,
+     "lo": 0.625,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.4297,
+     "lo": 0.2812,
+     "hi": 0.5703
+    },
+    "weak": {
+     "mean": 0.5801,
+     "lo": 0.4463,
+     "hi": 0.7096
+    },
+    "weak_vs_random": {
+     "mean": 0.2371,
+     "lo": 0.156,
+     "hi": 0.3252
+    }
+   },
+   "generated: static filter + no error + vote": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.6712,
+     "lo": 0.553,
+     "hi": 0.7879
+    },
+    "all_vs_random": {
+     "mean": 0.3167,
+     "lo": 0.2409,
+     "hi": 0.3932
+    },
+    "strong": {
+     "mean": 0.8125,
+     "lo": 0.625,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.4297,
+     "lo": 0.2812,
+     "hi": 0.5703
+    },
+    "weak": {
+     "mean": 0.6132,
+     "lo": 0.4722,
+     "hi": 0.75
+    },
+    "weak_vs_random": {
+     "mean": 0.2703,
+     "lo": 0.1848,
+     "hi": 0.36
+    }
+   },
+   "examples: pass visible examples, then rank by verdict": {
+    "uses": "examples",
+    "all": {
+     "mean": 0.6957,
+     "lo": 0.5792,
+     "hi": 0.8074
+    },
+    "all_vs_random": {
+     "mean": 0.3412,
+     "lo": 0.2584,
+     "hi": 0.4279
+    },
+    "strong": {
+     "mean": 0.8036,
+     "lo": 0.6161,
+     "hi": 0.9821
+    },
+    "strong_vs_random": {
+     "mean": 0.4208,
+     "lo": 0.2723,
+     "hi": 0.5625
+    },
+    "weak": {
+     "mean": 0.6515,
+     "lo": 0.5092,
+     "hi": 0.7859
+    },
+    "weak_vs_random": {
+     "mean": 0.3085,
+     "lo": 0.2092,
+     "hi": 0.4119
+    }
+   },
+   "oracle (pass@8)": {
+    "uses": "oracle",
+    "all": {
+     "mean": 0.7636,
+     "lo": 0.6545,
+     "hi": 0.8727
+    },
+    "all_vs_random": {
+     "mean": 0.4091,
+     "lo": 0.3227,
+     "hi": 0.4955
+    },
+    "strong": {
+     "mean": 0.8125,
+     "lo": 0.625,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.4297,
+     "lo": 0.2812,
+     "hi": 0.5703
+    },
+    "weak": {
+     "mean": 0.7436,
+     "lo": 0.6154,
+     "hi": 0.8718
+    },
+    "weak_vs_random": {
+     "mean": 0.4006,
+     "lo": 0.2917,
+     "hi": 0.5096
+    }
+   }
+  },
+  "Base, types": {
+   "random sample (pass@1)": {
+    "uses": "none",
+    "all": {
+     "mean": 0.3636,
+     "lo": 0.2841,
+     "hi": 0.4477
+    },
+    "strong": {
+     "mean": 0.3359,
+     "lo": 0.2109,
+     "hi": 0.4766
+    },
+    "weak": {
+     "mean": 0.375,
+     "lo": 0.2788,
+     "hi": 0.4776
+    }
+   },
+   "static: rank by verdict": {
+    "uses": "static",
+    "all": {
+     "mean": 0.6305,
+     "lo": 0.5171,
+     "hi": 0.7383
+    },
+    "all_vs_random": {
+     "mean": 0.2669,
+     "lo": 0.1853,
+     "hi": 0.3504
+    },
+    "strong": {
+     "mean": 0.7604,
+     "lo": 0.5521,
+     "hi": 0.9375
+    },
+    "strong_vs_random": {
+     "mean": 0.4245,
+     "lo": 0.2396,
+     "hi": 0.5964
+    },
+    "weak": {
+     "mean": 0.5772,
+     "lo": 0.4444,
+     "hi": 0.7048
+    },
+    "weak_vs_random": {
+     "mean": 0.2022,
+     "lo": 0.1207,
+     "hi": 0.2898
+    }
+   },
+   "static: drop invalid/REFUTED, random": {
+    "uses": "static",
+    "all": {
+     "mean": 0.6467,
+     "lo": 0.5398,
+     "hi": 0.7477
+    },
+    "all_vs_random": {
+     "mean": 0.2831,
+     "lo": 0.2088,
+     "hi": 0.3598
+    },
+    "strong": {
+     "mean": 0.7979,
+     "lo": 0.6146,
+     "hi": 0.9479
+    },
+    "strong_vs_random": {
+     "mean": 0.462,
+     "lo": 0.3104,
+     "hi": 0.6094
+    },
+    "weak": {
+     "mean": 0.5847,
+     "lo": 0.4573,
+     "hi": 0.7089
+    },
+    "weak_vs_random": {
+     "mean": 0.2097,
+     "lo": 0.1357,
+     "hi": 0.2871
+    }
+   },
+   "generated: majority vote": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.6158,
+     "lo": 0.502,
+     "hi": 0.7264
+    },
+    "all_vs_random": {
+     "mean": 0.2521,
+     "lo": 0.1808,
+     "hi": 0.3252
+    },
+    "strong": {
+     "mean": 0.612,
+     "lo": 0.4115,
+     "hi": 0.8047
+    },
+    "strong_vs_random": {
+     "mean": 0.276,
+     "lo": 0.1328,
+     "hi": 0.4219
+    },
+    "weak": {
+     "mean": 0.6173,
+     "lo": 0.4827,
+     "hi": 0.7462
+    },
+    "weak_vs_random": {
+     "mean": 0.2423,
+     "lo": 0.1603,
+     "hi": 0.3256
+    }
+   },
+   "generated: static filter + no run-time error, random": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.6924,
+     "lo": 0.5812,
+     "hi": 0.7979
+    },
+    "all_vs_random": {
+     "mean": 0.3288,
+     "lo": 0.2495,
+     "hi": 0.4106
+    },
+    "strong": {
+     "mean": 0.8542,
+     "lo": 0.6667,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.5182,
+     "lo": 0.362,
+     "hi": 0.6641
+    },
+    "weak": {
+     "mean": 0.6261,
+     "lo": 0.4919,
+     "hi": 0.756
+    },
+    "weak_vs_random": {
+     "mean": 0.2511,
+     "lo": 0.1692,
+     "hi": 0.3357
+    }
+   },
+   "generated: static filter + no error + vote": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.7424,
+     "lo": 0.6273,
+     "hi": 0.8485
+    },
+    "all_vs_random": {
+     "mean": 0.3788,
+     "lo": 0.2924,
+     "hi": 0.4636
+    },
+    "strong": {
+     "mean": 0.8542,
+     "lo": 0.6667,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.5182,
+     "lo": 0.362,
+     "hi": 0.6641
+    },
+    "weak": {
+     "mean": 0.6966,
+     "lo": 0.5513,
+     "hi": 0.8333
+    },
+    "weak_vs_random": {
+     "mean": 0.3216,
+     "lo": 0.2201,
+     "hi": 0.4209
+    }
+   },
+   "examples: pass visible examples, then rank by verdict": {
+    "uses": "examples",
+    "all": {
+     "mean": 0.7416,
+     "lo": 0.6309,
+     "hi": 0.8447
+    },
+    "all_vs_random": {
+     "mean": 0.378,
+     "lo": 0.2921,
+     "hi": 0.4639
+    },
+    "strong": {
+     "mean": 0.8438,
+     "lo": 0.6562,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.5078,
+     "lo": 0.3516,
+     "hi": 0.6484
+    },
+    "weak": {
+     "mean": 0.6998,
+     "lo": 0.5624,
+     "hi": 0.8291
+    },
+    "weak_vs_random": {
+     "mean": 0.3248,
+     "lo": 0.2244,
+     "hi": 0.4249
+    }
+   },
+   "oracle (pass@8)": {
+    "uses": "oracle",
+    "all": {
+     "mean": 0.8,
+     "lo": 0.6909,
+     "hi": 0.8909
+    },
+    "all_vs_random": {
+     "mean": 0.4364,
+     "lo": 0.35,
+     "hi": 0.5227
+    },
+    "strong": {
+     "mean": 0.875,
+     "lo": 0.6875,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.5391,
+     "lo": 0.3828,
+     "hi": 0.6875
+    },
+    "weak": {
+     "mean": 0.7692,
+     "lo": 0.641,
+     "hi": 0.8974
+    },
+    "weak_vs_random": {
+     "mean": 0.3942,
+     "lo": 0.2885,
+     "hi": 0.4936
+    }
+   }
+  },
+  "Run 1, none": {
+   "random sample (pass@1)": {
+    "uses": "none",
+    "all": {
+     "mean": 0.6591,
+     "lo": 0.5455,
+     "hi": 0.7659
+    },
+    "strong": {
+     "mean": 0.75,
+     "lo": 0.5469,
+     "hi": 0.9219
+    },
+    "weak": {
+     "mean": 0.6218,
+     "lo": 0.4808,
+     "hi": 0.7596
+    }
+   },
+   "static: rank by verdict": {
+    "uses": "static",
+    "all": {
+     "mean": 0.7341,
+     "lo": 0.6205,
+     "hi": 0.8409
+    },
+    "all_vs_random": {
+     "mean": 0.075,
+     "lo": 0.0295,
+     "hi": 0.1295
+    },
+    "strong": {
+     "mean": 0.875,
+     "lo": 0.6875,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.125,
+     "lo": 0.0234,
+     "hi": 0.2578
+    },
+    "weak": {
+     "mean": 0.6763,
+     "lo": 0.5353,
+     "hi": 0.8109
+    },
+    "weak_vs_random": {
+     "mean": 0.0545,
+     "lo": 0.0128,
+     "hi": 0.1122
+    }
+   },
+   "static: drop invalid/REFUTED, random": {
+    "uses": "static",
+    "all": {
+     "mean": 0.7341,
+     "lo": 0.6205,
+     "hi": 0.8409
+    },
+    "all_vs_random": {
+     "mean": 0.075,
+     "lo": 0.0295,
+     "hi": 0.1295
+    },
+    "strong": {
+     "mean": 0.875,
+     "lo": 0.6875,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.125,
+     "lo": 0.0234,
+     "hi": 0.2578
+    },
+    "weak": {
+     "mean": 0.6763,
+     "lo": 0.5353,
+     "hi": 0.8109
+    },
+    "weak_vs_random": {
+     "mean": 0.0545,
+     "lo": 0.0128,
+     "hi": 0.1122
+    }
+   },
+   "generated: majority vote": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.692,
+     "lo": 0.5723,
+     "hi": 0.8056
+    },
+    "all_vs_random": {
+     "mean": 0.0329,
+     "lo": -0.0073,
+     "hi": 0.0818
+    },
+    "strong": {
+     "mean": 0.7266,
+     "lo": 0.5,
+     "hi": 0.9219
+    },
+    "strong_vs_random": {
+     "mean": -0.0234,
+     "lo": -0.0703,
+     "hi": 0.0156
+    },
+    "weak": {
+     "mean": 0.6778,
+     "lo": 0.5342,
+     "hi": 0.8162
+    },
+    "weak_vs_random": {
+     "mean": 0.056,
+     "lo": 0.0051,
+     "hi": 0.1218
+    }
+   },
+   "generated: static filter + no run-time error, random": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.7341,
+     "lo": 0.6205,
+     "hi": 0.8409
+    },
+    "all_vs_random": {
+     "mean": 0.075,
+     "lo": 0.0295,
+     "hi": 0.1295
+    },
+    "strong": {
+     "mean": 0.875,
+     "lo": 0.6875,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.125,
+     "lo": 0.0234,
+     "hi": 0.2578
+    },
+    "weak": {
+     "mean": 0.6763,
+     "lo": 0.5353,
+     "hi": 0.8109
+    },
+    "weak_vs_random": {
+     "mean": 0.0545,
+     "lo": 0.0128,
+     "hi": 0.1122
+    }
+   },
+   "generated: static filter + no error + vote": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.7386,
+     "lo": 0.6227,
+     "hi": 0.8477
+    },
+    "all_vs_random": {
+     "mean": 0.0795,
+     "lo": 0.0295,
+     "hi": 0.1386
+    },
+    "strong": {
+     "mean": 0.875,
+     "lo": 0.6875,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.125,
+     "lo": 0.0234,
+     "hi": 0.2578
+    },
+    "weak": {
+     "mean": 0.6827,
+     "lo": 0.5385,
+     "hi": 0.8205
+    },
+    "weak_vs_random": {
+     "mean": 0.0609,
+     "lo": 0.0096,
+     "hi": 0.125
+    }
+   },
+   "examples: pass visible examples, then rank by verdict": {
+    "uses": "examples",
+    "all": {
+     "mean": 0.7795,
+     "lo": 0.6705,
+     "hi": 0.8864
+    },
+    "all_vs_random": {
+     "mean": 0.1205,
+     "lo": 0.0591,
+     "hi": 0.1932
+    },
+    "strong": {
+     "mean": 0.875,
+     "lo": 0.6875,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.125,
+     "lo": 0.0234,
+     "hi": 0.2578
+    },
+    "weak": {
+     "mean": 0.7404,
+     "lo": 0.5897,
+     "hi": 0.8686
+    },
+    "weak_vs_random": {
+     "mean": 0.1186,
+     "lo": 0.0449,
+     "hi": 0.2051
+    }
+   },
+   "oracle (pass@8)": {
+    "uses": "oracle",
+    "all": {
+     "mean": 0.7818,
+     "lo": 0.6727,
+     "hi": 0.8909
+    },
+    "all_vs_random": {
+     "mean": 0.1227,
+     "lo": 0.0614,
+     "hi": 0.1955
+    },
+    "strong": {
+     "mean": 0.875,
+     "lo": 0.6875,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.125,
+     "lo": 0.0234,
+     "hi": 0.2578
+    },
+    "weak": {
+     "mean": 0.7436,
+     "lo": 0.5897,
+     "hi": 0.8718
+    },
+    "weak_vs_random": {
+     "mean": 0.1218,
+     "lo": 0.0481,
+     "hi": 0.2083
+    }
+   }
+  },
+  "Run 1, syntax": {
+   "random sample (pass@1)": {
+    "uses": "none",
+    "all": {
+     "mean": 0.6477,
+     "lo": 0.5364,
+     "hi": 0.7523
+    },
+    "strong": {
+     "mean": 0.75,
+     "lo": 0.5547,
+     "hi": 0.9219
+    },
+    "weak": {
+     "mean": 0.6058,
+     "lo": 0.4712,
+     "hi": 0.7404
+    }
+   },
+   "static: rank by verdict": {
+    "uses": "static",
+    "all": {
+     "mean": 0.7145,
+     "lo": 0.599,
+     "hi": 0.8225
+    },
+    "all_vs_random": {
+     "mean": 0.0668,
+     "lo": 0.0182,
+     "hi": 0.1227
+    },
+    "strong": {
+     "mean": 0.875,
+     "lo": 0.6875,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.125,
+     "lo": 0.0156,
+     "hi": 0.2578
+    },
+    "weak": {
+     "mean": 0.6487,
+     "lo": 0.5084,
+     "hi": 0.7833
+    },
+    "weak_vs_random": {
+     "mean": 0.0429,
+     "lo": -0.0053,
+     "hi": 0.1032
+    }
+   },
+   "static: drop invalid/REFUTED, random": {
+    "uses": "static",
+    "all": {
+     "mean": 0.7263,
+     "lo": 0.6162,
+     "hi": 0.8307
+    },
+    "all_vs_random": {
+     "mean": 0.0786,
+     "lo": 0.0323,
+     "hi": 0.1339
+    },
+    "strong": {
+     "mean": 0.875,
+     "lo": 0.6875,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.125,
+     "lo": 0.0156,
+     "hi": 0.2578
+    },
+    "weak": {
+     "mean": 0.6653,
+     "lo": 0.5288,
+     "hi": 0.7941
+    },
+    "weak_vs_random": {
+     "mean": 0.0595,
+     "lo": 0.0162,
+     "hi": 0.1184
+    }
+   },
+   "generated: majority vote": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.6633,
+     "lo": 0.5422,
+     "hi": 0.7795
+    },
+    "all_vs_random": {
+     "mean": 0.0156,
+     "lo": -0.0208,
+     "hi": 0.0542
+    },
+    "strong": {
+     "mean": 0.7188,
+     "lo": 0.5,
+     "hi": 0.9062
+    },
+    "strong_vs_random": {
+     "mean": -0.0312,
+     "lo": -0.0938,
+     "hi": 0.0156
+    },
+    "weak": {
+     "mean": 0.6406,
+     "lo": 0.4936,
+     "hi": 0.7848
+    },
+    "weak_vs_random": {
+     "mean": 0.0348,
+     "lo": -0.0096,
+     "hi": 0.0856
+    }
+   },
+   "generated: static filter + no run-time error, random": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.7308,
+     "lo": 0.6198,
+     "hi": 0.8353
+    },
+    "all_vs_random": {
+     "mean": 0.0831,
+     "lo": 0.0342,
+     "hi": 0.1406
+    },
+    "strong": {
+     "mean": 0.875,
+     "lo": 0.6875,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.125,
+     "lo": 0.0156,
+     "hi": 0.2578
+    },
+    "weak": {
+     "mean": 0.6717,
+     "lo": 0.5339,
+     "hi": 0.8013
+    },
+    "weak_vs_random": {
+     "mean": 0.0659,
+     "lo": 0.0179,
+     "hi": 0.1291
+    }
+   },
+   "generated: static filter + no error + vote": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.7406,
+     "lo": 0.6266,
+     "hi": 0.8497
+    },
+    "all_vs_random": {
+     "mean": 0.0929,
+     "lo": 0.036,
+     "hi": 0.1588
+    },
+    "strong": {
+     "mean": 0.875,
+     "lo": 0.6875,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.125,
+     "lo": 0.0156,
+     "hi": 0.2578
+    },
+    "weak": {
+     "mean": 0.6854,
+     "lo": 0.5353,
+     "hi": 0.8205
+    },
+    "weak_vs_random": {
+     "mean": 0.0797,
+     "lo": 0.0151,
+     "hi": 0.1566
+    }
+   },
+   "examples: pass visible examples, then rank by verdict": {
+    "uses": "examples",
+    "all": {
+     "mean": 0.7739,
+     "lo": 0.6644,
+     "hi": 0.8788
+    },
+    "all_vs_random": {
+     "mean": 0.1262,
+     "lo": 0.0637,
+     "hi": 0.197
+    },
+    "strong": {
+     "mean": 0.875,
+     "lo": 0.6875,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.125,
+     "lo": 0.0156,
+     "hi": 0.2578
+    },
+    "weak": {
+     "mean": 0.7324,
+     "lo": 0.5897,
+     "hi": 0.8602
+    },
+    "weak_vs_random": {
+     "mean": 0.1267,
+     "lo": 0.053,
+     "hi": 0.2115
+    }
+   },
+   "oracle (pass@8)": {
+    "uses": "oracle",
+    "all": {
+     "mean": 0.7818,
+     "lo": 0.6727,
+     "hi": 0.8909
+    },
+    "all_vs_random": {
+     "mean": 0.1341,
+     "lo": 0.0705,
+     "hi": 0.2045
+    },
+    "strong": {
+     "mean": 0.875,
+     "lo": 0.6875,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.125,
+     "lo": 0.0156,
+     "hi": 0.2578
+    },
+    "weak": {
+     "mean": 0.7436,
+     "lo": 0.5897,
+     "hi": 0.8718
+    },
+    "weak_vs_random": {
+     "mean": 0.1378,
+     "lo": 0.0609,
+     "hi": 0.2244
+    }
+   }
+  },
+  "Run 1, scope": {
+   "random sample (pass@1)": {
+    "uses": "none",
+    "all": {
+     "mean": 0.6273,
+     "lo": 0.5136,
+     "hi": 0.7386
+    },
+    "strong": {
+     "mean": 0.6875,
+     "lo": 0.4766,
+     "hi": 0.875
+    },
+    "weak": {
+     "mean": 0.6026,
+     "lo": 0.4615,
+     "hi": 0.7404
+    }
+   },
+   "static: rank by verdict": {
+    "uses": "static",
+    "all": {
+     "mean": 0.7107,
+     "lo": 0.5951,
+     "hi": 0.8179
+    },
+    "all_vs_random": {
+     "mean": 0.0834,
+     "lo": 0.0334,
+     "hi": 0.1471
+    },
+    "strong": {
+     "mean": 0.8036,
+     "lo": 0.6071,
+     "hi": 0.9821
+    },
+    "strong_vs_random": {
+     "mean": 0.1161,
+     "lo": 0.0067,
+     "hi": 0.24
+    },
+    "weak": {
+     "mean": 0.6726,
+     "lo": 0.5321,
+     "hi": 0.8068
+    },
+    "weak_vs_random": {
+     "mean": 0.0701,
+     "lo": 0.0156,
+     "hi": 0.141
+    }
+   },
+   "static: drop invalid/REFUTED, random": {
+    "uses": "static",
+    "all": {
+     "mean": 0.7023,
+     "lo": 0.5847,
+     "hi": 0.8114
+    },
+    "all_vs_random": {
+     "mean": 0.075,
+     "lo": 0.0253,
+     "hi": 0.1367
+    },
+    "strong": {
+     "mean": 0.8036,
+     "lo": 0.6071,
+     "hi": 0.9821
+    },
+    "strong_vs_random": {
+     "mean": 0.1161,
+     "lo": 0.0067,
+     "hi": 0.24
+    },
+    "weak": {
+     "mean": 0.6607,
+     "lo": 0.5197,
+     "hi": 0.7953
+    },
+    "weak_vs_random": {
+     "mean": 0.0582,
+     "lo": 0.0069,
+     "hi": 0.1314
+    }
+   },
+   "generated: majority vote": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.6455,
+     "lo": 0.525,
+     "hi": 0.7636
+    },
+    "all_vs_random": {
+     "mean": 0.0182,
+     "lo": -0.0136,
+     "hi": 0.05
+    },
+    "strong": {
+     "mean": 0.7031,
+     "lo": 0.4688,
+     "hi": 0.8906
+    },
+    "strong_vs_random": {
+     "mean": 0.0156,
+     "lo": -0.0547,
+     "hi": 0.0859
+    },
+    "weak": {
+     "mean": 0.6218,
+     "lo": 0.4744,
+     "hi": 0.766
+    },
+    "weak_vs_random": {
+     "mean": 0.0192,
+     "lo": -0.0128,
+     "hi": 0.0545
+    }
+   },
+   "generated: static filter + no run-time error, random": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.7227,
+     "lo": 0.6068,
+     "hi": 0.8295
+    },
+    "all_vs_random": {
+     "mean": 0.0955,
+     "lo": 0.0386,
+     "hi": 0.1636
+    },
+    "strong": {
+     "mean": 0.8125,
+     "lo": 0.625,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.125,
+     "lo": 0.0156,
+     "hi": 0.2422
+    },
+    "weak": {
+     "mean": 0.6859,
+     "lo": 0.5449,
+     "hi": 0.8173
+    },
+    "weak_vs_random": {
+     "mean": 0.0833,
+     "lo": 0.0192,
+     "hi": 0.1667
+    }
+   },
+   "generated: static filter + no error + vote": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.7227,
+     "lo": 0.6,
+     "hi": 0.8341
+    },
+    "all_vs_random": {
+     "mean": 0.0955,
+     "lo": 0.0364,
+     "hi": 0.1659
+    },
+    "strong": {
+     "mean": 0.8125,
+     "lo": 0.625,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.125,
+     "lo": 0.0156,
+     "hi": 0.2422
+    },
+    "weak": {
+     "mean": 0.6859,
+     "lo": 0.5353,
+     "hi": 0.8205
+    },
+    "weak_vs_random": {
+     "mean": 0.0833,
+     "lo": 0.016,
+     "hi": 0.1667
+    }
+   },
+   "examples: pass visible examples, then rank by verdict": {
+    "uses": "examples",
+    "all": {
+     "mean": 0.7565,
+     "lo": 0.6455,
+     "hi": 0.8633
+    },
+    "all_vs_random": {
+     "mean": 0.1292,
+     "lo": 0.063,
+     "hi": 0.2065
+    },
+    "strong": {
+     "mean": 0.8125,
+     "lo": 0.625,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.125,
+     "lo": 0.0156,
+     "hi": 0.2422
+    },
+    "weak": {
+     "mean": 0.7335,
+     "lo": 0.5865,
+     "hi": 0.8617
+    },
+    "weak_vs_random": {
+     "mean": 0.131,
+     "lo": 0.0508,
+     "hi": 0.2276
+    }
+   },
+   "oracle (pass@8)": {
+    "uses": "oracle",
+    "all": {
+     "mean": 0.7636,
+     "lo": 0.6545,
+     "hi": 0.8727
+    },
+    "all_vs_random": {
+     "mean": 0.1364,
+     "lo": 0.0705,
+     "hi": 0.2114
+    },
+    "strong": {
+     "mean": 0.8125,
+     "lo": 0.625,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.125,
+     "lo": 0.0156,
+     "hi": 0.2422
+    },
+    "weak": {
+     "mean": 0.7436,
+     "lo": 0.5897,
+     "hi": 0.8718
+    },
+    "weak_vs_random": {
+     "mean": 0.141,
+     "lo": 0.0609,
+     "hi": 0.2372
+    }
+   }
+  },
+  "Run 1, types": {
+   "random sample (pass@1)": {
+    "uses": "none",
+    "all": {
+     "mean": 0.6273,
+     "lo": 0.5136,
+     "hi": 0.7386
+    },
+    "strong": {
+     "mean": 0.6875,
+     "lo": 0.4766,
+     "hi": 0.875
+    },
+    "weak": {
+     "mean": 0.6026,
+     "lo": 0.4615,
+     "hi": 0.7404
+    }
+   },
+   "static: rank by verdict": {
+    "uses": "static",
+    "all": {
+     "mean": 0.7107,
+     "lo": 0.5951,
+     "hi": 0.8179
+    },
+    "all_vs_random": {
+     "mean": 0.0834,
+     "lo": 0.0334,
+     "hi": 0.1471
+    },
+    "strong": {
+     "mean": 0.8036,
+     "lo": 0.6071,
+     "hi": 0.9821
+    },
+    "strong_vs_random": {
+     "mean": 0.1161,
+     "lo": 0.0067,
+     "hi": 0.24
+    },
+    "weak": {
+     "mean": 0.6726,
+     "lo": 0.5321,
+     "hi": 0.8068
+    },
+    "weak_vs_random": {
+     "mean": 0.0701,
+     "lo": 0.0156,
+     "hi": 0.141
+    }
+   },
+   "static: drop invalid/REFUTED, random": {
+    "uses": "static",
+    "all": {
+     "mean": 0.7023,
+     "lo": 0.5847,
+     "hi": 0.8114
+    },
+    "all_vs_random": {
+     "mean": 0.075,
+     "lo": 0.0253,
+     "hi": 0.1367
+    },
+    "strong": {
+     "mean": 0.8036,
+     "lo": 0.6071,
+     "hi": 0.9821
+    },
+    "strong_vs_random": {
+     "mean": 0.1161,
+     "lo": 0.0067,
+     "hi": 0.24
+    },
+    "weak": {
+     "mean": 0.6607,
+     "lo": 0.5197,
+     "hi": 0.7953
+    },
+    "weak_vs_random": {
+     "mean": 0.0582,
+     "lo": 0.0069,
+     "hi": 0.1314
+    }
+   },
+   "generated: majority vote": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.6455,
+     "lo": 0.525,
+     "hi": 0.7636
+    },
+    "all_vs_random": {
+     "mean": 0.0182,
+     "lo": -0.0136,
+     "hi": 0.05
+    },
+    "strong": {
+     "mean": 0.7031,
+     "lo": 0.4688,
+     "hi": 0.8906
+    },
+    "strong_vs_random": {
+     "mean": 0.0156,
+     "lo": -0.0547,
+     "hi": 0.0859
+    },
+    "weak": {
+     "mean": 0.6218,
+     "lo": 0.4744,
+     "hi": 0.766
+    },
+    "weak_vs_random": {
+     "mean": 0.0192,
+     "lo": -0.0128,
+     "hi": 0.0545
+    }
+   },
+   "generated: static filter + no run-time error, random": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.7227,
+     "lo": 0.6068,
+     "hi": 0.8295
+    },
+    "all_vs_random": {
+     "mean": 0.0955,
+     "lo": 0.0386,
+     "hi": 0.1636
+    },
+    "strong": {
+     "mean": 0.8125,
+     "lo": 0.625,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.125,
+     "lo": 0.0156,
+     "hi": 0.2422
+    },
+    "weak": {
+     "mean": 0.6859,
+     "lo": 0.5449,
+     "hi": 0.8173
+    },
+    "weak_vs_random": {
+     "mean": 0.0833,
+     "lo": 0.0192,
+     "hi": 0.1667
+    }
+   },
+   "generated: static filter + no error + vote": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.7227,
+     "lo": 0.6,
+     "hi": 0.8341
+    },
+    "all_vs_random": {
+     "mean": 0.0955,
+     "lo": 0.0364,
+     "hi": 0.1659
+    },
+    "strong": {
+     "mean": 0.8125,
+     "lo": 0.625,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.125,
+     "lo": 0.0156,
+     "hi": 0.2422
+    },
+    "weak": {
+     "mean": 0.6859,
+     "lo": 0.5353,
+     "hi": 0.8205
+    },
+    "weak_vs_random": {
+     "mean": 0.0833,
+     "lo": 0.016,
+     "hi": 0.1667
+    }
+   },
+   "examples: pass visible examples, then rank by verdict": {
+    "uses": "examples",
+    "all": {
+     "mean": 0.7565,
+     "lo": 0.6455,
+     "hi": 0.8633
+    },
+    "all_vs_random": {
+     "mean": 0.1292,
+     "lo": 0.063,
+     "hi": 0.2065
+    },
+    "strong": {
+     "mean": 0.8125,
+     "lo": 0.625,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.125,
+     "lo": 0.0156,
+     "hi": 0.2422
+    },
+    "weak": {
+     "mean": 0.7335,
+     "lo": 0.5865,
+     "hi": 0.8617
+    },
+    "weak_vs_random": {
+     "mean": 0.131,
+     "lo": 0.0508,
+     "hi": 0.2276
+    }
+   },
+   "oracle (pass@8)": {
+    "uses": "oracle",
+    "all": {
+     "mean": 0.7636,
+     "lo": 0.6545,
+     "hi": 0.8727
+    },
+    "all_vs_random": {
+     "mean": 0.1364,
+     "lo": 0.0705,
+     "hi": 0.2114
+    },
+    "strong": {
+     "mean": 0.8125,
+     "lo": 0.625,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.125,
+     "lo": 0.0156,
+     "hi": 0.2422
+    },
+    "weak": {
+     "mean": 0.7436,
+     "lo": 0.5897,
+     "hi": 0.8718
+    },
+    "weak_vs_random": {
+     "mean": 0.141,
+     "lo": 0.0609,
+     "hi": 0.2372
+    }
+   }
+  },
+  "Python base": {
+   "random sample (pass@1)": {
+    "uses": "none",
+    "all": {
+     "mean": 0.6864,
+     "lo": 0.6023,
+     "hi": 0.7705
+    },
+    "strong": {
+     "mean": 0.6562,
+     "lo": 0.4844,
+     "hi": 0.8125
+    },
+    "weak": {
+     "mean": 0.6987,
+     "lo": 0.5962,
+     "hi": 0.7949
+    }
+   },
+   "static: defines the function, random": {
+    "uses": "static",
+    "all": {
+     "mean": 0.705,
+     "lo": 0.6208,
+     "hi": 0.789
+    },
+    "all_vs_random": {
+     "mean": 0.0186,
+     "lo": 0.0085,
+     "hi": 0.0301
+    },
+    "strong": {
+     "mean": 0.6674,
+     "lo": 0.4989,
+     "hi": 0.8237
+    },
+    "strong_vs_random": {
+     "mean": 0.0112,
+     "lo": 0.0,
+     "hi": 0.0257
+    },
+    "weak": {
+     "mean": 0.7204,
+     "lo": 0.6174,
+     "hi": 0.8173
+    },
+    "weak_vs_random": {
+     "mean": 0.0217,
+     "lo": 0.0087,
+     "hi": 0.0366
+    }
+   },
+   "generated: majority vote": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.8292,
+     "lo": 0.7376,
+     "hi": 0.9132
+    },
+    "all_vs_random": {
+     "mean": 0.1429,
+     "lo": 0.0902,
+     "hi": 0.2005
+    },
+    "strong": {
+     "mean": 0.7734,
+     "lo": 0.5625,
+     "hi": 0.9375
+    },
+    "strong_vs_random": {
+     "mean": 0.1172,
+     "lo": 0.0234,
+     "hi": 0.2188
+    },
+    "weak": {
+     "mean": 0.8521,
+     "lo": 0.7496,
+     "hi": 0.9406
+    },
+    "weak_vs_random": {
+     "mean": 0.1534,
+     "lo": 0.0904,
+     "hi": 0.2256
+    }
+   },
+   "generated: spec check at run time, random": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.8248,
+     "lo": 0.7429,
+     "hi": 0.8994
+    },
+    "all_vs_random": {
+     "mean": 0.1385,
+     "lo": 0.0874,
+     "hi": 0.1978
+    },
+    "strong": {
+     "mean": 0.9297,
+     "lo": 0.7969,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.2734,
+     "lo": 0.1328,
+     "hi": 0.4297
+    },
+    "weak": {
+     "mean": 0.7818,
+     "lo": 0.6802,
+     "hi": 0.8759
+    },
+    "weak_vs_random": {
+     "mean": 0.0831,
+     "lo": 0.0496,
+     "hi": 0.1218
+    }
+   },
+   "generated: spec check at run time + vote": {
+    "uses": "generated",
+    "all": {
+     "mean": 0.8747,
+     "lo": 0.7935,
+     "hi": 0.9464
+    },
+    "all_vs_random": {
+     "mean": 0.1883,
+     "lo": 0.1265,
+     "hi": 0.2567
+    },
+    "strong": {
+     "mean": 0.9297,
+     "lo": 0.7969,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.2734,
+     "lo": 0.1328,
+     "hi": 0.4297
+    },
+    "weak": {
+     "mean": 0.8521,
+     "lo": 0.7496,
+     "hi": 0.9406
+    },
+    "weak_vs_random": {
+     "mean": 0.1534,
+     "lo": 0.0904,
+     "hi": 0.2256
+    }
+   },
+   "examples: pass visible examples, random": {
+    "uses": "examples",
+    "all": {
+     "mean": 0.8865,
+     "lo": 0.8169,
+     "hi": 0.9472
+    },
+    "all_vs_random": {
+     "mean": 0.2001,
+     "lo": 0.1361,
+     "hi": 0.27
+    },
+    "strong": {
+     "mean": 0.8885,
+     "lo": 0.7479,
+     "hi": 0.9875
+    },
+    "strong_vs_random": {
+     "mean": 0.2323,
+     "lo": 0.0974,
+     "hi": 0.3859
+    },
+    "weak": {
+     "mean": 0.8856,
+     "lo": 0.801,
+     "hi": 0.9563
+    },
+    "weak_vs_random": {
+     "mean": 0.1869,
+     "lo": 0.1184,
+     "hi": 0.2672
+    }
+   },
+   "oracle (pass@8)": {
+    "uses": "oracle",
+    "all": {
+     "mean": 0.9636,
+     "lo": 0.9091,
+     "hi": 1.0
+    },
+    "all_vs_random": {
+     "mean": 0.2773,
+     "lo": 0.2023,
+     "hi": 0.3591
+    },
+    "strong": {
+     "mean": 0.9375,
+     "lo": 0.8125,
+     "hi": 1.0
+    },
+    "strong_vs_random": {
+     "mean": 0.2812,
+     "lo": 0.1406,
+     "hi": 0.4375
+    },
+    "weak": {
+     "mean": 0.9744,
+     "lo": 0.9231,
+     "hi": 1.0
+    },
+    "weak_vs_random": {
+     "mean": 0.2756,
+     "lo": 0.1859,
+     "hi": 0.3718
+    }
+   }
+  }
+ },
+ "veri_vs_python": {
+  "Base, none | random sample (pass@1) || random sample (pass@1)": {
+   "mean": -0.5568,
+   "lo": -0.6318,
+   "hi": -0.4818
+  },
+  "Base, none | static: rank by verdict || static: defines the function, random": {
+   "mean": -0.2383,
+   "lo": -0.3485,
+   "hi": -0.1311
+  },
+  "Base, none | generated: majority vote || generated: majority vote": {
+   "mean": -0.4038,
+   "lo": -0.5211,
+   "hi": -0.288
+  },
+  "Base, none | generated: static filter + no error + vote || generated: spec check at run time + vote": {
+   "mean": -0.3898,
+   "lo": -0.5192,
+   "hi": -0.2659
+  },
+  "Base, none | examples: pass visible examples, then rank by verdict || examples: pass visible examples, random": {
+   "mean": -0.3956,
+   "lo": -0.5301,
+   "hi": -0.2668
+  },
+  "Base, none | oracle (pass@8) || oracle (pass@8)": {
+   "mean": -0.4727,
+   "lo": -0.6,
+   "hi": -0.3455
+  },
+  "Base, syntax | random sample (pass@1) || random sample (pass@1)": {
+   "mean": -0.425,
+   "lo": -0.5091,
+   "hi": -0.3409
+  },
+  "Base, syntax | static: rank by verdict || static: defines the function, random": {
+   "mean": -0.0991,
+   "lo": -0.1988,
+   "hi": -0.0043
+  },
+  "Base, syntax | generated: majority vote || generated: majority vote": {
+   "mean": -0.252,
+   "lo": -0.37,
+   "hi": -0.1383
+  },
+  "Base, syntax | generated: static filter + no error + vote || generated: spec check at run time + vote": {
+   "mean": -0.2005,
+   "lo": -0.3065,
+   "hi": -0.1064
+  },
+  "Base, syntax | examples: pass visible examples, then rank by verdict || examples: pass visible examples, random": {
+   "mean": -0.2279,
+   "lo": -0.3412,
+   "hi": -0.1249
+  },
+  "Base, syntax | oracle (pass@8) || oracle (pass@8)": {
+   "mean": -0.2182,
+   "lo": -0.3273,
+   "hi": -0.1091
+  },
+  "Base, scope | random sample (pass@1) || random sample (pass@1)": {
+   "mean": -0.3318,
+   "lo": -0.4159,
+   "hi": -0.25
+  },
+  "Base, scope | static: rank by verdict || static: defines the function, random": {
+   "mean": -0.0892,
+   "lo": -0.2,
+   "hi": 0.0219
+  },
+  "Base, scope | generated: majority vote || generated: majority vote": {
+   "mean": -0.2605,
+   "lo": -0.3803,
+   "hi": -0.1412
+  },
+  "Base, scope | generated: static filter + no error + vote || generated: spec check at run time + vote": {
+   "mean": -0.2035,
+   "lo": -0.3294,
+   "hi": -0.078
+  },
+  "Base, scope | examples: pass visible examples, then rank by verdict || examples: pass visible examples, random": {
+   "mean": -0.1908,
+   "lo": -0.3194,
+   "hi": -0.0653
+  },
+  "Base, scope | oracle (pass@8) || oracle (pass@8)": {
+   "mean": -0.2,
+   "lo": -0.3273,
+   "hi": -0.0727
+  },
+  "Base, types | random sample (pass@1) || random sample (pass@1)": {
+   "mean": -0.3227,
+   "lo": -0.4045,
+   "hi": -0.2432
+  },
+  "Base, types | static: rank by verdict || static: defines the function, random": {
+   "mean": -0.0745,
+   "lo": -0.1804,
+   "hi": 0.0319
+  },
+  "Base, types | generated: majority vote || generated: majority vote": {
+   "mean": -0.2135,
+   "lo": -0.3305,
+   "hi": -0.0964
+  },
+  "Base, types | generated: static filter + no error + vote || generated: spec check at run time + vote": {
+   "mean": -0.1323,
+   "lo": -0.2626,
+   "hi": -0.0038
+  },
+  "Base, types | examples: pass visible examples, then rank by verdict || examples: pass visible examples, random": {
+   "mean": -0.1448,
+   "lo": -0.268,
+   "hi": -0.0268
+  },
+  "Base, types | oracle (pass@8) || oracle (pass@8)": {
+   "mean": -0.1636,
+   "lo": -0.2909,
+   "hi": -0.0545
+  },
+  "Run 1, none | random sample (pass@1) || random sample (pass@1)": {
+   "mean": -0.0273,
+   "lo": -0.1182,
+   "hi": 0.0591
+  },
+  "Run 1, none | static: rank by verdict || static: defines the function, random": {
+   "mean": 0.0291,
+   "lo": -0.0699,
+   "hi": 0.1227
+  },
+  "Run 1, none | generated: majority vote || generated: majority vote": {
+   "mean": -0.1373,
+   "lo": -0.2394,
+   "hi": -0.0459
+  },
+  "Run 1, none | generated: static filter + no error + vote || generated: spec check at run time + vote": {
+   "mean": -0.1361,
+   "lo": -0.2474,
+   "hi": -0.0329
+  },
+  "Run 1, none | examples: pass visible examples, then rank by verdict || examples: pass visible examples, random": {
+   "mean": -0.1069,
+   "lo": -0.2176,
+   "hi": -0.0034
+  },
+  "Run 1, none | oracle (pass@8) || oracle (pass@8)": {
+   "mean": -0.1818,
+   "lo": -0.2909,
+   "hi": -0.0727
+  },
+  "Run 1, syntax | random sample (pass@1) || random sample (pass@1)": {
+   "mean": -0.0386,
+   "lo": -0.1273,
+   "hi": 0.0432
+  },
+  "Run 1, syntax | static: rank by verdict || static: defines the function, random": {
+   "mean": 0.0095,
+   "lo": -0.0894,
+   "hi": 0.1022
+  },
+  "Run 1, syntax | generated: majority vote || generated: majority vote": {
+   "mean": -0.1659,
+   "lo": -0.2717,
+   "hi": -0.0705
+  },
+  "Run 1, syntax | generated: static filter + no error + vote || generated: spec check at run time + vote": {
+   "mean": -0.1341,
+   "lo": -0.2429,
+   "hi": -0.034
+  },
+  "Run 1, syntax | examples: pass visible examples, then rank by verdict || examples: pass visible examples, random": {
+   "mean": -0.1126,
+   "lo": -0.223,
+   "hi": -0.0102
+  },
+  "Run 1, syntax | oracle (pass@8) || oracle (pass@8)": {
+   "mean": -0.1818,
+   "lo": -0.2909,
+   "hi": -0.0727
+  },
+  "Run 1, scope | random sample (pass@1) || random sample (pass@1)": {
+   "mean": -0.0591,
+   "lo": -0.1545,
+   "hi": 0.0295
+  },
+  "Run 1, scope | static: rank by verdict || static: defines the function, random": {
+   "mean": 0.0057,
+   "lo": -0.0867,
+   "hi": 0.0924
+  },
+  "Run 1, scope | generated: majority vote || generated: majority vote": {
+   "mean": -0.1838,
+   "lo": -0.2935,
+   "hi": -0.085
+  },
+  "Run 1, scope | generated: static filter + no error + vote || generated: spec check at run time + vote": {
+   "mean": -0.152,
+   "lo": -0.2521,
+   "hi": -0.0606
+  },
+  "Run 1, scope | examples: pass visible examples, then rank by verdict || examples: pass visible examples, random": {
+   "mean": -0.13,
+   "lo": -0.2318,
+   "hi": -0.0363
+  },
+  "Run 1, scope | oracle (pass@8) || oracle (pass@8)": {
+   "mean": -0.2,
+   "lo": -0.3091,
+   "hi": -0.0909
+  },
+  "Run 1, types | random sample (pass@1) || random sample (pass@1)": {
+   "mean": -0.0591,
+   "lo": -0.1545,
+   "hi": 0.0295
+  },
+  "Run 1, types | static: rank by verdict || static: defines the function, random": {
+   "mean": 0.0057,
+   "lo": -0.0867,
+   "hi": 0.0924
+  },
+  "Run 1, types | generated: majority vote || generated: majority vote": {
+   "mean": -0.1838,
+   "lo": -0.2935,
+   "hi": -0.085
+  },
+  "Run 1, types | generated: static filter + no error + vote || generated: spec check at run time + vote": {
+   "mean": -0.152,
+   "lo": -0.2521,
+   "hi": -0.0606
+  },
+  "Run 1, types | examples: pass visible examples, then rank by verdict || examples: pass visible examples, random": {
+   "mean": -0.13,
+   "lo": -0.2318,
+   "hi": -0.0363
+  },
+  "Run 1, types | oracle (pass@8) || oracle (pass@8)": {
+   "mean": -0.2,
+   "lo": -0.3091,
+   "hi": -0.0909
+  }
+ }
+}

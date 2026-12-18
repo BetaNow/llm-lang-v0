@@ -186,6 +186,27 @@ def run_level(model, tok, tasks, level, strs, eos_ids, n, temperature, max_new_t
     return records, times
 
 
+def run_level_bt(model, tok, tasks, level, strs, eos_ids, n, temperature, max_new_tokens, budget, batch_seqs=32):
+    """Same as run_level, with the hand-written decoding loop of backtrack.py (backtracking budget per row)."""
+    import backtrack
+    records, times = [], {}
+    for mode, k, greedy in (("greedy", 1, True), ("sampled", n, False)):
+        per_batch = max(1, batch_seqs // k)
+        t_mode = time.time()
+        for i in range(0, len(tasks), per_batch):
+            chunk = [t for t in tasks[i:i + per_batch] for _ in range(k)]
+            texts = [tok.apply_chat_template(harness.prompt_veri(t), tokenize=False, add_generation_prompt=True)
+                     + PREFILL for t in chunk]
+            rows = backtrack.decode(model, tok, texts, chunk, level, strs, eos_ids, temperature, greedy, budget,
+                                    max_new=max_new_tokens)
+            for row in rows:
+                text = PREFILL + row.text
+                records.append({"task": row.task["name"], "mode": mode, "level": level, "backtrack": budget,
+                                "text": text, "grade": harness.grade_veri(text, row.task), "cd": row.stats()})
+        times[mode] = round(time.time() - t_mode, 1)
+    return records, times
+
+
 def summarize(records, times, n_tasks):
     s = {"seconds": times}
     for mode in ("greedy", "sampled"):
@@ -208,6 +229,10 @@ def summarize(records, times, n_tasks):
             "check_s_per_program": sum(r["cd"]["check_s"] for r in rs) / len(rs),
             "wall_s_per_program": times[mode] / len(rs),
         }
+        if rs and "backtracks" in rs[0]["cd"]:
+            s[mode]["backtracks_per_program"] = sum(r["cd"]["backtracks"] for r in rs) / len(rs)
+            s[mode]["programs_with_backtrack"] = sum(r["cd"]["backtracks"] > 0 for r in rs) / len(rs)
+            s[mode]["discarded_tokens_per_program"] = sum(r["cd"]["discarded_tokens"] for r in rs) / len(rs)
     return s
 
 
@@ -221,6 +246,8 @@ def main():
     ap.add_argument("--temperature", type=float, default=0.8)
     ap.add_argument("--max_new_tokens", type=int, default=512)
     ap.add_argument("--limit", type=int, default=None, help="first N tasks only (smoke test)")
+    ap.add_argument("--backtrack", type=int, default=0,
+                    help="backtracking budget per program (0: HF generate, no backtracking; see backtrack.py)")
     a = ap.parse_args()
 
     torch.cuda.set_per_process_memory_fraction(0.75)
@@ -237,11 +264,17 @@ def main():
     for level in a.levels.split(","):
         torch.manual_seed(0)
         t0 = time.time()
-        records, times = run_level(model, tok, tasks, level, strs, eos_ids, a.n_samples, a.temperature,
-                                   a.max_new_tokens)
+        if a.backtrack:
+            records, times = run_level_bt(model, tok, tasks, level, strs, eos_ids, a.n_samples, a.temperature,
+                                          a.max_new_tokens, a.backtrack)
+        else:
+            records, times = run_level(model, tok, tasks, level, strs, eos_ids, a.n_samples, a.temperature,
+                                       a.max_new_tokens)
         summ = summarize(records, times, len(tasks))
-        summ.update(model=a.model, adapter=a.adapter, level=level, split=a.split, n_tasks=len(tasks))
-        name = f"results/v3cd_{a.model}_{level}_veri_{a.split}" + (f"_limit{a.limit}" if a.limit else "")
+        summ.update(model=a.model, adapter=a.adapter, level=level, backtrack=a.backtrack, split=a.split,
+                    n_tasks=len(tasks))
+        tagl = level + (f"bt{a.backtrack}" if a.backtrack else "")
+        name = f"results/v3cd_{a.model}_{tagl}_veri_{a.split}" + (f"_limit{a.limit}" if a.limit else "")
         with open(name + ".json", "w") as fh:
             json.dump(summ, fh, indent=1)
         with open(name + "_samples.jsonl", "w") as fh:
@@ -250,7 +283,9 @@ def main():
         print(json.dumps({"model": a.model, "level": level, "seconds": round(time.time() - t0, 1),
                           "greedy": round(summ["greedy"]["pass@1"], 3), "sampled": round(summ["sampled"]["pass@1"], 3),
                           "compile_sampled": round(summ["sampled"]["compile_rate"], 3),
-                          "dead_ends": summ["sampled"]["ended"].get("dead_end", 0)}), flush=True)
+                          "dead_ends": summ["sampled"]["ended"].get("dead_end", 0),
+                          "max_tokens": summ["sampled"]["ended"].get("max_tokens", 0) + summ["sampled"]["ended"].get("max_steps", 0),
+                          "backtracks": round(summ["sampled"].get("backtracks_per_program", 0), 2)}), flush=True)
 
 
 if __name__ == "__main__":

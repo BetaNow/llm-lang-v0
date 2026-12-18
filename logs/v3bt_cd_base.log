@@ -1,0 +1,8 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  24%|██▍       | 81/338 [00:00<00:00, 809.93it/s]Loading weights:  61%|██████    | 207/338 [00:00<00:00, 1067.56it/s]Loading weights:  98%|█████████▊| 330/338 [00:00<00:00, 1140.37it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1113.18it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py:1790: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+{"model": "base", "level": "none", "seconds": 149.4, "greedy": 0.327, "sampled": 0.123, "compile_sampled": 0.202, "dead_ends": 0, "max_tokens": 1, "backtracks": 0.0}
+{"model": "base", "level": "syntax", "seconds": 214.5, "greedy": 0.455, "sampled": 0.248, "compile_sampled": 0.518, "dead_ends": 0, "max_tokens": 9, "backtracks": 0.43}
+{"model": "base", "level": "scope", "seconds": 283.8, "greedy": 0.509, "sampled": 0.398, "compile_sampled": 0.841, "dead_ends": 0, "max_tokens": 18, "backtracks": 0.49}
+{"model": "base", "level": "types", "seconds": 293.8, "greedy": 0.527, "sampled": 0.425, "compile_sampled": 0.925, "dead_ends": 0, "max_tokens": 33, "backtracks": 0.59}

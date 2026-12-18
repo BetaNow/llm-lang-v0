@@ -9,6 +9,7 @@ bootstrap intervals over the 55 test tasks; differences are paired (same task re
 from __future__ import annotations
 
 import json
+import os
 import random
 from collections import Counter, defaultdict
 
@@ -17,6 +18,7 @@ import harness
 B = 10_000
 MODELS = [("base", "Base"), ("rl1", "Run 1")]
 LEVELS = ["none", "syntax", "scope", "types"]
+BT = "bt8"  # constrained.py --backtrack 8: same levels with backtracking (level none = the hand-written loop)
 REF = {"base": "v1_base_veri_test", "rl1": "v1_rl_veri_test"}
 PY = "v1_base_py_test"
 KINDS = ["parse_error", "name_error", "type_error", "missing_return", "signature_mismatch"]
@@ -70,11 +72,16 @@ def main():
         res = {}
         ref = load(f"results/{REF[key]}_samples.jsonl")
         refv = {m: per_task(ref, m) for m in ("greedy", "sampled")}
-        rows = {lv: load(f"results/v3cd_{key}_{lv}_veri_test_samples.jsonl") for lv in LEVELS}
-        summ = {lv: json.load(open(f"results/v3cd_{key}_{lv}_veri_test.json")) for lv in LEVELS}
-        vals = {lv: {m: per_task(rows[lv], m) for m in ("greedy", "sampled")} for lv in LEVELS}
+        levels = LEVELS + [lv + BT for lv in LEVELS if os.path.exists(f"results/v3cd_{key}_{lv}{BT}_veri_test.json")]
+        rows = {lv: load(f"results/v3cd_{key}_{lv}_veri_test_samples.jsonl") for lv in levels}
+        summ = {lv: json.load(open(f"results/v3cd_{key}_{lv}_veri_test.json")) for lv in levels}
+        vals = {lv: {m: per_task(rows[lv], m) for m in ("greedy", "sampled")} for lv in levels}
+        if "none" + BT in rows:  # the hand-written loop against HF generate, unconstrained greedy
+            g0 = {r["task"]: r["text"] for r in rows["none"] if r["mode"] == "greedy"}
+            g1 = {r["task"]: r["text"] for r in rows["none" + BT] if r["mode"] == "greedy"}
+            res["loop_check_identical_greedy"] = f"{sum(g0[t] == g1[t] for t in g0)}/{len(g0)}"
         res["saved_evaluate_py"] = {m: boot(refv[m], tasks, random.Random(0)) for m in ("greedy", "sampled")}
-        for lv in LEVELS:
+        for lv in levels:
             r = {}
             for m in ("greedy", "sampled"):
                 rng = random.Random(0)
@@ -83,6 +90,7 @@ def main():
                 r[m] = {
                     "pass@1": boot(vals[lv][m], tasks, rng),
                     "vs_none": diff(vals["none"][m], vals[lv][m], tasks, rng),
+                    "vs_no_backtrack": diff(vals[lv[:-len(BT)]][m], vals[lv][m], tasks, rng) if lv.endswith(BT) else None,
                     "vs_python_base": diff(pyv[m], vals[lv][m], tasks, rng),
                     "errors": error_profile(rs),
                     "ended": {k: round(v / len(rs), 4) for k, v in Counter(x["cd"]["ended"] for x in rs).items()},
@@ -94,6 +102,9 @@ def main():
                     "check_s_per_program": round(s["check_s_per_program"], 3),
                 }
                 r[m]["wall_overhead_vs_none"] = round(s["wall_s_per_program"] / summ["none"][m]["wall_s_per_program"], 2)
+                for k in ("backtracks_per_program", "programs_with_backtrack", "discarded_tokens_per_program"):
+                    if k in s:
+                        r[m][k] = round(s[k], 3)
             res[lv] = r
         out["models"][label] = res
     with open("results/v3_cd.json", "w") as fh:
@@ -104,10 +115,16 @@ def main():
     for label, res in out["models"].items():
         print(f"== {label}  (saved evaluate.py: greedy {pct(res['saved_evaluate_py']['greedy'])}, "
               f"sampled {pct(res['saved_evaluate_py']['sampled'])})")
-        for lv in LEVELS:
+        if "loop_check_identical_greedy" in res:
+            print("  hand-written loop vs generate, identical greedy programs:", res["loop_check_identical_greedy"])
+        for lv in [k for k in res if k in LEVELS or k.endswith(BT)]:
             for m in ("greedy", "sampled"):
                 r = res[lv][m]
-                print(f"  {lv:7s} {m:7s} pass@1 {pct(r['pass@1'])}  vs none {sg(r['vs_none'])}  vs Python {sg(r['vs_python_base'])}")
+                extra = f"  vs no backtrack {sg(r['vs_no_backtrack'])}" if r.get("vs_no_backtrack") else ""
+                print(f"  {lv:10s} {m:7s} pass@1 {pct(r['pass@1'])}  vs none {sg(r['vs_none'])}  vs Python {sg(r['vs_python_base'])}{extra}")
+                if "backtracks_per_program" in r:
+                    print(f"          backtracks/program {r['backtracks_per_program']}, programs with one "
+                          f"{100 * r['programs_with_backtrack']:.0f}%, discarded tokens/program {r['discarded_tokens_per_program']}")
                 print(f"          errors {r['errors']}  ended {r['ended']}")
                 print(f"          intervened {100 * r['programs_with_intervention']:.0f}% of programs, "
                       f"{r['off_top_steps_per_program']} off-top steps/program ({100 * r['share_tokens_off_top']:.1f}% of tokens), "

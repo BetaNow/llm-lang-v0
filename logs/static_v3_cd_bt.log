@@ -1,0 +1,48 @@
+3960 programs, 2089 distinct, 24 workers
+  50/2089 analysed, 16 s
+  100/2089 analysed, 19 s
+  150/2089 analysed, 20 s
+  200/2089 analysed, 30 s
+  250/2089 analysed, 30 s
+  300/2089 analysed, 30 s
+  350/2089 analysed, 30 s
+  400/2089 analysed, 30 s
+  450/2089 analysed, 30 s
+  500/2089 analysed, 30 s
+  550/2089 analysed, 30 s
+  600/2089 analysed, 30 s
+  650/2089 analysed, 39 s
+  700/2089 analysed, 43 s
+  750/2089 analysed, 45 s
+  800/2089 analysed, 45 s
+  850/2089 analysed, 45 s
+  900/2089 analysed, 47 s
+  950/2089 analysed, 47 s
+  1000/2089 analysed, 47 s
+  1050/2089 analysed, 345 s
+  1100/2089 analysed, 345 s
+  1150/2089 analysed, 345 s
+  1200/2089 analysed, 345 s
+  1250/2089 analysed, 345 s
+  1300/2089 analysed, 345 s
+  1350/2089 analysed, 345 s
+  1400/2089 analysed, 345 s
+  1450/2089 analysed, 384 s
+  1500/2089 analysed, 384 s
+  1550/2089 analysed, 384 s
+  1600/2089 analysed, 384 s
+  1650/2089 analysed, 384 s
+  1700/2089 analysed, 384 s
+  1750/2089 analysed, 384 s
+  1800/2089 analysed, 384 s
+  1850/2089 analysed, 384 s
+  1900/2089 analysed, 384 s
+  1950/2089 analysed, 384 s
+  2000/2089 analysed, 384 s
+  2050/2089 analysed, 384 s
+  2089/2089 analysed, 384 s
+status: {'ok': 3172, 'invalid:check': 369, 'invalid:parse': 410, 'invalid:signature': 2, 'unsupported': 2, 'budget': 3, 'crash': 2}
+soundness: 34572 runs checked, 0 violations in 0 programs, 74 inconclusive
+spec verdicts: {'UNKNOWN': 1324, 'PROVED': 1130, 'REFUTED': 572, 'NO_ENSURES': 146}
+CRASH is_subsequence process exit code -11 (segfault in z3)
+CRASH nth_smallest process exit code -11 (segfault in z3)

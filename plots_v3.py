@@ -56,7 +56,7 @@ def selection():
 def constrained():
     d = json.load(open("results/v3_cd.json"))
     levels = ["none", "syntax", "scope", "types"]
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4))
+    fig, axes = plt.subplots(1, 2, figsize=(11, 5))
     for ax, mode in zip(axes, ("greedy", "sampled")):
         x = range(len(levels))
         for label, color in (("Base", ORANGE), ("Run 1", BLUE)):
@@ -68,6 +68,9 @@ def constrained():
             ax.fill_between(x, lo, hi, color=color, alpha=0.12, lw=0)
             cr = [100 * res[lv][mode]["errors"].get("compiles", 0) for lv in levels]
             ax.plot(x, cr, ":", color=color, lw=1, label=f"Veri {label}: share that compiles")
+            if all(lv + "bt8" in res for lv in levels[1:]):
+                yb = [100 * res[lv + "bt8"][mode]["pass@1"]["mean"] for lv in levels[1:]]
+                ax.plot(list(x)[1:], yb, "--s", color=color, ms=4, lw=1.2, label=f"Veri {label}, with backtracking")
         p = d["python_base"][mode]
         ax.axhline(100 * p["mean"], color=GRAY, ls="--", lw=1, label="Python base (unconstrained)")
         ax.set_xticks(list(x), ["none", "syntax", "+ scope", "+ types"])
@@ -76,8 +79,9 @@ def constrained():
         ax.set_title(f"{mode} decoding: pass@1 (line, 95% CI) and share that compiles (dotted)", fontsize=9,
                      color=INK, loc="left")
     axes[0].set_ylabel("% of programs / tasks")
-    axes[1].legend(frameon=False, fontsize=7, loc="lower right")
-    fig.tight_layout()
+    h, l = axes[1].get_legend_handles_labels()
+    fig.legend(h, l, frameon=False, fontsize=8, loc="lower center", ncol=4)
+    fig.subplots_adjust(bottom=0.27)
     fig.savefig("figures/v3/constrained.png")
 
 
@@ -86,7 +90,8 @@ def combined():
     rules = [("random sample (pass@1)", GRAY, "random sample"), ("static: rank by verdict", BLUE, "static verdict"),
              ("generated: static filter + no error + vote", GREEN, "+ generated inputs"),
              ("oracle (pass@8)", LIGHTBLUE, "oracle (pass@8)")]
-    rows = [m for m in d if m != "Python base"]
+    wanted = ["Base, none", "Base, types", "Base, types+bt", "Run 1, none", "Run 1, types", "Run 1, types+bt"]
+    rows = [m for m in wanted if m in d] or [m for m in d if m != "Python base"]
     fig, ax = plt.subplots(figsize=(9, 0.55 * len(rows) + 1.6))
     h = 0.8 / len(rules)
     for i, m in enumerate(rows):

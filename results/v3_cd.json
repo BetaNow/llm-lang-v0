@@ -1,6 +1,7 @@
 {
  "models": {
   "Base": {
+   "loop_check_identical_greedy": "55/55",
    "saved_evaluate_py": {
     "greedy": {
      "mean": 0.3273,
@@ -25,6 +26,7 @@
       "lo": 0.0,
       "hi": 0.0
      },
+     "vs_no_backtrack": null,
      "vs_python_base": {
       "mean": -0.3818,
       "lo": -0.5273,
@@ -57,6 +59,7 @@
       "lo": 0.0,
       "hi": 0.0
      },
+     "vs_no_backtrack": null,
      "vs_python_base": {
       "mean": -0.5568,
       "lo": -0.6318,
@@ -93,6 +96,7 @@
       "lo": 0.0364,
       "hi": 0.2
      },
+     "vs_no_backtrack": null,
      "vs_python_base": {
       "mean": -0.2727,
       "lo": -0.4364,
@@ -128,6 +132,7 @@
       "lo": 0.075,
       "hi": 0.1932
      },
+     "vs_no_backtrack": null,
      "vs_python_base": {
       "mean": -0.425,
       "lo": -0.5114,
@@ -167,6 +172,7 @@
       "lo": 0.0545,
       "hi": 0.2364
      },
+     "vs_no_backtrack": null,
      "vs_python_base": {
       "mean": -0.2364,
       "lo": -0.4,
@@ -202,6 +208,7 @@
       "lo": 0.1659,
       "hi": 0.2864
      },
+     "vs_no_backtrack": null,
      "vs_python_base": {
       "mean": -0.3318,
       "lo": -0.4159,
@@ -241,6 +248,7 @@
       "lo": 0.0727,
       "hi": 0.2727
      },
+     "vs_no_backtrack": null,
      "vs_python_base": {
       "mean": -0.2182,
       "lo": -0.3818,
@@ -275,6 +283,7 @@
       "lo": 0.1705,
       "hi": 0.3
      },
+     "vs_no_backtrack": null,
      "vs_python_base": {
       "mean": -0.3227,
       "lo": -0.4045,
@@ -300,9 +309,357 @@
      "check_s_per_program": 0.12,
      "wall_overhead_vs_none": 1.73
     }
+   },
+   "nonebt8": {
+    "greedy": {
+     "pass@1": {
+      "mean": 0.3273,
+      "lo": 0.2,
+      "hi": 0.4545
+     },
+     "vs_none": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "vs_no_backtrack": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "vs_python_base": {
+      "mean": -0.3818,
+      "lo": -0.5273,
+      "hi": -0.2545
+     },
+     "errors": {
+      "compiles": 0.5273,
+      "name_error": 0.0909,
+      "parse_error": 0.3818
+     },
+     "ended": {
+      "fence": 1.0
+     },
+     "programs_with_intervention": 0.0,
+     "off_top_steps_per_program": 0.0,
+     "share_tokens_off_top": 0.0,
+     "tokens_mean": 116.6,
+     "wall_s_per_program": 0.32,
+     "check_s_per_program": 0.039,
+     "wall_overhead_vs_none": 1.15,
+     "backtracks_per_program": 0.0,
+     "programs_with_backtrack": 0.0,
+     "discarded_tokens_per_program": 0.0
+    },
+    "sampled": {
+     "pass@1": {
+      "mean": 0.1227,
+      "lo": 0.0818,
+      "hi": 0.1705
+     },
+     "vs_none": {
+      "mean": -0.0068,
+      "lo": -0.0409,
+      "hi": 0.0273
+     },
+     "vs_no_backtrack": {
+      "mean": -0.0068,
+      "lo": -0.0409,
+      "hi": 0.0273
+     },
+     "vs_python_base": {
+      "mean": -0.5636,
+      "lo": -0.6409,
+      "hi": -0.4864
+     },
+     "errors": {
+      "name_error": 0.0477,
+      "parse_error": 0.7273,
+      "compiles": 0.2023,
+      "missing_return": 0.0091,
+      "type_error": 0.0114,
+      "signature_mismatch": 0.0023
+     },
+     "ended": {
+      "fence": 0.9909,
+      "max_tokens": 0.0023,
+      "eos": 0.0068
+     },
+     "programs_with_intervention": 0.0,
+     "off_top_steps_per_program": 0.0,
+     "share_tokens_off_top": 0.0,
+     "tokens_mean": 132.4,
+     "wall_s_per_program": 0.3,
+     "check_s_per_program": 0.037,
+     "wall_overhead_vs_none": 1.01,
+     "backtracks_per_program": 0.0,
+     "programs_with_backtrack": 0.0,
+     "discarded_tokens_per_program": 0.0
+    }
+   },
+   "syntaxbt8": {
+    "greedy": {
+     "pass@1": {
+      "mean": 0.4545,
+      "lo": 0.3273,
+      "hi": 0.5818
+     },
+     "vs_none": {
+      "mean": 0.1273,
+      "lo": 0.0545,
+      "hi": 0.2182
+     },
+     "vs_no_backtrack": {
+      "mean": 0.0182,
+      "lo": 0.0,
+      "hi": 0.0545
+     },
+     "vs_python_base": {
+      "mean": -0.2545,
+      "lo": -0.4,
+      "hi": -0.1091
+     },
+     "errors": {
+      "compiles": 0.7455,
+      "name_error": 0.1636,
+      "missing_return": 0.0727,
+      "type_error": 0.0182
+     },
+     "ended": {
+      "fence": 1.0
+     },
+     "programs_with_intervention": 0.3818,
+     "off_top_steps_per_program": 1.036,
+     "share_tokens_off_top": 0.0089,
+     "tokens_mean": 116.9,
+     "wall_s_per_program": 0.311,
+     "check_s_per_program": 0.05,
+     "wall_overhead_vs_none": 1.12,
+     "backtracks_per_program": 0.145,
+     "programs_with_backtrack": 0.109,
+     "discarded_tokens_per_program": 1.218
+    },
+    "sampled": {
+     "pass@1": {
+      "mean": 0.2477,
+      "lo": 0.1773,
+      "hi": 0.3205
+     },
+     "vs_none": {
+      "mean": 0.1182,
+      "lo": 0.0614,
+      "hi": 0.1773
+     },
+     "vs_no_backtrack": {
+      "mean": -0.0136,
+      "lo": -0.0682,
+      "hi": 0.0409
+     },
+     "vs_python_base": {
+      "mean": -0.4386,
+      "lo": -0.5136,
+      "hi": -0.3636
+     },
+     "errors": {
+      "name_error": 0.3682,
+      "compiles": 0.5182,
+      "missing_return": 0.05,
+      "type_error": 0.05,
+      "parse_error": 0.0136
+     },
+     "ended": {
+      "fence": 0.9795,
+      "max_tokens": 0.0205
+     },
+     "programs_with_intervention": 0.7114,
+     "off_top_steps_per_program": 2.825,
+     "share_tokens_off_top": 0.0213,
+     "tokens_mean": 132.6,
+     "wall_s_per_program": 0.449,
+     "check_s_per_program": 0.073,
+     "wall_overhead_vs_none": 1.52,
+     "backtracks_per_program": 0.434,
+     "programs_with_backtrack": 0.211,
+     "discarded_tokens_per_program": 6.089
+    }
+   },
+   "scopebt8": {
+    "greedy": {
+     "pass@1": {
+      "mean": 0.5091,
+      "lo": 0.3818,
+      "hi": 0.6364
+     },
+     "vs_none": {
+      "mean": 0.1818,
+      "lo": 0.0909,
+      "hi": 0.2909
+     },
+     "vs_no_backtrack": {
+      "mean": 0.0364,
+      "lo": 0.0,
+      "hi": 0.0909
+     },
+     "vs_python_base": {
+      "mean": -0.2,
+      "lo": -0.3636,
+      "hi": -0.0364
+     },
+     "errors": {
+      "compiles": 0.8727,
+      "missing_return": 0.0727,
+      "name_error": 0.0364,
+      "type_error": 0.0182
+     },
+     "ended": {
+      "fence": 0.9636,
+      "max_tokens": 0.0364
+     },
+     "programs_with_intervention": 0.4727,
+     "off_top_steps_per_program": 1.964,
+     "share_tokens_off_top": 0.0149,
+     "tokens_mean": 132.0,
+     "wall_s_per_program": 0.62,
+     "check_s_per_program": 0.069,
+     "wall_overhead_vs_none": 2.23,
+     "backtracks_per_program": 0.291,
+     "programs_with_backtrack": 0.127,
+     "discarded_tokens_per_program": 7.182
+    },
+    "sampled": {
+     "pass@1": {
+      "mean": 0.3977,
+      "lo": 0.3182,
+      "hi": 0.4795
+     },
+     "vs_none": {
+      "mean": 0.2682,
+      "lo": 0.2068,
+      "hi": 0.3318
+     },
+     "vs_no_backtrack": {
+      "mean": 0.0432,
+      "lo": -0.0136,
+      "hi": 0.1
+     },
+     "vs_python_base": {
+      "mean": -0.2886,
+      "lo": -0.3727,
+      "hi": -0.2068
+     },
+     "errors": {
+      "compiles": 0.8409,
+      "missing_return": 0.0818,
+      "type_error": 0.0477,
+      "name_error": 0.0136,
+      "parse_error": 0.0159
+     },
+     "ended": {
+      "fence": 0.9591,
+      "max_tokens": 0.0409
+     },
+     "programs_with_intervention": 0.7705,
+     "off_top_steps_per_program": 3.93,
+     "share_tokens_off_top": 0.028,
+     "tokens_mean": 140.1,
+     "wall_s_per_program": 0.568,
+     "check_s_per_program": 0.095,
+     "wall_overhead_vs_none": 1.92,
+     "backtracks_per_program": 0.489,
+     "programs_with_backtrack": 0.22,
+     "discarded_tokens_per_program": 16.059
+    }
+   },
+   "typesbt8": {
+    "greedy": {
+     "pass@1": {
+      "mean": 0.5273,
+      "lo": 0.4,
+      "hi": 0.6545
+     },
+     "vs_none": {
+      "mean": 0.2,
+      "lo": 0.1091,
+      "hi": 0.3091
+     },
+     "vs_no_backtrack": {
+      "mean": 0.0364,
+      "lo": 0.0,
+      "hi": 0.0909
+     },
+     "vs_python_base": {
+      "mean": -0.1818,
+      "lo": -0.3455,
+      "hi": -0.0182
+     },
+     "errors": {
+      "compiles": 0.9091,
+      "name_error": 0.0364,
+      "missing_return": 0.0545
+     },
+     "ended": {
+      "fence": 0.9091,
+      "max_tokens": 0.0909
+     },
+     "programs_with_intervention": 0.4727,
+     "off_top_steps_per_program": 2.109,
+     "share_tokens_off_top": 0.0136,
+     "tokens_mean": 155.0,
+     "wall_s_per_program": 0.647,
+     "check_s_per_program": 0.075,
+     "wall_overhead_vs_none": 2.33,
+     "backtracks_per_program": 0.309,
+     "programs_with_backtrack": 0.145,
+     "discarded_tokens_per_program": 7.709
+    },
+    "sampled": {
+     "pass@1": {
+      "mean": 0.425,
+      "lo": 0.3364,
+      "hi": 0.5159
+     },
+     "vs_none": {
+      "mean": 0.2955,
+      "lo": 0.2227,
+      "hi": 0.3705
+     },
+     "vs_no_backtrack": {
+      "mean": 0.0614,
+      "lo": 0.0,
+      "hi": 0.1227
+     },
+     "vs_python_base": {
+      "mean": -0.2614,
+      "lo": -0.3386,
+      "hi": -0.1864
+     },
+     "errors": {
+      "compiles": 0.925,
+      "parse_error": 0.0364,
+      "name_error": 0.0114,
+      "missing_return": 0.025,
+      "signature_mismatch": 0.0023
+     },
+     "ended": {
+      "fence": 0.925,
+      "max_tokens": 0.0705,
+      "max_steps": 0.0045
+     },
+     "programs_with_intervention": 0.7932,
+     "off_top_steps_per_program": 4.659,
+     "share_tokens_off_top": 0.0304,
+     "tokens_mean": 153.4,
+     "wall_s_per_program": 0.587,
+     "check_s_per_program": 0.097,
+     "wall_overhead_vs_none": 1.99,
+     "backtracks_per_program": 0.589,
+     "programs_with_backtrack": 0.268,
+     "discarded_tokens_per_program": 24.875
+    }
    }
   },
   "Run 1": {
+   "loop_check_identical_greedy": "55/55",
    "saved_evaluate_py": {
     "greedy": {
      "mean": 0.6364,
@@ -327,6 +684,7 @@
       "lo": 0.0,
       "hi": 0.0
      },
+     "vs_no_backtrack": null,
      "vs_python_base": {
       "mean": -0.0727,
       "lo": -0.1818,
@@ -359,6 +717,7 @@
       "lo": 0.0,
       "hi": 0.0
      },
+     "vs_no_backtrack": null,
      "vs_python_base": {
       "mean": -0.0273,
       "lo": -0.1159,
@@ -395,6 +754,7 @@
       "lo": 0.0,
       "hi": 0.0
      },
+     "vs_no_backtrack": null,
      "vs_python_base": {
       "mean": -0.0727,
       "lo": -0.1818,
@@ -427,6 +787,7 @@
       "lo": -0.0386,
       "hi": 0.0136
      },
+     "vs_no_backtrack": null,
      "vs_python_base": {
       "mean": -0.0386,
       "lo": -0.125,
@@ -464,6 +825,7 @@
       "lo": 0.0,
       "hi": 0.0
      },
+     "vs_no_backtrack": null,
      "vs_python_base": {
       "mean": -0.0727,
       "lo": -0.1818,
@@ -498,6 +860,7 @@
       "lo": -0.0659,
       "hi": 0.0
      },
+     "vs_no_backtrack": null,
      "vs_python_base": {
       "mean": -0.0591,
       "lo": -0.1545,
@@ -534,6 +897,7 @@
       "lo": 0.0,
       "hi": 0.0
      },
+     "vs_no_backtrack": null,
      "vs_python_base": {
       "mean": -0.0727,
       "lo": -0.1818,
@@ -568,6 +932,7 @@
       "lo": -0.0659,
       "hi": 0.0
      },
+     "vs_no_backtrack": null,
      "vs_python_base": {
       "mean": -0.0591,
       "lo": -0.1545,
@@ -590,6 +955,339 @@
      "wall_s_per_program": 0.256,
      "check_s_per_program": 0.06,
      "wall_overhead_vs_none": 1.88
+    }
+   },
+   "nonebt8": {
+    "greedy": {
+     "pass@1": {
+      "mean": 0.6364,
+      "lo": 0.5091,
+      "hi": 0.7636
+     },
+     "vs_none": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "vs_no_backtrack": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "vs_python_base": {
+      "mean": -0.0727,
+      "lo": -0.1818,
+      "hi": 0.0364
+     },
+     "errors": {
+      "compiles": 0.9455,
+      "parse_error": 0.0545
+     },
+     "ended": {
+      "fence": 0.9818,
+      "eos": 0.0182
+     },
+     "programs_with_intervention": 0.0,
+     "off_top_steps_per_program": 0.0,
+     "share_tokens_off_top": 0.0,
+     "tokens_mean": 70.4,
+     "wall_s_per_program": 0.225,
+     "check_s_per_program": 0.021,
+     "wall_overhead_vs_none": 1.07,
+     "backtracks_per_program": 0.0,
+     "programs_with_backtrack": 0.0,
+     "discarded_tokens_per_program": 0.0
+    },
+    "sampled": {
+     "pass@1": {
+      "mean": 0.6455,
+      "lo": 0.5364,
+      "hi": 0.75
+     },
+     "vs_none": {
+      "mean": -0.0136,
+      "lo": -0.05,
+      "hi": 0.0227
+     },
+     "vs_no_backtrack": {
+      "mean": -0.0136,
+      "lo": -0.05,
+      "hi": 0.0227
+     },
+     "vs_python_base": {
+      "mean": -0.0409,
+      "lo": -0.1341,
+      "hi": 0.0455
+     },
+     "errors": {
+      "compiles": 0.9295,
+      "parse_error": 0.0636,
+      "name_error": 0.0045,
+      "missing_return": 0.0023
+     },
+     "ended": {
+      "fence": 0.975,
+      "eos": 0.025
+     },
+     "programs_with_intervention": 0.0,
+     "off_top_steps_per_program": 0.0,
+     "share_tokens_off_top": 0.0,
+     "tokens_mean": 70.6,
+     "wall_s_per_program": 0.155,
+     "check_s_per_program": 0.019,
+     "wall_overhead_vs_none": 1.14,
+     "backtracks_per_program": 0.0,
+     "programs_with_backtrack": 0.0,
+     "discarded_tokens_per_program": 0.0
+    }
+   },
+   "syntaxbt8": {
+    "greedy": {
+     "pass@1": {
+      "mean": 0.6364,
+      "lo": 0.5091,
+      "hi": 0.7636
+     },
+     "vs_none": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "vs_no_backtrack": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "vs_python_base": {
+      "mean": -0.0727,
+      "lo": -0.1818,
+      "hi": 0.0364
+     },
+     "errors": {
+      "compiles": 0.9455,
+      "name_error": 0.0545
+     },
+     "ended": {
+      "fence": 0.9818,
+      "eos": 0.0182
+     },
+     "programs_with_intervention": 0.0545,
+     "off_top_steps_per_program": 0.145,
+     "share_tokens_off_top": 0.0021,
+     "tokens_mean": 70.2,
+     "wall_s_per_program": 0.218,
+     "check_s_per_program": 0.026,
+     "wall_overhead_vs_none": 1.03,
+     "backtracks_per_program": 0.018,
+     "programs_with_backtrack": 0.018,
+     "discarded_tokens_per_program": 0.073
+    },
+    "sampled": {
+     "pass@1": {
+      "mean": 0.6727,
+      "lo": 0.5614,
+      "hi": 0.7773
+     },
+     "vs_none": {
+      "mean": 0.0136,
+      "lo": -0.0205,
+      "hi": 0.0455
+     },
+     "vs_no_backtrack": {
+      "mean": 0.025,
+      "lo": -0.0023,
+      "hi": 0.0568
+     },
+     "vs_python_base": {
+      "mean": -0.0136,
+      "lo": -0.1023,
+      "hi": 0.0705
+     },
+     "errors": {
+      "compiles": 0.95,
+      "name_error": 0.0477,
+      "missing_return": 0.0023
+     },
+     "ended": {
+      "fence": 0.9864,
+      "eos": 0.0136
+     },
+     "programs_with_intervention": 0.0727,
+     "off_top_steps_per_program": 0.12,
+     "share_tokens_off_top": 0.0017,
+     "tokens_mean": 70.3,
+     "wall_s_per_program": 0.152,
+     "check_s_per_program": 0.025,
+     "wall_overhead_vs_none": 1.12,
+     "backtracks_per_program": 0.011,
+     "programs_with_backtrack": 0.011,
+     "discarded_tokens_per_program": 0.105
+    }
+   },
+   "scopebt8": {
+    "greedy": {
+     "pass@1": {
+      "mean": 0.6727,
+      "lo": 0.5455,
+      "hi": 0.7818
+     },
+     "vs_none": {
+      "mean": 0.0364,
+      "lo": 0.0,
+      "hi": 0.0909
+     },
+     "vs_no_backtrack": {
+      "mean": 0.0364,
+      "lo": 0.0,
+      "hi": 0.0909
+     },
+     "vs_python_base": {
+      "mean": -0.0364,
+      "lo": -0.1455,
+      "hi": 0.0727
+     },
+     "errors": {
+      "compiles": 1.0
+     },
+     "ended": {
+      "fence": 0.9818,
+      "eos": 0.0182
+     },
+     "programs_with_intervention": 0.0545,
+     "off_top_steps_per_program": 0.436,
+     "share_tokens_off_top": 0.0061,
+     "tokens_mean": 71.8,
+     "wall_s_per_program": 0.238,
+     "check_s_per_program": 0.031,
+     "wall_overhead_vs_none": 1.13,
+     "backtracks_per_program": 0.109,
+     "programs_with_backtrack": 0.055,
+     "discarded_tokens_per_program": 2.327
+    },
+    "sampled": {
+     "pass@1": {
+      "mean": 0.6659,
+      "lo": 0.5545,
+      "hi": 0.7727
+     },
+     "vs_none": {
+      "mean": 0.0068,
+      "lo": -0.0432,
+      "hi": 0.0636
+     },
+     "vs_no_backtrack": {
+      "mean": 0.0386,
+      "lo": -0.0023,
+      "hi": 0.0909
+     },
+     "vs_python_base": {
+      "mean": -0.0205,
+      "lo": -0.1114,
+      "hi": 0.0636
+     },
+     "errors": {
+      "compiles": 0.9955,
+      "parse_error": 0.0023,
+      "name_error": 0.0023
+     },
+     "ended": {
+      "fence": 0.9818,
+      "max_tokens": 0.0045,
+      "eos": 0.0136
+     },
+     "programs_with_intervention": 0.0795,
+     "off_top_steps_per_program": 0.548,
+     "share_tokens_off_top": 0.0074,
+     "tokens_mean": 74.0,
+     "wall_s_per_program": 0.222,
+     "check_s_per_program": 0.032,
+     "wall_overhead_vs_none": 1.63,
+     "backtracks_per_program": 0.132,
+     "programs_with_backtrack": 0.059,
+     "discarded_tokens_per_program": 3.216
+    }
+   },
+   "typesbt8": {
+    "greedy": {
+     "pass@1": {
+      "mean": 0.6727,
+      "lo": 0.5455,
+      "hi": 0.7818
+     },
+     "vs_none": {
+      "mean": 0.0364,
+      "lo": 0.0,
+      "hi": 0.0909
+     },
+     "vs_no_backtrack": {
+      "mean": 0.0364,
+      "lo": 0.0,
+      "hi": 0.0909
+     },
+     "vs_python_base": {
+      "mean": -0.0364,
+      "lo": -0.1455,
+      "hi": 0.0727
+     },
+     "errors": {
+      "compiles": 1.0
+     },
+     "ended": {
+      "fence": 0.9818,
+      "eos": 0.0182
+     },
+     "programs_with_intervention": 0.0545,
+     "off_top_steps_per_program": 0.436,
+     "share_tokens_off_top": 0.0061,
+     "tokens_mean": 71.8,
+     "wall_s_per_program": 0.235,
+     "check_s_per_program": 0.03,
+     "wall_overhead_vs_none": 1.11,
+     "backtracks_per_program": 0.109,
+     "programs_with_backtrack": 0.055,
+     "discarded_tokens_per_program": 2.327
+    },
+    "sampled": {
+     "pass@1": {
+      "mean": 0.6659,
+      "lo": 0.5545,
+      "hi": 0.7727
+     },
+     "vs_none": {
+      "mean": 0.0068,
+      "lo": -0.0432,
+      "hi": 0.0636
+     },
+     "vs_no_backtrack": {
+      "mean": 0.0386,
+      "lo": -0.0023,
+      "hi": 0.0909
+     },
+     "vs_python_base": {
+      "mean": -0.0205,
+      "lo": -0.1114,
+      "hi": 0.0636
+     },
+     "errors": {
+      "compiles": 0.9955,
+      "parse_error": 0.0023,
+      "name_error": 0.0023
+     },
+     "ended": {
+      "fence": 0.9818,
+      "max_tokens": 0.0045,
+      "eos": 0.0136
+     },
+     "programs_with_intervention": 0.0795,
+     "off_top_steps_per_program": 0.548,
+     "share_tokens_off_top": 0.0074,
+     "tokens_mean": 74.0,
+     "wall_s_per_program": 0.222,
+     "check_s_per_program": 0.031,
+     "wall_overhead_vs_none": 1.62,
+     "backtracks_per_program": 0.132,
+     "programs_with_backtrack": 0.059,
+     "discarded_tokens_per_program": 3.216
     }
    }
   }

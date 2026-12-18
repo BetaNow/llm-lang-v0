@@ -1,24 +1,24 @@
 {
- "n_good": 5545,
+ "n_good": 6618,
  "n_refs": 164,
- "n_bad": 5599,
- "n_good_chars": 1804741,
+ "n_bad": 6285,
+ "n_good_chars": 2203198,
  "false_rejections": [],
  "power": {
   "syntax": {
-   "rejected": 4497,
-   "rejected_before_end": 4282,
-   "median_position": 0.30268199233716475
+   "rejected": 4857,
+   "rejected_before_end": 4605,
+   "median_position": 0.2899590163934426
   },
   "scope": {
-   "rejected": 5268,
-   "rejected_before_end": 4915,
-   "median_position": 0.33263598326359833
+   "rejected": 5844,
+   "rejected_before_end": 5424,
+   "median_position": 0.33148295003965106
   },
   "types": {
-   "rejected": 5599,
-   "rejected_before_end": 5127,
-   "median_position": 0.3424657534246575
+   "rejected": 6285,
+   "rejected_before_end": 5680,
+   "median_position": 0.3422818791946309
   }
  }
 }

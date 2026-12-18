@@ -1,51 +1,117 @@
 Python base: greedy  70.9 [ 58.2,  81.8]  sampled  68.6 [ 60.2,  77.0]
 == Base  (saved evaluate.py: greedy  32.7 [ 20.0,  45.5], sampled  10.4 [  6.6,  14.5])
-  none    greedy  pass@1  32.7 [ 20.0,  45.5]  vs none  +0.0 [ +0.0,  +0.0]  vs Python -38.2 [-52.7, -25.4]
+  hand-written loop vs generate, identical greedy programs: 55/55
+  none       greedy  pass@1  32.7 [ 20.0,  45.5]  vs none  +0.0 [ +0.0,  +0.0]  vs Python -38.2 [-52.7, -25.4]
           errors {'compiles': 0.5273, 'name_error': 0.0909, 'parse_error': 0.3818}  ended {'fence': 1.0}
           intervened 0% of programs, 0.0 off-top steps/program (0.0% of tokens), 116.6 tokens, 0.278 s/program (x1.0), checker 0.035 s/program
-  none    sampled pass@1  13.0 [  8.9,  17.5]  vs none  +0.0 [ +0.0,  +0.0]  vs Python -55.7 [-63.2, -48.2]
+  none       sampled pass@1  13.0 [  8.9,  17.5]  vs none  +0.0 [ +0.0,  +0.0]  vs Python -55.7 [-63.2, -48.2]
           errors {'compiles': 0.2136, 'parse_error': 0.7159, 'name_error': 0.0545, 'type_error': 0.0159}  ended {'fence': 0.9932, 'max_tokens': 0.0068}
           intervened 0% of programs, 0.0 off-top steps/program (0.0% of tokens), 132.9 tokens, 0.296 s/program (x1.0), checker 0.051 s/program
-  syntax  greedy  pass@1  43.6 [ 30.9,  56.4]  vs none +10.9 [ +3.6, +20.0]  vs Python -27.3 [-43.6, -12.7]
+  syntax     greedy  pass@1  43.6 [ 30.9,  56.4]  vs none +10.9 [ +3.6, +20.0]  vs Python -27.3 [-43.6, -12.7]
           errors {'compiles': 0.7273, 'name_error': 0.1636, 'parse_error': 0.0182, 'type_error': 0.0364, 'missing_return': 0.0545}  ended {'fence': 0.9818, 'max_tokens': 0.0182}
           intervened 38% of programs, 1.164 off-top steps/program (0.9% of tokens), 125.5 tokens, 0.398 s/program (x1.43), checker 0.068 s/program
-  syntax  sampled pass@1  26.1 [ 19.6,  33.2]  vs none +13.2 [ +7.5, +19.3]  vs Python -42.5 [-51.1, -34.1]
+  syntax     sampled pass@1  26.1 [ 19.6,  33.2]  vs none +13.2 [ +7.5, +19.3]  vs Python -42.5 [-51.1, -34.1]
           errors {'compiles': 0.4614, 'name_error': 0.3477, 'type_error': 0.0318, 'parse_error': 0.1091, 'missing_return': 0.0477, 'signature_mismatch': 0.0023}  ended {'fence': 0.8795, 'max_tokens': 0.1136, 'dead_end': 0.0068}
           intervened 72% of programs, 5.377 off-top steps/program (3.2% of tokens), 169.0 tokens, 0.442 s/program (x1.5), checker 0.09 s/program
-  scope   greedy  pass@1  47.3 [ 34.5,  60.0]  vs none +14.5 [ +5.5, +23.6]  vs Python -23.6 [-40.0,  -7.3]
+  scope      greedy  pass@1  47.3 [ 34.5,  60.0]  vs none +14.5 [ +5.5, +23.6]  vs Python -23.6 [-40.0,  -7.3]
           errors {'compiles': 0.8182, 'name_error': 0.0545, 'missing_return': 0.0364, 'parse_error': 0.0545, 'type_error': 0.0364}  ended {'fence': 0.8909, 'max_tokens': 0.1091}
           intervened 47% of programs, 2.018 off-top steps/program (1.3% of tokens), 160.2 tokens, 0.545 s/program (x1.96), checker 0.091 s/program
-  scope   sampled pass@1  35.4 [ 27.5,  43.9]  vs none +22.5 [+16.6, +28.6]  vs Python -33.2 [-41.6, -24.8]
+  scope      sampled pass@1  35.4 [ 27.5,  43.9]  vs none +22.5 [+16.6, +28.6]  vs Python -33.2 [-41.6, -24.8]
           errors {'compiles': 0.6977, 'missing_return': 0.0477, 'type_error': 0.0432, 'name_error': 0.0909, 'parse_error': 0.1182, 'signature_mismatch': 0.0023}  ended {'fence': 0.7795, 'max_tokens': 0.2091, 'dead_end': 0.0114}
           intervened 79% of programs, 6.832 off-top steps/program (3.4% of tokens), 203.5 tokens, 0.493 s/program (x1.67), checker 0.11 s/program
-  types   greedy  pass@1  49.1 [ 36.4,  61.8]  vs none +16.4 [ +7.3, +27.3]  vs Python -21.8 [-38.2,  -5.5]
+  types      greedy  pass@1  49.1 [ 36.4,  61.8]  vs none +16.4 [ +7.3, +27.3]  vs Python -21.8 [-38.2,  -5.5]
           errors {'compiles': 0.8364, 'name_error': 0.0727, 'parse_error': 0.0727, 'type_error': 0.0182}  ended {'fence': 0.8364, 'max_tokens': 0.1636}
           intervened 47% of programs, 2.818 off-top steps/program (1.6% of tokens), 180.6 tokens, 0.558 s/program (x2.01), checker 0.1 s/program
-  types   sampled pass@1  36.4 [ 28.4,  44.8]  vs none +23.4 [+17.1, +30.0]  vs Python -32.3 [-40.5, -24.1]
+  types      sampled pass@1  36.4 [ 28.4,  44.8]  vs none +23.4 [+17.1, +30.0]  vs Python -32.3 [-40.5, -24.1]
           errors {'compiles': 0.7273, 'parse_error': 0.0977, 'missing_return': 0.0386, 'name_error': 0.1068, 'type_error': 0.0295}  ended {'fence': 0.7273, 'max_tokens': 0.2636, 'dead_end': 0.0091}
           intervened 84% of programs, 8.402 off-top steps/program (3.7% of tokens), 225.8 tokens, 0.51 s/program (x1.73), checker 0.12 s/program
+  nonebt8    greedy  pass@1  32.7 [ 20.0,  45.5]  vs none  +0.0 [ +0.0,  +0.0]  vs Python -38.2 [-52.7, -25.4]  vs no backtrack  +0.0 [ +0.0,  +0.0]
+          backtracks/program 0.0, programs with one 0%, discarded tokens/program 0.0
+          errors {'compiles': 0.5273, 'name_error': 0.0909, 'parse_error': 0.3818}  ended {'fence': 1.0}
+          intervened 0% of programs, 0.0 off-top steps/program (0.0% of tokens), 116.6 tokens, 0.32 s/program (x1.15), checker 0.039 s/program
+  nonebt8    sampled pass@1  12.3 [  8.2,  17.1]  vs none  -0.7 [ -4.1,  +2.7]  vs Python -56.4 [-64.1, -48.6]  vs no backtrack  -0.7 [ -4.1,  +2.7]
+          backtracks/program 0.0, programs with one 0%, discarded tokens/program 0.0
+          errors {'name_error': 0.0477, 'parse_error': 0.7273, 'compiles': 0.2023, 'missing_return': 0.0091, 'type_error': 0.0114, 'signature_mismatch': 0.0023}  ended {'fence': 0.9909, 'max_tokens': 0.0023, 'eos': 0.0068}
+          intervened 0% of programs, 0.0 off-top steps/program (0.0% of tokens), 132.4 tokens, 0.3 s/program (x1.01), checker 0.037 s/program
+  syntaxbt8  greedy  pass@1  45.5 [ 32.7,  58.2]  vs none +12.7 [ +5.5, +21.8]  vs Python -25.4 [-40.0, -10.9]  vs no backtrack  +1.8 [ +0.0,  +5.5]
+          backtracks/program 0.145, programs with one 11%, discarded tokens/program 1.218
+          errors {'compiles': 0.7455, 'name_error': 0.1636, 'missing_return': 0.0727, 'type_error': 0.0182}  ended {'fence': 1.0}
+          intervened 38% of programs, 1.036 off-top steps/program (0.9% of tokens), 116.9 tokens, 0.311 s/program (x1.12), checker 0.05 s/program
+  syntaxbt8  sampled pass@1  24.8 [ 17.7,  32.0]  vs none +11.8 [ +6.1, +17.7]  vs Python -43.9 [-51.4, -36.4]  vs no backtrack  -1.4 [ -6.8,  +4.1]
+          backtracks/program 0.434, programs with one 21%, discarded tokens/program 6.089
+          errors {'name_error': 0.3682, 'compiles': 0.5182, 'missing_return': 0.05, 'type_error': 0.05, 'parse_error': 0.0136}  ended {'fence': 0.9795, 'max_tokens': 0.0205}
+          intervened 71% of programs, 2.825 off-top steps/program (2.1% of tokens), 132.6 tokens, 0.449 s/program (x1.52), checker 0.073 s/program
+  scopebt8   greedy  pass@1  50.9 [ 38.2,  63.6]  vs none +18.2 [ +9.1, +29.1]  vs Python -20.0 [-36.4,  -3.6]  vs no backtrack  +3.6 [ +0.0,  +9.1]
+          backtracks/program 0.291, programs with one 13%, discarded tokens/program 7.182
+          errors {'compiles': 0.8727, 'missing_return': 0.0727, 'name_error': 0.0364, 'type_error': 0.0182}  ended {'fence': 0.9636, 'max_tokens': 0.0364}
+          intervened 47% of programs, 1.964 off-top steps/program (1.5% of tokens), 132.0 tokens, 0.62 s/program (x2.23), checker 0.069 s/program
+  scopebt8   sampled pass@1  39.8 [ 31.8,  47.9]  vs none +26.8 [+20.7, +33.2]  vs Python -28.9 [-37.3, -20.7]  vs no backtrack  +4.3 [ -1.4, +10.0]
+          backtracks/program 0.489, programs with one 22%, discarded tokens/program 16.059
+          errors {'compiles': 0.8409, 'missing_return': 0.0818, 'type_error': 0.0477, 'name_error': 0.0136, 'parse_error': 0.0159}  ended {'fence': 0.9591, 'max_tokens': 0.0409}
+          intervened 77% of programs, 3.93 off-top steps/program (2.8% of tokens), 140.1 tokens, 0.568 s/program (x1.92), checker 0.095 s/program
+  typesbt8   greedy  pass@1  52.7 [ 40.0,  65.5]  vs none +20.0 [+10.9, +30.9]  vs Python -18.2 [-34.5,  -1.8]  vs no backtrack  +3.6 [ +0.0,  +9.1]
+          backtracks/program 0.309, programs with one 14%, discarded tokens/program 7.709
+          errors {'compiles': 0.9091, 'name_error': 0.0364, 'missing_return': 0.0545}  ended {'fence': 0.9091, 'max_tokens': 0.0909}
+          intervened 47% of programs, 2.109 off-top steps/program (1.4% of tokens), 155.0 tokens, 0.647 s/program (x2.33), checker 0.075 s/program
+  typesbt8   sampled pass@1  42.5 [ 33.6,  51.6]  vs none +29.5 [+22.3, +37.0]  vs Python -26.1 [-33.9, -18.6]  vs no backtrack  +6.1 [ +0.0, +12.3]
+          backtracks/program 0.589, programs with one 27%, discarded tokens/program 24.875
+          errors {'compiles': 0.925, 'parse_error': 0.0364, 'name_error': 0.0114, 'missing_return': 0.025, 'signature_mismatch': 0.0023}  ended {'fence': 0.925, 'max_tokens': 0.0705, 'max_steps': 0.0045}
+          intervened 79% of programs, 4.659 off-top steps/program (3.0% of tokens), 153.4 tokens, 0.587 s/program (x1.99), checker 0.097 s/program
 == Run 1  (saved evaluate.py: greedy  63.6 [ 50.9,  76.4], sampled  66.4 [ 55.2,  77.0])
-  none    greedy  pass@1  63.6 [ 50.9,  76.4]  vs none  +0.0 [ +0.0,  +0.0]  vs Python  -7.3 [-18.2,  +3.6]
+  hand-written loop vs generate, identical greedy programs: 55/55
+  none       greedy  pass@1  63.6 [ 50.9,  76.4]  vs none  +0.0 [ +0.0,  +0.0]  vs Python  -7.3 [-18.2,  +3.6]
           errors {'compiles': 0.9455, 'parse_error': 0.0545}  ended {'fence': 0.9818, 'eos': 0.0182}
           intervened 0% of programs, 0.0 off-top steps/program (0.0% of tokens), 70.4 tokens, 0.211 s/program (x1.0), checker 0.027 s/program
-  none    sampled pass@1  65.9 [ 54.5,  76.6]  vs none  +0.0 [ +0.0,  +0.0]  vs Python  -2.7 [-11.6,  +5.9]
+  none       sampled pass@1  65.9 [ 54.5,  76.6]  vs none  +0.0 [ +0.0,  +0.0]  vs Python  -2.7 [-11.6,  +5.9]
           errors {'compiles': 0.9295, 'parse_error': 0.0636, 'missing_return': 0.0023, 'name_error': 0.0045}  ended {'fence': 0.9727, 'eos': 0.0273}
           intervened 0% of programs, 0.0 off-top steps/program (0.0% of tokens), 70.7 tokens, 0.136 s/program (x1.0), checker 0.039 s/program
-  syntax  greedy  pass@1  63.6 [ 50.9,  76.4]  vs none  +0.0 [ +0.0,  +0.0]  vs Python  -7.3 [-18.2,  +3.6]
+  syntax     greedy  pass@1  63.6 [ 50.9,  76.4]  vs none  +0.0 [ +0.0,  +0.0]  vs Python  -7.3 [-18.2,  +3.6]
           errors {'compiles': 0.9455, 'name_error': 0.0545}  ended {'fence': 0.9818, 'eos': 0.0182}
           intervened 5% of programs, 0.218 off-top steps/program (0.3% of tokens), 71.4 tokens, 0.205 s/program (x0.97), checker 0.047 s/program
-  syntax  sampled pass@1  64.8 [ 53.6,  75.2]  vs none  -1.1 [ -3.9,  +1.4]  vs Python  -3.9 [-12.5,  +4.8]
+  syntax     sampled pass@1  64.8 [ 53.6,  75.2]  vs none  -1.1 [ -3.9,  +1.4]  vs Python  -3.9 [-12.5,  +4.8]
           errors {'compiles': 0.9477, 'name_error': 0.0455, 'parse_error': 0.0045, 'missing_return': 0.0023}  ended {'fence': 0.9818, 'eos': 0.0136, 'max_tokens': 0.0045}
           intervened 7% of programs, 0.291 off-top steps/program (0.4% of tokens), 72.1 tokens, 0.154 s/program (x1.13), checker 0.045 s/program
-  scope   greedy  pass@1  63.6 [ 50.9,  76.4]  vs none  +0.0 [ +0.0,  +0.0]  vs Python  -7.3 [-18.2,  +3.6]
+  scope      greedy  pass@1  63.6 [ 50.9,  76.4]  vs none  +0.0 [ +0.0,  +0.0]  vs Python  -7.3 [-18.2,  +3.6]
           errors {'compiles': 0.9455, 'name_error': 0.0182, 'parse_error': 0.0364}  ended {'fence': 0.9273, 'max_tokens': 0.0545, 'eos': 0.0182}
           intervened 5% of programs, 0.873 off-top steps/program (0.9% of tokens), 94.3 tokens, 0.365 s/program (x1.73), checker 0.058 s/program
-  scope   sampled pass@1  62.7 [ 51.4,  73.9]  vs none  -3.2 [ -6.6,  +0.0]  vs Python  -5.9 [-15.4,  +3.4]
+  scope      sampled pass@1  62.7 [ 51.4,  73.9]  vs none  -3.2 [ -6.6,  +0.0]  vs Python  -5.9 [-15.4,  +3.4]
           errors {'compiles': 0.9386, 'name_error': 0.0341, 'parse_error': 0.0273}  ended {'fence': 0.9227, 'max_tokens': 0.0614, 'eos': 0.0159}
           intervened 8% of programs, 1.141 off-top steps/program (1.2% of tokens), 96.8 tokens, 0.255 s/program (x1.87), checker 0.06 s/program
-  types   greedy  pass@1  63.6 [ 50.9,  76.4]  vs none  +0.0 [ +0.0,  +0.0]  vs Python  -7.3 [-18.2,  +3.6]
+  types      greedy  pass@1  63.6 [ 50.9,  76.4]  vs none  +0.0 [ +0.0,  +0.0]  vs Python  -7.3 [-18.2,  +3.6]
           errors {'compiles': 0.9455, 'name_error': 0.0182, 'parse_error': 0.0364}  ended {'fence': 0.9273, 'max_tokens': 0.0545, 'eos': 0.0182}
           intervened 5% of programs, 0.873 off-top steps/program (0.9% of tokens), 94.3 tokens, 0.358 s/program (x1.7), checker 0.057 s/program
-  types   sampled pass@1  62.7 [ 51.4,  73.9]  vs none  -3.2 [ -6.6,  +0.0]  vs Python  -5.9 [-15.4,  +3.4]
+  types      sampled pass@1  62.7 [ 51.4,  73.9]  vs none  -3.2 [ -6.6,  +0.0]  vs Python  -5.9 [-15.4,  +3.4]
           errors {'compiles': 0.9386, 'name_error': 0.0341, 'parse_error': 0.0273}  ended {'fence': 0.9227, 'max_tokens': 0.0614, 'eos': 0.0159}
           intervened 8% of programs, 1.141 off-top steps/program (1.2% of tokens), 96.8 tokens, 0.256 s/program (x1.88), checker 0.06 s/program
+  nonebt8    greedy  pass@1  63.6 [ 50.9,  76.4]  vs none  +0.0 [ +0.0,  +0.0]  vs Python  -7.3 [-18.2,  +3.6]  vs no backtrack  +0.0 [ +0.0,  +0.0]
+          backtracks/program 0.0, programs with one 0%, discarded tokens/program 0.0
+          errors {'compiles': 0.9455, 'parse_error': 0.0545}  ended {'fence': 0.9818, 'eos': 0.0182}
+          intervened 0% of programs, 0.0 off-top steps/program (0.0% of tokens), 70.4 tokens, 0.225 s/program (x1.07), checker 0.021 s/program
+  nonebt8    sampled pass@1  64.5 [ 53.6,  75.0]  vs none  -1.4 [ -5.0,  +2.3]  vs Python  -4.1 [-13.4,  +4.5]  vs no backtrack  -1.4 [ -5.0,  +2.3]
+          backtracks/program 0.0, programs with one 0%, discarded tokens/program 0.0
+          errors {'compiles': 0.9295, 'parse_error': 0.0636, 'name_error': 0.0045, 'missing_return': 0.0023}  ended {'fence': 0.975, 'eos': 0.025}
+          intervened 0% of programs, 0.0 off-top steps/program (0.0% of tokens), 70.6 tokens, 0.155 s/program (x1.14), checker 0.019 s/program
+  syntaxbt8  greedy  pass@1  63.6 [ 50.9,  76.4]  vs none  +0.0 [ +0.0,  +0.0]  vs Python  -7.3 [-18.2,  +3.6]  vs no backtrack  +0.0 [ +0.0,  +0.0]
+          backtracks/program 0.018, programs with one 2%, discarded tokens/program 0.073
+          errors {'compiles': 0.9455, 'name_error': 0.0545}  ended {'fence': 0.9818, 'eos': 0.0182}
+          intervened 5% of programs, 0.145 off-top steps/program (0.2% of tokens), 70.2 tokens, 0.218 s/program (x1.03), checker 0.026 s/program
+  syntaxbt8  sampled pass@1  67.3 [ 56.1,  77.7]  vs none  +1.4 [ -2.1,  +4.5]  vs Python  -1.4 [-10.2,  +7.0]  vs no backtrack  +2.5 [ -0.2,  +5.7]
+          backtracks/program 0.011, programs with one 1%, discarded tokens/program 0.105
+          errors {'compiles': 0.95, 'name_error': 0.0477, 'missing_return': 0.0023}  ended {'fence': 0.9864, 'eos': 0.0136}
+          intervened 7% of programs, 0.12 off-top steps/program (0.2% of tokens), 70.3 tokens, 0.152 s/program (x1.12), checker 0.025 s/program
+  scopebt8   greedy  pass@1  67.3 [ 54.5,  78.2]  vs none  +3.6 [ +0.0,  +9.1]  vs Python  -3.6 [-14.5,  +7.3]  vs no backtrack  +3.6 [ +0.0,  +9.1]
+          backtracks/program 0.109, programs with one 6%, discarded tokens/program 2.327
+          errors {'compiles': 1.0}  ended {'fence': 0.9818, 'eos': 0.0182}
+          intervened 5% of programs, 0.436 off-top steps/program (0.6% of tokens), 71.8 tokens, 0.238 s/program (x1.13), checker 0.031 s/program
+  scopebt8   sampled pass@1  66.6 [ 55.5,  77.3]  vs none  +0.7 [ -4.3,  +6.4]  vs Python  -2.1 [-11.1,  +6.4]  vs no backtrack  +3.9 [ -0.2,  +9.1]
+          backtracks/program 0.132, programs with one 6%, discarded tokens/program 3.216
+          errors {'compiles': 0.9955, 'parse_error': 0.0023, 'name_error': 0.0023}  ended {'fence': 0.9818, 'max_tokens': 0.0045, 'eos': 0.0136}
+          intervened 8% of programs, 0.548 off-top steps/program (0.7% of tokens), 74.0 tokens, 0.222 s/program (x1.63), checker 0.032 s/program
+  typesbt8   greedy  pass@1  67.3 [ 54.5,  78.2]  vs none  +3.6 [ +0.0,  +9.1]  vs Python  -3.6 [-14.5,  +7.3]  vs no backtrack  +3.6 [ +0.0,  +9.1]
+          backtracks/program 0.109, programs with one 6%, discarded tokens/program 2.327
+          errors {'compiles': 1.0}  ended {'fence': 0.9818, 'eos': 0.0182}
+          intervened 5% of programs, 0.436 off-top steps/program (0.6% of tokens), 71.8 tokens, 0.235 s/program (x1.11), checker 0.03 s/program
+  typesbt8   sampled pass@1  66.6 [ 55.5,  77.3]  vs none  +0.7 [ -4.3,  +6.4]  vs Python  -2.1 [-11.1,  +6.4]  vs no backtrack  +3.9 [ -0.2,  +9.1]
+          backtracks/program 0.132, programs with one 6%, discarded tokens/program 3.216
+          errors {'compiles': 0.9955, 'parse_error': 0.0023, 'name_error': 0.0023}  ended {'fence': 0.9818, 'max_tokens': 0.0045, 'eos': 0.0136}
+          intervened 8% of programs, 0.548 off-top steps/program (0.7% of tokens), 74.0 tokens, 0.222 s/program (x1.62), checker 0.031 s/program

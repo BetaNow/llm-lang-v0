@@ -1,0 +1,61 @@
+{
+ "seconds": {
+  "greedy": 35.6,
+  "sampled": 258.3
+ },
+ "greedy": {
+  "pass@1": 0.5272727272727272,
+  "n": 55,
+  "compile_rate": 0.9090909090909091,
+  "first_error_kinds": {
+   "ok": 0.9090909090909091,
+   "name_error": 0.03636363636363636,
+   "missing_return": 0.05454545454545454
+  },
+  "tokens_mean": 155.0,
+  "off_top_steps_per_program": 2.109090909090909,
+  "share_tokens_off_top": 0.013607038123167155,
+  "programs_with_any_intervention": 0.4727272727272727,
+  "ended": {
+   "fence": 50,
+   "max_tokens": 5
+  },
+  "check_s_per_program": 0.07472545454545454,
+  "wall_s_per_program": 0.6472727272727273,
+  "backtracks_per_program": 0.3090909090909091,
+  "programs_with_backtrack": 0.14545454545454545,
+  "discarded_tokens_per_program": 7.709090909090909
+ },
+ "sampled": {
+  "pass@1": 0.425,
+  "n": 440,
+  "compile_rate": 0.925,
+  "first_error_kinds": {
+   "ok": 0.925,
+   "parse_error": 0.03636363636363636,
+   "name_error": 0.011363636363636364,
+   "missing_return": 0.025,
+   "signature_mismatch": 0.0022727272727272726
+  },
+  "tokens_mean": 153.38863636363635,
+  "off_top_steps_per_program": 4.659090909090909,
+  "share_tokens_off_top": 0.030374420293076115,
+  "programs_with_any_intervention": 0.7931818181818182,
+  "ended": {
+   "fence": 407,
+   "max_tokens": 31,
+   "max_steps": 2
+  },
+  "check_s_per_program": 0.09732363636363636,
+  "wall_s_per_program": 0.5870454545454545,
+  "backtracks_per_program": 0.5886363636363636,
+  "programs_with_backtrack": 0.2681818181818182,
+  "discarded_tokens_per_program": 24.875
+ },
+ "model": "base",
+ "adapter": null,
+ "level": "types",
+ "backtrack": 8,
+ "split": "test",
+ "n_tasks": 55
+}

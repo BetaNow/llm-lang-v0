@@ -1,0 +1,9 @@
+495 programs, 230 distinct, 24 workers
+  50/230 analysed, 31 s
+  100/230 analysed, 31 s
+  150/230 analysed, 42 s
+  200/230 analysed, 42 s
+  230/230 analysed, 42 s
+status: {'ok': 458, 'invalid:parse': 18, 'invalid:check': 19}
+soundness: 4996 runs checked, 0 violations in 0 programs, 10 inconclusive
+spec verdicts: {'UNKNOWN': 186, 'PROVED': 171, 'NO_ENSURES': 25, 'REFUTED': 76}

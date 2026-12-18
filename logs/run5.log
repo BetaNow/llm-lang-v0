@@ -1,0 +1,9 @@
+RUN5_STARTED
+GRPO_DONE
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 87/338 [00:00<00:00, 833.54it/s]Loading weights:  65%|██████▌   | 220/338 [00:00<00:00, 1110.32it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1136.24it/s]
+{"tag": "v2_rl5", "lang": "veri", "split": "test", "seconds": 91.5} greedy pass@1=0.618 sampled pass@1=0.598
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  25%|██▌       | 85/338 [00:00<00:00, 847.31it/s]Loading weights:  61%|██████    | 207/338 [00:00<00:00, 1053.90it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1121.83it/s]
+{"tag": "v2_rl5", "lang": "veri", "split": "train", "seconds": 182.1} greedy pass@1=0.798 sampled pass@1=0.794
+EVAL_DONE
+STATIC_DONE
+RUN5_ALL_DONE

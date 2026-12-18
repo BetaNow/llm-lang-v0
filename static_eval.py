@@ -87,6 +87,39 @@ def analyse(job):
 HARD_LIMIT_S = 300
 
 
+def verdict(text, task, time_limit=10.0):
+    """Spec check only (used as a GRPO reward): {"verdict": PROVED/REFUTED/UNKNOWN/NO_ENSURES/INVALID, ...}."""
+    full, spec_only, body, err = build(text, task)
+    if err:
+        return {"verdict": "INVALID", "reason": err}
+    spec = harness.task_func(task)
+    ens = [c for c in spec.contracts if c.kind == "ensures"]
+    if not ens:
+        return {"verdict": "NO_ENSURES"}
+    sm = vs.Summary(body, task["name"], assume_requires=[c for c in spec.contracts if c.kind == "requires"],
+                    time_limit=time_limit)
+    if sm.status != "ok":
+        return {"verdict": "UNKNOWN", "reason": sm.status}
+    return {"verdict": sm.check_ensures(ens, run_prog=spec_only)["verdict"]}
+
+
+def verdicts_isolated(jobs, workers=24, hard_limit_s=25):
+    """jobs: [(text, task)] -> [verdict dict], each computed in its own process (libz3 can segfault)."""
+    def one(job):
+        text, task = job
+        try:
+            p = subprocess.run([sys.executable, __file__, "--verdict"], input=json.dumps({"text": text, "task": task}),
+                               capture_output=True, text=True, timeout=hard_limit_s)
+            lines = [l for l in p.stdout.splitlines() if l.startswith("{")]
+            if p.returncode == 0 and lines:
+                return json.loads(lines[-1])
+            return {"verdict": "UNKNOWN", "reason": f"exit code {p.returncode}"}
+        except subprocess.TimeoutExpired:
+            return {"verdict": "UNKNOWN", "reason": "timeout"}
+    with ThreadPoolExecutor(workers) as pool:
+        return list(pool.map(one, jobs))
+
+
 def run_isolated(job):
     """Analyse one program in its own process: libz3 can segfault, and a hung query must not block the run."""
     key, text, task = job
@@ -241,7 +274,13 @@ def report(path):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "--one":
+    if len(sys.argv) > 1 and sys.argv[1] == "--verdict":
+        job = json.loads(sys.stdin.read())
+        try:
+            print(json.dumps(verdict(job["text"], job["task"])))
+        except Exception as e:  # never crash the reward: unknown means no bonus
+            print(json.dumps({"verdict": "UNKNOWN", "reason": f"{type(e).__name__}: {e}"}))
+    elif len(sys.argv) > 1 and sys.argv[1] == "--one":
         job = json.loads(sys.stdin.read())
         print(json.dumps(analyse((job["key"], job["text"], job["task"]))))
     elif len(sys.argv) > 2 and sys.argv[1] == "--report":

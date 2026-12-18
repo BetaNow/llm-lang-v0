@@ -71,13 +71,14 @@ def main():
     ap.add_argument("--vram_fraction", type=float, default=0.75,
                     help="hard cap on PyTorch GPU memory (fraction of the card)")
     ap.add_argument("--out", default="runs/grpo")
-    ap.add_argument("--reward", choices=["v1", "v2", "v3", "v4"], default="v1",
+    ap.add_argument("--reward", choices=["v1", "v2", "v3", "v4", "v5"], default="v1",
                     help="v1: 0.1 parse + 0.2 check + 0.7 tests. "
                          "v2: 0.1 parse + 0.1 check + 0.6 tests + 0.2 contract quality (mutation testing). "
                          "v3: same weights, contract quality = share of silent wrong outputs rejected by own "
                          "result clauses (harness.grade_contracts score_v3). "
                          "v4: same weights as v3, but no double penalty: tests run with the specification's "
-                         "contracts only, and an unsound own contract costs the contract weight once (-0.2)")
+                         "contracts only, and an unsound own contract costs the contract weight once (-0.2). "
+                         "v5: v1 + 0.1 when the static analyser PROVES the task's ensures (veri_summary.py)")
     ap.add_argument("--beta", type=float, default=0.0,
                     help="KL coefficient. With --init_adapter, TRL copies the starting adapter as a frozen 'ref' "
                          "adapter, so the KL term pulls toward the warm-up model, not the base model")
@@ -99,7 +100,9 @@ def main():
     W = {"v1": dict(parse=0.1, check=0.2, tests=0.7, contracts=0.0),
          "v2": dict(parse=0.1, check=0.1, tests=0.6, contracts=0.2),
          "v3": dict(parse=0.1, check=0.1, tests=0.6, contracts=0.2),
-         "v4": dict(parse=0.1, check=0.1, tests=0.6, contracts=0.2)}[args.reward]
+         "v4": dict(parse=0.1, check=0.1, tests=0.6, contracts=0.2),
+         "v5": dict(parse=0.1, check=0.2, tests=0.7, contracts=0.0, proved=0.1)}[args.reward]
+    W.setdefault("proved", 0.0)
     SCORE = "score_v3" if args.reward in ("v3", "v4") else "score"
     V4 = args.reward == "v4"
     random.Random(0).shuffle(rows)
@@ -118,7 +121,7 @@ def main():
     reward_log = open(os.path.join(args.out, "rewards.jsonl"), "a")
 
     def graded(completions, task_name):
-        out = []
+        out, todo = [], []
         for c, name in zip(completions, task_name):
             text = c[0]["content"] if isinstance(c, list) else c
             key = (name, text)
@@ -126,8 +129,17 @@ def main():
                 g = harness.grade_veri(text, by_name[name], own_contracts=not V4)
                 g["contracts"] = harness.grade_contracts(text, by_name[name]) if W["contracts"] else None
                 g["cterm"] = contract_term(g)
+                g["verdict"] = None
+                if W["proved"] and g["check"]:
+                    todo.append((key, text, by_name[name]))
                 cache[key] = g
             out.append(cache[key])
+        if todo:  # static spec check, one process per program (libz3 can segfault), in parallel
+            import static_eval
+            for (key, _, _), v in zip(todo, static_eval.verdicts_isolated([(t, task) for _, t, task in todo])):
+                cache[key]["verdict"] = v["verdict"]
+        for g in out:
+            g["proved"] = 1.0 if g.get("verdict") == "PROVED" else 0.0
         return out
 
     # three functions whose sum is the graded reward; TRL logs each one separately
@@ -145,10 +157,21 @@ def main():
                     with_m = [c for c in cs if c["n_mutants"]]
                     if with_m:
                         log_metric("mutant_kill_rate", sum(c["kills"] for c in with_m) / sum(c["n_mutants"] for c in with_m))
+            if W["proved"]:
+                comp = [g for g in gs if g["check"]]
+                log_metric("proved_share", sum(g["proved"] for g in comp) / max(1, len(comp)))
+                ok = [g for g in comp if g["passed"]]
+                bad = [g for g in comp if not g["passed"]]
+                if ok:
+                    log_metric("proved_share_passing", sum(g["proved"] for g in ok) / len(ok))
+                if bad:
+                    log_metric("proved_share_failing", sum(g["proved"] for g in bad) / len(bad))
         if trainer_state is not None:
             reward_log.write(json.dumps({"step": trainer_state.global_step,
                                          "rewards": [round(W["parse"] * g["parse"] + W["check"] * g["check"] + W["tests"] * g["frac"]
-                                                           + W["contracts"] * g["cterm"], 3) for g in gs],
+                                                           + W["contracts"] * g["cterm"] + W["proved"] * g["proved"], 3)
+                                                     for g in gs],
+                                         "verdicts": [g.get("verdict") for g in gs],
                                          "contract_scores": [g["cterm"] if g["contracts"] else None for g in gs],
                                          "parse": [g["parse"] for g in gs], "check": [g["check"] for g in gs],
                                          "passed": [g["passed"] for g in gs], "tasks": list(task_name)}) + "\n")
@@ -163,6 +186,9 @@ def main():
         if len(cache) > 20000:
             cache.clear()
         return out
+
+    def r_proved(prompts, completions, task_name, **kw):
+        return [W["proved"] * g["proved"] for g in graded(completions, task_name)]
 
     def r_contracts(prompts, completions, task_name, **kw):
         # only programs that pass the static checker can earn it
@@ -199,7 +225,8 @@ def main():
         from transformers import AutoModelForCausalLM
         base = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.bfloat16)
         model, peft_cfg = PeftModel.from_pretrained(base, args.init_adapter, is_trainable=True), None
-    trainer = GRPOTrainer(model=model, reward_funcs=[r_parse, r_check, r_tests] + ([r_contracts] if W["contracts"] else []), args=cfg, train_dataset=ds,
+    funcs = [r_parse, r_check, r_tests] + ([r_contracts] if W["contracts"] else []) + ([r_proved] if W["proved"] else [])
+    trainer = GRPOTrainer(model=model, reward_funcs=funcs, args=cfg, train_dataset=ds,
                           peft_config=peft_cfg, callbacks=[StatsCallback(os.path.join(args.out, "steps.jsonl"), args.time_limit_min * 60)])
     t0 = time.time()
     trainer.train()

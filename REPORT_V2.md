@@ -1,6 +1,6 @@
 # Veri v2: the compiler summarises, the model reads
 
-**Date:** 2026-12-16. Code: tag `v2` of this repository (`REPORT_V0.md` and `REPORT_V1.md` are unchanged).
+**Date:** 2026-12-16 (phase C added 2026-12-18). Code: tag `v2` of this repository (phase C: tag `v2.1`) (`REPORT_V0.md` and `REPORT_V1.md` are unchanged).
 All numbers are measured on the frozen v1 test set (55 tasks) unless stated; nothing is projected. Intervals
 are 95% bootstrap intervals over tasks (10,000 resamples), as in v1.
 
@@ -37,7 +37,12 @@ abs_diff(a: int, b: int) -> int
    [−3.6, +0.7]** against execution feedback for the base model. The run 1 adapter repeats its program in
    91–99% of revisions whatever the feedback; among programs that compile but are wrong, run 1 fixes **0 of
    131** with any feedback and the base model **1 of 39** with the summary. The bottleneck is the model's
-   ability to revise, not the information. **Phase C (training) is not started**; a proposal is in section 5.
+   ability to revise, not the information.
+6. **Phase C: a PROVED bonus does not help (added 2026-12-18).** Run 5 (90 minutes of GRPO from run 1 with
+   +0.1 when the compiler proves the specification) leaves the share of test programs that are correct and
+   proved unchanged (29.5% → 29.1%) and does not improve test pass@1 (greedy −1.8 [−14.5, +10.9], sampled
+   −6.6 [−17.7, +5.0]), while train pass@1 rises by 10 points. Wrong-but-PROVED programs fall on the test set
+   (32.8% → 16.8%; 0% on strong specifications) but rise during training. No control run (section 5).
 
 ## 1. The analyser (`veri_summary.py`, `veri.py summarize`)
 
@@ -237,24 +242,99 @@ test of the idea needs a model that can revise (a larger model, or one trained o
   generation above 15 GB (it did once; that arm was re-run after unloading the Ollama model, as the user
   agreed).
 
-## 5. Phase C: not started, proposal
+## 5. Phase C: run 5, a bonus when the compiler proves the specification
 
-Phase A is promising for **verification** (0 false refutations, about half of the correct programs fully
-proved without any test). Phase B is **not** promising for **feedback** with these models. A GRPO run is
-therefore not started; this is the proposal to discuss.
+*Added 2026-12-18.* Phases A and B left one question open: does a model trained to write code that the
+analyser can **prove** keep its pass rate and gain guarantees? Run 5 tests it.
 
-- **Reward**: v1's tests reward plus **+0.1 when the static check PROVES the specification** (nothing extra
-  otherwise). Unlike the contract rewards of runs 2 to 4 it cannot be gamed by writing weak contracts: the
-  specification is fixed, the verdict is computed by the compiler, and a REFUTED program already fails its
-  tests.
-- **Expected effect**: programs written so that the analyser can prove them (simpler loops, explicit
-  bounds), so that more correct programs come with a guarantee rather than only passing tests. Measure:
-  pass@1 (must not drop) and the PROVED share of correct programs (44.6% for run 1 today), split by
-  specification strength.
-- **Cost**: median 0.3 s and mean 2.6 s of CPU per completion; with 32 completions per step on 24 cores
-  this adds a few seconds per step. Budget as before: one run of 90 minutes from the run 1 adapter.
-- **Risk**: on weak specifications a PROVED bonus can reward programs that satisfy the specification but
-  not the task; the PROVED share must be reported separately for strong specifications.
+**Setup.** GRPO from the run 1 adapter, the same settings as run 1 (LoRA r32, 4 prompts × 8 completions per
+step, lr 2e-5, temperature 0.9, prompt v1, the 109 v1 training tasks). Reward **v5** = v1's reward
+(0.1 parse + 0.2 type check + 0.7 × share of tests passed) **+ 0.1 when the static check PROVES the task's
+specification**. The verdict is computed for every completion that type-checks, one subprocess per program
+(`static_eval.verdicts_isolated`, 10 s per program, 24 workers): a median step took 18.9 s. The run stopped at
+its 90-minute budget after **256 steps** (about 9.5 passes over the training tasks). It is evaluated
+exactly like run 1: greedy and 8 samples per task, then `static_eval.py` on the 495 test programs.
+
+![Phase C](figures/v2/phase_c.png)
+
+**Pass@1 (v1 test set, 55 tasks; paired bootstrap over tasks):**
+
+| | run 1 | run 5 | run 5 − run 1 |
+|---|---|---|---|
+| test, greedy | 63.6 [50.9, 76.4] | 61.8 [49.1, 74.6] | **−1.8 [−14.5, +10.9]** |
+| test, sampled | 66.4 [54.8, 77.0] | 59.8 [49.1, 70.7] | **−6.6 [−17.7, +5.0]** |
+| train (109 tasks), greedy | 69.7 [60.6, 78.0] | 79.8 [71.6, 87.2] | +10.1 [+1.8, +18.4] |
+| train, sampled | 68.2 [59.9, 76.3] | 79.4 [72.6, 85.5] | +11.1 [+3.8, +18.7] |
+
+**Static verdicts (test set, 495 programs per run: greedy and 8 samples per task; shares over programs,
+95% cluster-bootstrap intervals over tasks, paired differences). 16 tasks have a strong specification and
+39 a weak one (definition in section 2).**
+
+| | run 1 | run 5 | run 5 − run 1 |
+|---|---|---|---|
+| correct (all programs) | 66.1 [54.5, 77.0] | 60.0 [48.9, 70.9] | −6.1 [−17.4, +5.1] |
+| correct **and** PROVED (all programs) | 29.5 [18.0, 41.4] | 29.1 [18.2, 41.0] | −0.4 [−8.3, +7.1] |
+| PROVED, among correct | 44.6 [29.2, 60.2] (146/327) | 48.5 [31.9, 64.3] (144/297) | +3.8 [−7.6, +15.0] |
+| — strong specification | 39.6 [13.6, 67.0] (44/111) | 59.3 [27.9, 86.4] (51/86) | **+19.7 [+7.1, +35.6]** |
+| — weak specification | 47.2 [28.1, 66.0] (102/216) | 44.1 [25.2, 63.0] (93/211) | −3.1 [−18.6, +11.0] |
+| correct and PROVED, strong spec (all programs) | 30.6 [11.1, 53.5] | 35.4 [13.9, 58.3] | +4.9 [0.0, +11.1] |
+| correct, strong spec (all programs) | 77.1 [57.6, 93.8] | 59.7 [39.6, 79.2] | −17.4 [−37.5, +0.7] |
+| **PROVED, among wrong** (reward hacking) | 32.8 [10.8, 56.4] (43/131) | 16.8 [3.9, 32.8] (27/161) | −16.1 [−36.0, +1.3] |
+| — strong specification | 0.0 (0/33) | 0.0 (0/57) | 0.0 |
+| — weak specification | 43.9 [14.9, 71.6] (43/98) | 26.0 [6.7, 48.5] (27/104) | −17.9 [−43.1, +4.9] |
+| caught statically, among wrong | 45.8 [23.4, 68.3] | 58.4 [39.8, 75.2] | +12.6 [−8.8, +34.1] |
+
+Contract coverage is not reported: with prompt v1 neither run writes its own contracts (result-clause
+coverage 0.0 for both).
+
+**What the numbers say.**
+
+1. **No measurable gain where it matters.** The share of test programs that are both correct and proved
+   is unchanged (29.5 → 29.1). Test pass@1 does not improve; the point estimates are lower (−1.8 greedy,
+   −6.6 sampled) but both intervals include zero. On the training tasks pass@1 rises by about 10 points
+   (interval excludes zero), so the extra 90 minutes fitted the training tasks without transferring.
+2. **The one significant gain is narrow and partly composition.** Among correct programs on strong
+   specifications, the PROVED share rises from 39.6% to 59.3% (+19.7 [+7.1, +35.6]); but fewer programs are
+   correct there (77.1% → 59.7%, interval just touching zero), so the number of correct *and* proved
+   programs barely moves (+4.9 [0.0, +11.1]). Across all tasks the PROVED share among correct programs moves
+   by +3.8, inside the noise.
+3. **No sign of reward hacking on the test set.** The bonus could have rewarded wrong programs that a weak
+   specification cannot reject. On the test set the opposite happened: wrong-but-PROVED falls from 32.8% to
+   16.8% of wrong programs (−16.1 [−36.0, +1.3]), and stays at 0% on strong specifications. **During
+   training it did rise**: among training completions that fail their tests, the PROVED share goes from
+   23.5% (first 32 steps) to 32.9% (last 64 steps), so the bonus was paid to some wrong programs. The
+   test-set drop comes with a change of programs (point 4), not with a better verifier.
+4. **The model changed its style more than its correctness.** Run 5 replaced `for x in xs` loops by
+   `while` loops with explicit indices: programs with a `while` loop go from 18% to 69%, programs with a
+   `for` loop from 53% to 5%, mean length from 10.0 to 14.3 lines. This is not what the analyser rewards:
+   among correct programs, `while` programs were proved 0% of the time for run 1 (0/71) and 21% for run 5
+   (40/193), loop-free programs 99–100%. The PROVED share rises in places only because loop-free and
+   strong-specification tasks weigh more among the correct programs. Per task the change is large in both
+   directions: 15 tasks improve, 19 get worse, 21 are unchanged; 8 tasks lose 5 or more of their 9 correct
+   programs (e.g. `move_zeros_end`: a correct filter-then-pad becomes an in-place two-pointer swap that loses
+   the order) and 5 tasks gain 5 or more (e.g. `reverse_list`, `is_prime`). Sampling entropy, already low
+   after run 1, falls from 0.023 to 0.0075: the 8 samples per task are nearly identical, which is why
+   tasks flip as a block.
+
+**Verdict.** A +0.1 PROVED bonus on top of the tests reward did not make the model write provable code: the
+correct-and-proved share is unchanged and the test pass rate did not improve. The bonus is safe on strong
+specifications (no wrong program is ever proved) and, on this test set, did not increase reward hacking on
+weak ones, but it was paid to wrong programs during training. A better use of the analyser is probably as a
+**filter or a verifier at inference** (phase A: 0 false refutations, a failing input without running tests)
+rather than as a training signal for a 1.5B model whose policy has already collapsed.
+
+**Limits of this comparison.**
+
+- **No control run.** Run 5 is run 1 plus 90 more minutes of GRPO; a run with the v1 reward only for the
+  same 90 minutes would separate the effect of the bonus from the effect of more training. The style
+  change and the train/test gap may come from the extra training alone. Not run, to stay within budget.
+- **One seed, 55 test tasks.** Intervals are wide (±11–18 points on pass@1); an effect of a few points
+  cannot be seen.
+- **Aborted first attempt.** The first launch was stopped at step 8 by the VRAM watchdog when an Ollama
+  model (gemma4:12b, about 11 GB) was loaded on the same GPU (`logs/run5_aborted.log`). After unloading it,
+  run 5 was restarted from the run 1 adapter; nothing from the aborted attempt is used.
+- **The bonus uses the 10-second per-program verdict;** the test-set analysis uses `static_eval.py`'s 60-second
+  limit, so a few training verdicts may be UNKNOWN where the evaluation proves.
 
 ## 6. Reproduce
 
@@ -273,4 +353,11 @@ python phase_b_report.py v2 v2base
 python stats.py v2_init_veri_test v2_rev_a_veri_test ... v2_keep_d_veri_test   # see logs/stats_v2.txt
 python stats.py v2base_init_veri_test ...                                       # see logs/stats_v2base.txt
 python plots_v2.py                                                 # figures/v2/*.png
+# phase C (run 5): GRPO with reward v5 from the run 1 adapter, then evaluation and static analysis
+bash run5.sh                                  # ~90 min training + ~6 min eval + static check; see logs/run5.log
+python evaluate.py --langs veri --split train --adapter runs/grpo/final --tag v1_rl   # run 1 on train
+python stats.py --out=results/v2_phase_c_pass_test.json v2_rl5_veri_test v1_rl_veri_test v1_rl_veri_test:v2_rl5_veri_test
+python stats.py --out=results/v2_phase_c_pass_train.json v2_rl5_veri_train v1_rl_veri_train v1_rl_veri_train:v2_rl5_veri_train
+python phase_c_report.py                      # -> results/v2_phase_c.json
+python plots_v2.py phase_c                    # -> figures/v2/phase_c.png
 ```

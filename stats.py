@@ -77,9 +77,10 @@ def gives_answer(task) -> bool:
     return False
 
 
-def main(tags, pairs=()):
+def main(tags, pairs=(), out_path=None):
     rng = random.Random(0)
     split = tags[0].rsplit("_", 1)[1]
+    assert all(t.rsplit("_", 1)[1] == split for t in tags), "one split per call"
     sub = subsets(split)
     out = {"subsets": {k: len(v) for k, v in sub.items()}, "tags": {}, "pairs": {}}
     data = {tag: per_task(tag) for tag in tags}
@@ -107,12 +108,14 @@ def main(tags, pairs=()):
                 out["pairs"][f"{b} - {a}: {metric}"] = r
                 print(f"  {b} - {a} [{metric}]: {100*r['mean']:+.1f} [{100*r['lo']:+.1f}, {100*r['hi']:+.1f}]")
     name = tags[0].split("_")[0]
-    with open(f"results/{name}_stats.json", "w") as fh:
+    with open(out_path or f"results/{name}_stats.json", "w") as fh:
         json.dump(out, fh, indent=1)
 
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    out = next((a[len("--out="):] for a in args if a.startswith("--out=")), None)  # default: results/<prefix>_stats.json
+    args = [a for a in args if not a.startswith("--out=")]
     tags = [a for a in args if ":" not in a]
     pairs = [tuple(a.split(":")) for a in args if ":" in a]
-    main(tags, pairs)
+    main(tags, pairs, out)

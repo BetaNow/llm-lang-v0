@@ -77,7 +77,61 @@ def phase_b():
     fig.savefig("figures/v2/phase_b.png")
 
 
+def phase_c():
+    from plots import rolling
+    rows = [json.loads(l) for l in open("runs/grpo_5/rewards.jsonl")]
+    steps = [r["step"] for r in rows]
+
+    def share(r, num, den):
+        d = [i for i, v in enumerate(r["verdicts"]) if den(r, i)]
+        return sum(num(r, i) for i in d) / len(d) if d else float("nan")
+    proved = lambda r, i: r["verdicts"][i] == "PROVED"
+    comp = lambda r, i: r["check"][i]
+    series = [("passing all tests (all completions)", [sum(r["passed"]) / len(r["passed"]) for r in rows], GRAY),
+              ("PROVED, among passing completions", [share(r, proved, lambda r, i: comp(r, i) and r["passed"][i]) for r in rows], BLUE),
+              ("PROVED, among failing completions", [share(r, proved, lambda r, i: comp(r, i) and not r["passed"][i]) for r in rows], ORANGE)]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.8))
+    ax = axes[0]
+    for lab, ys, color in series:
+        ys2 = [y for y in ys]
+        clean = [(x, y) for x, y in zip(steps, ys2) if y == y]
+        ax.plot([x for x, _ in clean], rolling([y for _, y in clean], 20), color=color, lw=1.4, label=lab)
+    ax.set_ylim(0, 1.3)
+    ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
+    ax.set_xlabel("GRPO step (rolling mean over 20 steps)")
+    ax.set_title("Run 5 training (reward v5)", fontsize=10, color=INK, loc="left")
+    ax.legend(frameon=False, fontsize=8, loc="upper left", ncol=1)
+    d = json.load(open("results/v2_phase_c.json"))
+    ax = axes[1]
+    rows_ = [("pass (all programs)", "all", "pass_all_programs"), ("PROVED and correct", "all", "proved_and_correct_all_programs"),
+             ("PROVED | correct, strong spec", "strong", "proved_among_correct"),
+             ("PROVED | correct, weak spec", "weak", "proved_among_correct"),
+             ("PROVED | wrong, weak spec", "weak", "proved_among_wrong")]
+    for i, (lab, sub, key) in enumerate(rows_):
+        for j, (run, color) in enumerate((("run1", LIGHTBLUE), ("run5", BLUE))):
+            m = d[sub][key][run]
+            if m["share"] is None:
+                continue
+            y = i - 0.2 + 0.4 * j
+            ax.barh(y, 100 * m["share"], height=0.38, color=color, label=("Run 1" if run == "run1" else "Run 5") if i == 0 else None)
+            ax.errorbar(100 * m["share"], y, xerr=[[100 * (m["share"] - m["ci"][0])], [100 * (m["ci"][1] - m["share"])]],
+                        color=INK, lw=0.8, capsize=2)
+    ax.set_yticks(range(len(rows_)), [r[0] for r in rows_])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 100)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("% of programs, v1 test set (95% CI over tasks)")
+    ax.legend(loc="lower right", frameon=False, fontsize=8)
+    fig.tight_layout()
+    fig.savefig("figures/v2/phase_c.png")
+
+
 if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["phase_c"]:
+        phase_c()
+        print("ok phase_c")
+        raise SystemExit
     for f in (static, phase_b):
         f()
         print("ok", f.__name__)

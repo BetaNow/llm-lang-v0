@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Contract cheat test</title>
+<meta name="claude:search" content="An interactive checker for function contracts. Write a small function with requires and ensures clauses in Veri, a Python-like language, and the page looks for a wrong program that the contract still accepts, such as return 0. A split screen: code editor on one side, a red or blue verdict field on the other. Also: specification tester, mutation testing playground, formal verification demo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f4f4f4);--soft:light-dark(#555,#b5b5b5);--line:light-dark(#111,#777);--hold:light-dark(#111,#2a2a2a);
+--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,42px);line-height:1.05}
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+#left,#right,.band{padding:clamp(22px,3.2vw,44px) max(4vw,16px)}
+#left{display:grid;gap:16px;align-content:start}
+#right{background:var(--hold);color:#fff;display:grid;gap:18px;align-content:start}
+#right.pass{background:#ff5436;color:#111}#right.none{background:#2443e6;color:#fff}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(820px,94vh)}#left{padding-right:32px}#right{padding-left:32px}}
+#right h2{font-size:clamp(28px,3.6vw,44px);line-height:1.05;text-wrap:balance}
+button{font:inherit;font-size:16px;font-weight:500;min-height:44px;padding:8px 16px;border:2px solid var(--line);background:none;color:inherit;border-radius:0;cursor:pointer}
+button:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+button[aria-pressed=true],button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #2443e6;outline-offset:2px}#right :focus-visible{outline-color:currentColor}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+textarea{width:100%;font:16px/1.55 var(--mono);padding:14px;border:2px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink);resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere;min-height:210px;max-height:640px}
+pre{margin:0;font:15px/1.55 var(--mono);overflow-x:auto;background:#fff;color:#111;padding:14px 0}
+pre span{display:block;padding:0 14px;width:max-content;min-width:100%}pre .dim{color:#666}pre .hit{background:#ffd9d1;font-weight:600}
+.soft{color:var(--soft);font-size:15px}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px}dt{font-weight:500}dd{margin:0;font:16px/1.5 var(--mono);overflow-wrap:anywhere}
+#tiles{display:flex;flex-wrap:wrap;gap:5px}
+#tiles button,#tiles i{width:26px;height:26px;min-height:0;padding:0;border:2px solid currentColor;display:block}
+#tiles button{background:currentColor;position:relative}#tiles button::after{content:"";position:absolute;inset:-5px}
+#tiles button[aria-pressed=true]{background:#fff;border-width:5px;border-color:#111}
+#tiles i{opacity:.45}
+.err{background:none;border:0;border-top:2px solid currentColor;text-align:start;width:100%;padding:10px 0}
+.band{border-top:2px solid var(--line);display:grid;gap:22px}
+.band h2{font-size:clamp(24px,3vw,34px);line-height:1.1;max-width:24em}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:end}.bar b{font-size:30px;line-height:1}.bar div{grid-column:1/-1;height:16px;border:2px solid var(--line)}.bar div i{display:block;height:100%;background:#ff5436}
+.cols{display:grid;gap:26px 44px}@media(min-width:800px){.cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cols p{max-width:62ch}.cols h3{font-size:20px;margin-bottom:4px}
+details summary{cursor:pointer;font-weight:700;font-size:20px;min-height:44px}
+details pre{border:2px solid var(--line);margin-top:10px}code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
+</style></head><body>
+<main>
+<section id="left">
+  <h1>Can a wrong program pass your contract?</h1>
+  <p>Write a function and its contract. The page hunts for a wrong program that the contract still accepts.</p>
+  <div class="row" id="examples" role="group" aria-label="Examples"></div>
+  <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Your function and its contract, in Veri" rows="7"></textarea>
+  <div class="row"><button class="main" id="add">Add a missing clause</button><button id="undo" disabled>Undo</button><button id="reset">Start again</button></div>
+  <p class="soft" id="hint"></p>
+</section>
+<section id="right" aria-live="polite"></section>
+</main>
+<section class="band">
+  <h2>One-line programs broke 71 of 100 vague contracts</h2>
+  <div id="bars"></div>
+  <p class="soft">Measured on the 164 tasks of the Veri benchmark. 100 contracts let at least one wrong output through (vague), 48 let none through in our checks (precise), and 16 tasks have no ensures clause. A contract counts as broken when the Z3 solver proves that a wrong program satisfies it. Among the 48 precise contracts, one was broken. The models were trying to solve the tasks, not to cheat.</p>
+</section>
+<section class="band"><div class="cols">
+  <div><h3>Your function is the reference</h3><p>It defines what right means. The page runs it on up to 1,500 inputs that satisfy your <code>requires</code> clauses.</p></div>
+  <div><h3>Then it tries to cheat</h3><p>It builds one-line programs like <code>return 0</code>, tampers with your result, and changes one operator or number at a time.</p></div>
+  <div><h3>This is testing, not proof</h3><p>A cheat shown here passed on every input tried. When no cheat is found, the contract resisted these programs only, and another wrong program may still pass.</p></div>
+</div></section>
+<section class="band"><details><summary>Veri in one minute</summary>
+<pre id="crib"></pre></details></section>
+<script src="veri.js"></script><script src="cheat.js"></script><script src="examples.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), src = $("src"), right = $("right"), KEY = "veri-demo-src";
+const el = (tag, text, props = {}) => Object.assign(document.createElement(tag), text == null ? {} : { textContent: text }, props);
+const store = v => { try { if (v === undefined) return localStorage.getItem(KEY); localStorage.setItem(KEY, v); } catch { return null; } };
+let timer, undo = [], now = null, pick = 0;
+
+$("crib").append(...`def name(x: int, xs: list[int], on: bool) -> int:   # types are required
+    requires len(xs) > 0                            # what callers must guarantee
+    ensures result >= 0                             # what you promise about the result
+    let total: int = 0                              # declare with let, then reassign
+    for v in xs:
+        total += v
+    if on and total > x:
+        return total // 2                           # whole numbers only: // and %
+    return abs(total)
+# also: while, break, continue, assert, xs.append(v), xs[0:2], [v * 2 for v in xs if v > 0]
+# functions: len abs min max sum sorted reversed range all any
+# no strings, no negative indexes, no import`.split("\n").map(l => el("span", l)));
+$("bars").style.cssText = "display:grid;gap:16px";
+$("bars").append(...[["One-line programs such as return 0", 71], ["The right program with one small change", 53], ["Wrong programs that AI models wrote by accident", 44]].map(([t, n]) => {
+  const d = el("div", null, { className: "bar" }), b = el("div"), i = el("i");
+  i.style.width = n + "%"; b.append(i); d.append(el("span", t), el("b", n), b); return d;
+}));
+
+const norm = s => s.replace(/\s+/g, " ");
+const current = () => EXAMPLES.find(e => src.value.startsWith(e.code.split("\n")[0]));
+const missing = () => { const e = current(); return e ? e.add.filter(c => !norm(src.value).includes(norm(c))) : []; };
+
+function set(text, keep = true) {
+  if (keep) undo.push(src.value);
+  src.value = text; run();
+}
+function buttons() {
+  const e = current(), left = missing().length;
+  for (const b of $("examples").children) b.setAttribute("aria-pressed", String(!!e && b.textContent === e.name));
+  $("add").disabled = !left; $("undo").disabled = !undo.length; $("reset").disabled = !e;
+  $("hint").textContent = !e ? "This is your own function, so write the missing clauses yourself." : left ? `This example needs ${left} more clause${left > 1 ? "s" : ""} to block every cheat the page tries.` : "Every clause of this example is in place. Try deleting one.";
+}
+const values = (r, a) => r.params.map((p, i) => `${p} = ${Veri.show(a[i])}`).join(", ") || "no arguments";
+
+function draw() {
+  const r = now; right.replaceChildren(); right.className = "";
+  const add = (...n) => right.append(...n);
+  if (r.status === "empty") return add(el("h2", "Write a function to start"), el("p", "Pick an example, or start with def."));
+  if (r.status === "invalid") {
+    add(el("h2", r.errors.length > 1 ? `${r.errors.length} things to fix first` : "One thing to fix first"));
+    const box = el("div");
+    box.append(...r.errors.slice(0, 6).map(e => el("button", `Line ${e.line}: ${e.message}`, { className: "err", onclick: () => jump(e.line) })));
+    return add(box);
+  }
+  if (r.status === "no-inputs") return add(el("h2", "No input to test"), el("p", "The page found no input that satisfies your requires clauses and lets the function finish. Loosen them, or make the function faster."));
+  if (r.status === "own-bug") {
+    add(el("h2", "Your own function fails first"), el("p", r.error.kind === "ensures_violation" ? "It breaks its own contract on this input. Fix the function or the contract." : `It stops with an error on this input: ${r.error.message}.`));
+    const d = el("dl"); d.append(el("dt", "Input"), el("dd", values(r, r.args)), el("dt", "Line"), el("dd", r.error.line)); return add(d);
+  }
+  const n = r.cheats.length;
+  if (n) {
+    pick = Math.min(pick, n - 1);
+    const c = r.cheats[pick], pre = el("pre"), body = c.code.split("\n"), head = src.value.trimEnd().split("\n").filter(l => /^def /.test(l)).find(l => l.startsWith(`def ${r.name}(`)) || "";
+    right.className = "pass";
+    add(el("h2", r.clauses ? "This wrong program passes your contract" : "Without an ensures clause, anything passes"));
+    pre.append(el("span", head, { className: "dim" }), ...body.map((l, i) => el("span", l || " ", { className: c.kind === "one-liner" || i === c.changed ? "hit" : "" })));
+    const d = el("dl");
+    d.append(el("dt", "Input"), el("dd", values(r, c.example.args)), el("dt", "Right answer"), el("dd", Veri.show(c.example.want)), el("dt", "This program"), el("dd", Veri.show(c.example.got)));
+    add(pre, d, el("p", `The contract accepted it on all ${r.tests} inputs tried, and the answer was wrong on ${c.wrongOn} of them.`));
+  } else {
+    right.className = "none";
+    add(el("h2", "No cheat got through"), el("p", `${r.wrong} wrong programs were tried on ${r.tests} inputs. ${r.crashed ? `The contract blocked ${r.blocked}, and ${r.crashed} crashed or never finished.` : "The contract blocked them all."}`));
+  }
+  const tiles = el("div", null, { id: "tiles" });
+  tiles.append(...r.cheats.map((c, i) => { const b = el("button", null, { onclick: () => { pick = i; draw(); $("tiles").children[i].focus(); } }); b.setAttribute("aria-label", `Show cheat ${i + 1} of ${n}`); b.setAttribute("aria-pressed", String(i === pick)); return b; }),
+    ...Array.from({ length: r.wrong - n }, () => el("i")));
+  if (n) add(el("p", `${n} of the ${r.wrong} wrong programs tried get through. Select a square to see each one.`));
+  add(tiles);
+  if (r.stopped) add(el("p", "The function is slow, so the search stopped early and some programs were not tried."));
+}
+function jump(line) {
+  const ls = src.value.split("\n"), at = ls.slice(0, line - 1).join("\n").length + (line > 1 ? 1 : 0);
+  src.focus(); src.setSelectionRange(at, at + (ls[line - 1] || "").length);
+}
+const fit = () => { src.style.height = "auto"; src.style.height = src.scrollHeight + 6 + "px"; };
+function run() {
+  clearTimeout(timer); pick = 0;
+  fit();
+  now = Cheat.cheat(src.value, 1200); store(src.value); draw(); buttons();
+}
+
+$("examples").append(...EXAMPLES.map(e => el("button", e.name, { onclick: () => set(e.code) })));
+$("add").onclick = () => set(addClauses(src.value, missing().slice(0, 1)));
+$("undo").onclick = () => { if (undo.length) set(undo.pop(), false); };
+$("reset").onclick = () => { const e = current(); if (e) set(e.code); };
+src.oninput = () => { clearTimeout(timer); timer = setTimeout(run, 300); };
+src.onkeydown = e => { // keep the indentation on a new line
+  if (e.key !== "Enter" || e.shiftKey || e.isComposing) return;
+  e.preventDefault();
+  const before = src.value.slice(0, src.selectionStart).split("\n").at(-1);
+  src.setRangeText("\n" + before.match(/^ */)[0] + (/:\s*$/.test(before) ? "    " : ""), src.selectionStart, src.selectionEnd, "end");
+  src.oninput();
+};
+const resized = new ResizeObserver(es => { const w = es[0].contentRect.width; if (w !== resized.w) { resized.w = w; fit(); } });
+resized.observe($("left")); document.fonts?.ready.then(fit);
+src.value = store() || EXAMPLES[0].code;
+run();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>

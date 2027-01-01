@@ -1,6 +1,6 @@
 #!/bin/bash
 # Re-evaluate the base model and the 4 v0 adapters on the v1 test set (frozen before any v1 training).
-cd ~/llm-lang-v0
+cd "$(dirname "$0")"
 PY=.venv/bin/python
 set -e
 $PY evaluate.py --langs veri,py --split test --tag v1_base

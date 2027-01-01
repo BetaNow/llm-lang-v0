@@ -1,7 +1,7 @@
 #!/bin/bash
 # Run 3: supervised warm-up on hand-written contracts (half of the training tasks), evaluation,
 # then GRPO with reward v3 starting from the warm-up adapter, then evaluation.
-cd ~/llm-lang-v0
+cd "$(dirname "$0")"
 PY=.venv/bin/python
 $PY sft_warmup.py --out runs/sft_warmup > logs/sft_warmup.log 2>&1
 [ -d runs/sft_warmup/final ] || { echo "SFT_FAILED"; exit 1; }

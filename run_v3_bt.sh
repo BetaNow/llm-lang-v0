@@ -3,9 +3,9 @@
 # four levels (none = validation of the hand-written loop), then the static analysis of the new programs (input
 # of step 3: constrained sampling + static selection).
 # The GPU is shared with an Ollama service: above 15 GB the watchdog first unloads Ollama models
-# (`ollama stop`, allowed by the user), and stops the job only if memory stays above 15 GB.
+# (`ollama stop`), and stops the job only if memory stays above 15 GB.
 # Markers: V3BT_STARTED, CD_BASE_DONE, CD_RL1_DONE, STATIC_DONE, V3BT_ALL_DONE, GPU_KILLED, *_FAILED, V3BT_REFUSED.
-cd ~/llm-lang-v0
+cd "$(dirname "$0")"
 PY=.venv/bin/python
 SMI=/usr/lib/wsl/lib/nvidia-smi
 used() { $SMI --query-gpu=memory.used --format=csv,noheader,nounits | head -1; }

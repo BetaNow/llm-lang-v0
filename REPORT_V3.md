@@ -324,7 +324,7 @@ isolated in its own process) and through the step 1 rules.
 ## 7. Reproduce
 
 ```bash
-cd ~/llm-lang-v0 && . .venv/bin/activate
+. .venv/bin/activate
 python -m pytest -q test_veri.py test_summary.py test_prefix.py   # test_prefix: reference solutions only
 python test_prefix.py --workers 24          # full soundness test -> results/v3_prefix_test.json (~2 min)
 python select_eval.py                        # step 1 -> results/v3_select.json (~1 min on 24 cores)

@@ -1,6 +1,6 @@
 # Veri v0: feasibility report
 
-**Date:** 2026-12-14, updated 2026-12-15 with run 3. Code: `~/llm-lang-v0` on alphanow (local git repo, no remote). All numbers below
+**Date:** 2026-12-14, updated 2026-12-15 with run 3. Code: tag `v0` of this repository. All numbers below
 are measured; nothing is projected.
 
 **Results in brief:**
@@ -78,7 +78,7 @@ tree-walking interpreter with an execution budget), about 1,300 lines of Python 
 
 - Model: **Qwen2.5-Coder-1.5B-Instruct**. It is the most relevant small code-instruct model; the
   Qwen3-Coder family has no model under 30B-A3B.
-- alphanow: RTX 5080 16 GB, WSL2. Python 3.12 venv via uv; torch 2.11+cu128, transformers 5.27,
+- Training PC: RTX 5080 16 GB, WSL2. Python 3.12 venv via uv; torch 2.11+cu128, transformers 5.27,
   TRL 1.20, peft 0.22.
 - pass@1 is measured two ways: **greedy** (1 sample) and **sampled** (T = 0.8, 8 samples per task,
   pass@1 = mean success rate). Max 512 new tokens.
@@ -380,7 +380,7 @@ strong check, but one that shares mistakes with the code when the model misunder
 
 ## 6. Problems encountered
 
-1. **No C compiler on alphanow:** Triton cannot JIT-compile, and two libraries use Triton by default:
+1. **No C compiler on the training PC:** Triton cannot JIT-compile, and two libraries use Triton by default:
    transformers 5 downloads Hub kernels (fixed with `USE_HUB_KERNELS=NO`) and TRL 1.20 uses a Triton
    log-prob kernel (fixed by forcing its pure-PyTorch fallback). No sudo, so installing gcc was not an option.
 2. **The first GRPO run crashed Windows** at step 13: bugcheck **0x133 DPC_WATCHDOG_VIOLATION**, then an
@@ -426,7 +426,7 @@ strong check, but one that shares mistakes with the code when the model misunder
 ## 8. Reproduce
 
 ```bash
-cd ~/llm-lang-v0 && . .venv/bin/activate
+. .venv/bin/activate
 python -m pytest -q test_veri.py           # 31 language tests
 python tasks.py                            # build + verify the 72 tasks -> data/tasks.json
 python harness.py                          # references score 100% in Veri and Python

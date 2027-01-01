@@ -313,7 +313,7 @@ phase: 3 × 90 minutes plus about 13 minutes of evaluation, within the budget of
 ## 8. Reproduce
 
 ```bash
-cd ~/llm-lang-v0 && . .venv/bin/activate
+. .venv/bin/activate
 python tasks.py && python check_new_tasks.py   # benchmark v1 -> data/tasks.json (v0 split kept)
 python mutants.py                              # mutants and wrong-output bank
 python -m pytest -q test_veri.py && python harness.py

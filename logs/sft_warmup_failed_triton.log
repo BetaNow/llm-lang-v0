@@ -1,98 +1,0 @@
-/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
-  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
-Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:45,  7.43it/s]Loading weights:  10%|▉         | 33/338 [00:00<00:01, 165.37it/s]Loading weights:  18%|█▊        | 62/338 [00:00<00:01, 216.63it/s]Loading weights:  28%|██▊       | 96/338 [00:00<00:00, 257.06it/s]Loading weights:  38%|███▊      | 129/338 [00:00<00:00, 275.75it/s]Loading weights:  49%|████▉     | 166/338 [00:00<00:00, 302.18it/s]Loading weights:  60%|██████    | 204/338 [00:00<00:00, 309.03it/s]Loading weights:  71%|███████▏  | 241/338 [00:00<00:00, 325.97it/s]Loading weights:  81%|████████▏ | 275/338 [00:00<00:00, 323.36it/s]Loading weights:  92%|█████████▏| 310/338 [00:01<00:00, 326.03it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 293.24it/s]
-Tokenizing train dataset:   0%|          | 0/24 [00:00<?, ? examples/s]Tokenizing train dataset: 100%|██████████| 24/24 [00:00<00:00, 453.80 examples/s]
-Building labels for train dataset:   0%|          | 0/24 [00:00<?, ? examples/s]Building labels for train dataset: 100%|██████████| 24/24 [00:00<00:00, 3000.31 examples/s]
-Truncating train dataset:   0%|          | 0/24 [00:00<?, ? examples/s]Truncating train dataset: 100%|██████████| 24/24 [00:00<00:00, 5101.53 examples/s]
-Dropping fully masked examples from train dataset:   0%|          | 0/24 [00:00<?, ? examples/s]Dropping fully masked examples from train dataset: 100%|██████████| 24/24 [00:00<00:00, 12987.14 examples/s]
-  0%|          | 0/12 [00:00<?, ?it/s]Traceback (most recent call last):
-  File "/home/betanow/llm-lang-v0/sft_warmup.py", line 71, in <module>
-    main()
-  File "/home/betanow/llm-lang-v0/sft_warmup.py", line 62, in main
-    trainer.train()
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/transformers/trainer.py", line 1591, in train
-    return inner_training_loop(
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/transformers/trainer.py", line 1675, in _inner_training_loop
-    self._run_epoch(
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/transformers/trainer.py", line 1958, in _run_epoch
-    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/trl/trainer/sft_trainer.py", line 1813, in training_step
-    return super().training_step(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/transformers/trainer.py", line 2131, in training_step
-    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/trl/trainer/sft_trainer.py", line 1731, in compute_loss
-    outputs = model(**inputs, fused_lm_head=True)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
-    return forward_call(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/accelerate/utils/operations.py", line 926, in forward
-    return model_forward(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/accelerate/utils/operations.py", line 914, in __call__
-    return convert_to_fp32(self.model_forward(*args, **kwargs))
-                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/torch/amp/autocast_mode.py", line 44, in decorate_autocast
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/peft/peft_model.py", line 2425, in forward
-    return self.base_model(
-           ^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
-    return forward_call(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/peft/tuners/tuners_utils.py", line 370, in forward
-    return self.model(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
-    return forward_call(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/trl/trainer/utils.py", line 1798, in _fused_forward
-    per_token = _ChunkedLogProbFunction.apply(
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/torch/autograd/function.py", line 596, in apply
-    return super().apply(*args, **kwargs)  # type: ignore[misc]
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/trl/kernels/chunked_logprob.py", line 566, in forward
-    fold(
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/triton/runtime/jit.py", line 370, in <lambda>
-    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
-                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/triton/runtime/jit.py", line 700, in run
-    device = driver.active.get_current_device()
-             ^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/triton/runtime/driver.py", line 28, in active
-    self._active = self.default
-                   ^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/triton/runtime/driver.py", line 22, in default
-    self._default = _create_driver()
-                    ^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/triton/runtime/driver.py", line 10, in _create_driver
-    return active_drivers[0]()
-           ^^^^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.py", line 720, in __init__
-    self.utils = CudaUtils()  # TODO: make static
-                 ^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.py", line 62, in __init__
-    mod = compile_module_from_src(
-          ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/triton/runtime/build.py", line 93, in compile_module_from_src
-    so = _build(name, src_path, tmpdir, library_dirs or [], include_dirs or [], libraries or [], ccflags or [])
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/betanow/llm-lang-v0/.venv/lib/python3.12/site-packages/triton/runtime/build.py", line 32, in _build
-    raise RuntimeError(
-RuntimeError: Failed to find C compiler. Please specify via CC environment variable or set triton.knobs.build.impl.
-  0%|          | 0/12 [00:02<?, ?it/s]

@@ -29,7 +29,7 @@ abs_diff(a: int, b: int) -> int
 3. **But it is not stronger than the tests.** Run-time checks on the task's tests flag 52–72% of the same
    wrong programs, and the static check catches **1 of 166** silent bugs that the tests missed. Its value
    is a failing input found *without* tests, not bugs the tests cannot find.
-4. **The limit the user predicted, measured.** On weak specifications **18–44%** of the wrong programs are
+4. **The expected limit, measured.** On weak specifications **18–44%** of the wrong programs are
    PROVED: the summary is true but too coarse (a `reverse_list` that copies its input gets
    `len(result) == len(xs)`, exactly as a correct one). On strong specifications this never happens (0%).
 5. **Phase B: neither model uses the feedback.** One revision round with the compiler summary changes
@@ -140,7 +140,7 @@ fails loudly (ensures violation or run-time error) rather than with a silent wro
 - It is **not more sensitive than the tests** on this benchmark: almost everything it catches, the task's
   tests also flag at run time (Veri checks the specification at every call). The difference is that it
   needs no test: it produces the failing input itself.
-- **Weak specifications** are where it is blind, as the user expected. The summaries are true but too
+- **Weak specifications** are where it is blind, as expected. The summaries are true but too
   coarse to tell a wrong program from a right one; a third of run 1's wrong programs are PROVED.
 - UNKNOWN is common (41–56% of correct programs). In the examples inspected, the causes are loops whose
   invariant is outside the candidate templates (for example a running maximum) and `ensures` clauses that
@@ -239,8 +239,8 @@ test of the idea needs a model that can revise (a larger model, or one trained o
 - **The analyser is new code.** The soundness test covers what the benchmark exercises; it is not a proof.
   Constructs it rejects (none occurred in these programs) are reported as `unsupported`, never as a verdict.
 - **The GPU is shared**: an Ollama model was loaded on the same card during phase B. A watchdog stopped
-  generation above 15 GB (it did once; that arm was re-run after unloading the Ollama model, as the user
-  agreed).
+  generation above 15 GB (it did once; that arm was re-run after unloading the Ollama
+  model).
 
 ## 5. Phase C: run 5, a bonus when the compiler proves the specification
 
@@ -339,7 +339,7 @@ rather than as a training signal for a 1.5B model whose policy has already colla
 ## 6. Reproduce
 
 ```bash
-cd ~/llm-lang-v0 && . .venv/bin/activate      # z3-solver 5.5.0 added
+. .venv/bin/activate      # z3-solver 5.5.0 added
 python -m pytest -q test_veri.py test_summary.py
 python veri.py summarize some_file.veri       # text; add --json out.json for JSON
 python static_eval.py --refs --tags v1_base_veri_test v1_rl_veri_test v1_rl3_veri_test v1_rl4c_veri_test \

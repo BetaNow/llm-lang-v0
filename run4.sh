@@ -3,7 +3,7 @@
 #   bash run4.sh warmup                      # gen_warmup.py + sft_warmup.py + evaluation (once)
 #   bash run4.sh grpo <name> <reward> <beta> # e.g. grpo 4a v3 0 ; grpo 4b v4 0 ; grpo 4c v4 0.04
 # Markers on stdout: *_DONE / *_FAILED. Budget: GRPO stops after 90 minutes.
-cd ~/llm-lang-v0
+cd "$(dirname "$0")"
 PY=.venv/bin/python
 SMI=/usr/lib/wsl/lib/nvidia-smi
 WU=runs/sft_warmup_v4

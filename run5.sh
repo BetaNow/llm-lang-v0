@@ -2,9 +2,9 @@
 # Run 5 (phase C of v2): GRPO from the run 1 adapter with reward v5 (v1 + 0.1 when the static analyser
 # PROVES the specification), then evaluation and static analysis of the new programs.
 # The GPU is shared with an Ollama service: above 15 GB the watchdog first unloads Ollama models
-# (`ollama stop`, allowed by the user), and stops training only if memory stays above 15 GB.
+# (`ollama stop`), and stops training only if memory stays above 15 GB.
 # Markers on stdout: RUN5_STARTED, GRPO_DONE, EVAL_DONE, STATIC_DONE, RUN5_ALL_DONE, *_FAILED.
-cd ~/llm-lang-v0
+cd "$(dirname "$0")"
 PY=.venv/bin/python
 SMI=/usr/lib/wsl/lib/nvidia-smi
 OUT=runs/grpo_5
